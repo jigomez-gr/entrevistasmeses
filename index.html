@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Artista del mes · Soniquete Flamenco</title>
+<meta name="description" content="Artista del mes en Soniquete Flamenco: cada mes, un artista con su recorrido, su ficha y una entrevista. Recorre los meses anteriores y los que vienen.">
+<meta name="theme-color" content="#070203">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Soniquete Flamenco">
+<meta property="og:title" content="Artista del mes · Soniquete Flamenco">
+<meta property="og:description" content="Cada mes, un artista: su recorrido, su ficha y una entrevista.">
+<meta property="og:image" content="2026-12-yeye-de-cadiz/img/og-yeye-de-cadiz.jpg">
+<link rel="icon" type="image/png" href="assets/favicon-64.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon-256.png">
+<style>
+/* VOICE occasion, hushed: a tablao's programme of the season
+   IDEA el cartel de temporada de un tablao: un mes por función, colgados en fila
+   PICTURE el vídeo del mes elegido a sangre, con el nombre del artista encima
+   COLOUR negro de escenario #070203, papel #f1e7d6, oro #e3b04b, rojo #c4182f (los del logo)
+   TYPE Instrument Serif para nombres y meses + Instrument Sans para texto (los de las fichas)
+   LAYOUT portátil: escena a pantalla con el mes y su artista abajo a la izquierda, temporada debajo en una fila; móvil: escena, nombre, botones y temporada deslizable */
+@font-face{font-family:"Instrument Serif";font-style:normal;font-weight:400;font-display:swap;src:url(assets/instrument-serif-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Instrument Serif";font-style:italic;font-weight:400;font-display:swap;src:url(assets/instrument-serif-latin-400-italic.woff2) format("woff2")}
+@font-face{font-family:"Instrument Sans";font-style:normal;font-weight:400;font-display:swap;src:url(assets/instrument-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Instrument Sans";font-style:normal;font-weight:500;font-display:swap;src:url(assets/instrument-sans-latin-500-normal.woff2) format("woff2")}
+:root{color-scheme:dark;--bg:#070203;--ink:#f1e7d6;--dim:rgba(241,231,214,.66);--faint:rgba(241,231,214,.4);--rule:rgba(241,231,214,.18);--oro:#e3b04b;--rojo:#c4182f;--panel:#110809;
+  --serif:"Instrument Serif","Times New Roman",serif;--sans:"Instrument Sans",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--ink)}
+body{font:400 16px/1.55 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--oro);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+
+/* Cabecera */
+.top{position:absolute;inset:0 0 auto;z-index:10}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:18px;padding-bottom:14px;border-bottom:1px solid var(--rule)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand .e{height:46px;width:auto}.brand .w{height:19px;width:auto}
+.top nav{display:flex;gap:22px;font-size:14px}
+.top nav a{text-decoration:none;color:var(--dim);white-space:nowrap}
+.top nav a:hover{color:var(--ink)}
+
+/* Escena del mes */
+.stage{position:relative;min-height:min(100svh,940px);display:flex;align-items:flex-end;overflow:hidden;isolation:isolate;background:#000}
+.stage video,.stage .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 35%;z-index:-2;transition:opacity .8s}
+.stage::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(7,2,3,.92),rgba(7,2,3,.55) 45%,rgba(7,2,3,.1) 75%),linear-gradient(0deg,var(--bg),rgba(7,2,3,.5) 30%,transparent 60%)}
+.stage .wrap{width:100%;padding-top:130px;padding-bottom:clamp(34px,6vh,70px)}
+.switch{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.switch button{all:unset;cursor:pointer;width:46px;height:46px;display:grid;place-items:center;border:1px solid var(--rule);border-radius:50%;font-size:20px;color:var(--ink);transition:border-color .2s,background .2s}
+.switch button:hover,.switch button:focus-visible{border-color:var(--oro);background:rgba(227,176,75,.12)}
+.switch button[disabled]{opacity:.25;pointer-events:none}
+.switch .m{font:italic 400 clamp(24px,2.6vw,34px)/1 var(--serif);color:var(--oro);min-width:8.5em;text-align:center}
+.who{font:400 clamp(72px,13vw,210px)/.82 var(--serif);letter-spacing:-.04em;margin-left:-.04em}
+.who span{display:block}
+.who span+span{font-style:italic;color:var(--oro)}
+.who.soon{font-size:clamp(60px,10vw,160px);color:var(--dim)}
+.who.soon span+span{color:var(--faint)}
+.sub{margin-top:14px;font-size:15px;color:var(--dim)}
+.lede{max-width:44ch;margin-top:18px;font-size:clamp(17px,1.4vw,20px);line-height:1.45}
+.acts{display:flex;flex-wrap:wrap;gap:12px 14px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;font:500 15px/1 var(--sans);text-decoration:none;border:1px solid var(--oro);color:var(--ink);background:rgba(7,2,3,.35);transition:background .2s,color .2s}
+.btn:hover,.btn:focus-visible{background:var(--oro);color:var(--bg)}
+.btn.main{background:var(--oro);color:var(--bg)}
+.btn.main:hover,.btn.main:focus-visible{background:var(--ink);border-color:var(--ink)}
+.credit{position:absolute;right:max(4vw,16px);bottom:14px;font-size:12px;color:var(--faint)}
+.anim{animation:in .7s cubic-bezier(.2,.7,.2,1)}
+@keyframes in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+/* Temporada */
+.season{padding-block:clamp(40px,6vw,80px)}
+.season h2{font:400 clamp(34px,4vw,52px)/1.05 var(--serif);letter-spacing:-.02em}
+.season .intro{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:24px}
+.season .intro p{color:var(--dim);max-width:52ch}
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(220px,1fr);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:thin}
+.tile{all:unset;box-sizing:border-box;cursor:pointer;scroll-snap-align:start;display:flex;flex-direction:column;border:1px solid var(--rule);background:var(--panel);transition:border-color .2s,transform .3s}
+.tile:hover,.tile:focus-visible{border-color:var(--oro);transform:translateY(-3px)}
+.tile.on{border-color:var(--oro);box-shadow:0 0 0 1px var(--oro)}
+.tile .img{aspect-ratio:4/3;background:#1a0d0f center/cover;position:relative}
+.tile .img.soon{display:grid;place-items:center;background:repeating-linear-gradient(90deg,#3d030d 0,#6a0816 18px,#4a0410 34px);}
+.tile .img.soon span{font:italic 400 22px/1 var(--serif);color:rgba(241,231,214,.75)}
+.tile .t{padding:14px 16px 16px}
+.tile .t b{display:block;font:italic 400 20px/1.1 var(--serif);color:var(--oro)}
+.tile .t i{display:block;font:400 26px/1.1 var(--serif);font-style:normal;margin-top:4px}
+.tile .t small{display:block;margin-top:6px;font-size:13px;color:var(--dim)}
+
+/* Cada mes */
+.pieces{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin-top:clamp(40px,6vw,70px)}
+.pieces div{padding:24px 22px 26px 0}
+.pieces div+div{padding-left:22px;border-left:1px solid var(--rule)}
+.pieces h3{font:400 28px/1.1 var(--serif);margin-bottom:8px}
+.pieces h3 em{color:var(--oro)}
+.pieces p{color:var(--dim);font-size:15px}
+.foot{border-top:1px solid var(--rule);padding-block:28px 40px;color:var(--faint);font-size:13px}
+.foot .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;align-items:center}
+.foot img{width:170px;height:auto}
+.foot a{color:var(--dim)}
+
+@media (max-width:760px){
+  .top nav a.hide{display:none}
+  .top nav{gap:14px;font-size:14px}
+  .brand .e{height:38px}.brand .w{height:15px}
+  .stage{min-height:auto}
+  .stage::before{background:linear-gradient(0deg,var(--bg) 8%,rgba(7,2,3,.78) 50%,rgba(7,2,3,.2))}
+  .stage .wrap{padding-top:52vh}
+  .switch .m{min-width:0;flex:1}
+  .pieces{grid-template-columns:1fr}
+  .pieces div,.pieces div+div{padding:18px 0;border-left:0;border-top:1px solid var(--rule)}
+  .pieces div:first-child{border-top:0}
+  .credit{display:none}
+}
+@media (prefers-reduced-motion:reduce){.anim{animation:none}.tile{transition:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="https://soniqueteflamenco.jigretera.com/" aria-label="soniqueteflamenco.com"><img class="e" src="assets/logo-emblema-160.png" width="196" height="160" alt=""><img class="w" src="assets/logo-texto-64.png" width="614" height="64" alt="soniqueteflamenco.com"></a>
+    <nav aria-label="Principal"><a class="hide" href="https://soniqueteflamenco.jigretera.com/">Inicio</a><a href="#temporada">Todos los meses</a><a href="https://soniqueteflamenco.jigretera.com/#contacto">Contacto</a></nav>
+  </div>
+</header>
+
+<main>
+  <section class="stage" id="stage" aria-live="polite">
+    <video id="vid" muted loop playsinline preload="none" aria-hidden="true"></video>
+    <div class="ph" id="ph"></div>
+    <div class="wrap">
+      <div class="switch">
+        <button type="button" id="prev" aria-label="Mes anterior">‹</button>
+        <span class="m" id="mes">Diciembre 2026</span>
+        <button type="button" id="next" aria-label="Mes siguiente">›</button>
+      </div>
+      <div id="card" class="anim">
+        <h1 class="who" id="who"><span>Yeyé</span><span>de Cádiz</span></h1>
+        <p class="sub" id="sub">Cantaor · Cádiz, 1948</p>
+        <p class="lede" id="lede">Setenta años cantando. Del barrio de Santa María a Japón: su voz, su historia y una entrevista en su casa que termina con él cantando.</p>
+        <div class="acts" id="acts"></div>
+      </div>
+    </div>
+    <p class="credit" id="credit"></p>
+  </section>
+
+  <section class="season wrap" id="temporada" aria-labelledby="h-temp">
+    <div class="intro">
+      <h2 id="h-temp">La temporada</h2>
+      <p>Un artista cada mes. Pulsa un mes para verlo arriba, o usa las flechas (también las del teclado).</p>
+    </div>
+    <div class="rail" id="rail" role="list"></div>
+
+    <div class="pieces" aria-label="Qué trae cada mes">
+      <div><h3>El <em>recorrido</em></h3><p>Una entrada de un minuto: telón, fotos y su voz. Se ve con sonido.</p></div>
+      <div><h3>La <em>ficha</em></h3><p>Su historia por pantallas: orígenes, por el mundo, su cante, reconocimientos, discos, vídeos y galería.</p></div>
+      <div><h3>La <em>entrevista</em></h3><p>En vídeo y transcrita frase a frase, sincronizada con lo que dice.</p></div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <img src="assets/logo-oscuro-600.png" width="600" height="526" alt="soniqueteflamenco.com · Promoción de Artistas y Realización de Eventos de Flamenco" loading="lazy">
+    <span>Artista del mes · <a href="https://soniqueteflamenco.jigretera.com/">soniqueteflamenco.com</a> · <a href="https://soniqueteflamenco.jigretera.com/#contacto">Contratación</a></span>
+  </div>
+</footer>
+
+<!-- Copia del catálogo por si la página se abre sin servidor; la fuente de verdad es meses.json -->
+<script type="application/json" id="catalogo">{"sitio": "soniqueteflamenco.com", "web": "https://soniqueteflamenco.jigretera.com/", "contacto": "https://soniqueteflamenco.jigretera.com/#contacto", "meses": [{"id": "2026-12", "mes": "Diciembre 2026", "estado": "publicado", "artista": "Yeyé de Cádiz", "nombreLineas": ["Yeyé", "de Cádiz"], "disciplina": "Cantaor · Cádiz, 1948", "resumen": "Setenta años cantando. Del barrio de Santa María a Japón: su voz, su historia y una entrevista en su casa que termina con él cantando.", "carpeta": "2026-12-yeye-de-cadiz/", "ficha": "2026-12-yeye-de-cadiz/", "recorrido": "2026-12-yeye-de-cadiz/recorrido/", "entrevista": "2026-12-yeye-de-cadiz/#entrevista", "foto": "2026-12-yeye-de-cadiz/img/yeye-de-cadiz-cantaor-agustin-verdura-800.jpg", "video": "2026-12-yeye-de-cadiz/media/yeye-de-cadiz-hero-720.mp4", "poster": "2026-12-yeye-de-cadiz/media/yeye-de-cadiz-hero-poster.jpg", "credito": "Fotos: Agustín Verdura, Estela Zatania y Archivo Yeyé de Cádiz", "entrevistador": "Paco González"}, {"id": "2027-01", "mes": "Enero 2027", "estado": "proximamente"}, {"id": "2027-02", "mes": "Febrero 2027", "estado": "proximamente"}]}</script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let C=JSON.parse($('#catalogo').textContent),M=C.meses,i=0;
+
+function actual(){                 // el último mes publicado
+  let k=0;M.forEach((m,j)=>{if(m.estado==='publicado')k=j});return k;
+}
+function pinta(j,anim){
+  i=Math.max(0,Math.min(M.length-1,j));const m=M[i],pub=m.estado==='publicado';
+  $('#mes').textContent=m.mes;
+  $('#prev').disabled=i===0;$('#next').disabled=i===M.length-1;
+  $('#prev').setAttribute('aria-label','Mes anterior'+(i>0?': '+M[i-1].mes:''));
+  $('#next').setAttribute('aria-label','Mes siguiente'+(i<M.length-1?': '+M[i+1].mes:''));
+  const who=$('#who'),v=$('#vid'),ph=$('#ph');
+  if(pub){
+    const ln=m.nombreLineas||[m.artista];
+    who.className='who';who.innerHTML=ln.map(x=>'<span>'+esc(x)+'</span>').join('');
+    $('#sub').textContent=m.disciplina||'';$('#lede').textContent=m.resumen||'';
+    $('#acts').innerHTML='<a class="btn main" href="'+esc(m.recorrido)+'">Ver el recorrido →</a><a class="btn" href="'+esc(m.ficha)+'">Entrar en la ficha</a><a class="btn" href="'+esc(m.entrevista)+'">La entrevista</a>';
+    $('#credit').textContent=m.credito||'';
+    ph.style.background='center 30%/cover url("'+encodeURI(m.poster||m.foto)+'")';
+    if(m.video&&!reduce){if(v.getAttribute('src')!==m.video){v.src=m.video;v.load()}v.style.opacity=1;v.play().catch(()=>{})}else{v.pause();v.style.opacity=0}
+  }else{
+    who.className='who soon';who.innerHTML='<span>Próximamente</span><span>'+esc(m.mes)+'</span>';
+    $('#sub').textContent='';$('#lede').textContent='El artista de este mes se anunciará aquí. Mientras tanto, recorre los meses anteriores.';
+    const k=actual();$('#acts').innerHTML='<a class="btn" href="#'+esc(M[k].id)+'">← Volver a '+esc(M[k].mes)+'</a><a class="btn" href="'+esc(C.contacto)+'">Propón un artista</a>';
+    $('#credit').textContent='';v.pause();v.style.opacity=0;ph.style.background='repeating-linear-gradient(90deg,#3d030d 0,#6a0816 22px,#a01228 34px,#6a0816 52px,#3d030d 68px)';
+  }
+  document.querySelectorAll('.tile').forEach((t,k)=>{t.classList.toggle('on',k===i);t.setAttribute('aria-current',k===i?'true':'false')});
+  if(anim){const c=$('#card');c.classList.remove('anim');void c.offsetWidth;c.classList.add('anim')}
+  if(location.hash.slice(1)!==m.id)history.replaceState(null,'','#'+m.id);
+  document.title=(pub?m.artista+' · ':'')+m.mes+' · Artista del mes · Soniquete Flamenco';
+}
+function rail(){
+  $('#rail').innerHTML=M.map((m,j)=>{
+    const pub=m.estado==='publicado';
+    const img=pub?'<div class="img" style="background-image:url(&quot;'+esc(encodeURI(m.foto))+'&quot;)"></div>':'<div class="img soon"><span>Próximamente</span></div>';
+    return '<button class="tile" type="button" role="listitem" data-j="'+j+'">'+img+'<div class="t"><b>'+esc(m.mes)+'</b><i>'+esc(pub?m.artista:'Por anunciar')+'</i>'+(pub?'<small>'+esc(m.disciplina||'')+'</small>':'')+'</div></button>';
+  }).join('');
+  document.querySelectorAll('.tile').forEach(t=>t.addEventListener('click',()=>{pinta(+t.dataset.j,true);scrollTo({top:0,behavior:reduce?'auto':'smooth'})}));
+}
+function arranca(){
+  rail();
+  const h=location.hash.slice(1),j=M.findIndex(m=>m.id===h);
+  pinta(j>=0?j:actual(),false);
+}
+$('#prev').addEventListener('click',()=>pinta(i-1,true));
+$('#next').addEventListener('click',()=>pinta(i+1,true));
+addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;if(e.key==='ArrowLeft')pinta(i-1,true);if(e.key==='ArrowRight')pinta(i+1,true)});
+addEventListener('hashchange',()=>{const j=M.findIndex(m=>m.id===location.hash.slice(1));if(j>=0&&j!==i)pinta(j,true)});
+let x0=null;$('#stage').addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
+$('#stage').addEventListener('touchend',e=>{if(x0==null)return;const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>60)pinta(i+(d<0?1:-1),true);x0=null},{passive:true});
+arranca();
+// con servidor, meses.json manda (así añadir un mes no exige tocar esta página)
+fetch('meses.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(d=>{if(d&&d.meses&&d.meses.length){C=d;M=d.meses;arranca()}}).catch(()=>{});
+}
+</script>
+</body>
+</html>

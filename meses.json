@@ -1,0 +1,35 @@
+{
+  "sitio": "soniqueteflamenco.com",
+  "web": "https://soniqueteflamenco.jigretera.com/",
+  "contacto": "https://soniqueteflamenco.jigretera.com/#contacto",
+  "meses": [
+    {
+      "id": "2026-12",
+      "mes": "Diciembre 2026",
+      "estado": "publicado",
+      "artista": "Yeyé de Cádiz",
+      "nombreLineas": ["Yeyé", "de Cádiz"],
+      "disciplina": "Cantaor · Cádiz, 1948",
+      "resumen": "Setenta años cantando. Del barrio de Santa María a Japón: su voz, su historia y una entrevista en su casa que termina con él cantando.",
+      "carpeta": "2026-12-yeye-de-cadiz/",
+      "ficha": "2026-12-yeye-de-cadiz/",
+      "recorrido": "2026-12-yeye-de-cadiz/recorrido/",
+      "entrevista": "2026-12-yeye-de-cadiz/#entrevista",
+      "foto": "2026-12-yeye-de-cadiz/img/yeye-de-cadiz-cantaor-agustin-verdura-800.jpg",
+      "video": "2026-12-yeye-de-cadiz/media/yeye-de-cadiz-hero-720.mp4",
+      "poster": "2026-12-yeye-de-cadiz/media/yeye-de-cadiz-hero-poster.jpg",
+      "credito": "Fotos: Agustín Verdura, Estela Zatania y Archivo Yeyé de Cádiz",
+      "entrevistador": "Paco González"
+    },
+    {
+      "id": "2027-01",
+      "mes": "Enero 2027",
+      "estado": "proximamente"
+    },
+    {
+      "id": "2027-02",
+      "mes": "Febrero 2027",
+      "estado": "proximamente"
+    }
+  ]
+}
