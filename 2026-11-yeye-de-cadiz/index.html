@@ -32,145 +32,95 @@
 @font-face{font-family:"Instrument Serif";font-style:italic;font-weight:400;font-display:swap;src:url(fonts/instrument-serif-latin-400-italic.woff2) format("woff2")}
 @font-face{font-family:"Instrument Sans";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/instrument-sans-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:"Instrument Sans";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/instrument-sans-latin-500-normal.woff2) format("woff2")}
-/* SISTEMA: dos tipografías (Instrument Serif para títulos, Instrument Sans para todo lo demás), nunca texto encima de foto o vídeo,
-   una columna de 1200 px, escala de títulos contenida y móvil primero. */
+/* PASE DE PANTALLAS
+   La página no se desplaza: arriba la cabecera, en medio la pantalla actual (alto exacto de la ventana),
+   abajo la barra Anterior · apartado · Siguiente. Cada pantalla ajusta su letra para caber entera. */
 :root{
-  --void:#070203;--ink:#100809;--card:#140b0c;--paper:#f1e7d6;--dim:rgba(241,231,214,.74);--faint:rgba(241,231,214,.55);--rule:rgba(241,231,214,.14);
+  --void:#070203;--ink:#100809;--paper:#f1e7d6;--dim:rgba(241,231,214,.76);--faint:rgba(241,231,214,.56);--rule:rgba(241,231,214,.14);
   --oro:#e3b04b;--rojo:#c4182f;
-  --serif:"Instrument Serif","Times New Roman",serif;--sans:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:var(--sans);
-  --gut:clamp(18px,4vw,48px);--max:1200px;--hh:73px;--dock:72px;
+  --serif:"Instrument Serif","Times New Roman",serif;--sans:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --gut:clamp(16px,3.6vw,56px);--max:1280px;--k:1;--z:1;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{background:var(--void);color:var(--paper);color-scheme:dark;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{font:400 17px/1.65 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
-img{display:block;max-width:100%;height:auto}
-a{color:inherit;text-decoration-color:rgba(227,176,75,.6);text-underline-offset:.2em;text-decoration-thickness:1px}
+html,body{height:100%;overflow:hidden;background:var(--void);color:var(--paper);color-scheme:dark}
+body{display:flex;flex-direction:column;height:100vh;height:100svh;font:400 17px/1.55 var(--sans);-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;overscroll-behavior:none}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration-color:rgba(227,176,75,.6);text-underline-offset:.2em}
 a:hover{color:var(--oro)}
 :focus-visible{outline:2px solid var(--oro);outline-offset:3px}
 em,i{font-style:italic}
-.skip{position:absolute;left:-999px;top:8px;z-index:99;background:var(--oro);color:var(--void);padding:10px 14px;font:500 14px var(--sans)}
+.skip{position:absolute;left:-999px;top:8px;z-index:99;background:var(--oro);color:var(--void);padding:10px 14px}
 .skip:focus{left:8px}
-.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gut)}
-.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.kicker,.label{font:500 12.5px/1.4 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--oro)}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gut);width:100%}
+.kicker{font:500 calc(12.5px * var(--k) * var(--z))/1.3 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--oro)}
+.meses-bar{flex:none}
 
 /* Cabecera */
-.top{border-bottom:1px solid var(--rule);background:var(--void)}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;height:72px}
+.top{flex:none;border-bottom:1px solid var(--rule)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}
-.brand .emb{height:44px;width:auto}.brand .wm{height:19px;width:auto}
-.top nav ul{display:flex;align-items:center;gap:clamp(16px,2.4vw,32px);list-style:none;font:500 15px/1 var(--sans)}
+.brand .emb{height:40px;width:auto}.brand .wm{height:17px;width:auto}
+.top nav ul{display:flex;align-items:center;gap:clamp(14px,2.2vw,30px);list-style:none;font:500 15px/1 var(--sans)}
 .top nav a{text-decoration:none;color:var(--dim)}
-.top nav a:hover,.top nav a[aria-current]{color:var(--paper)}
-.top nav a.cta{color:var(--void);background:var(--oro);padding:11px 16px;border-radius:2px}
-.top nav a.cta:hover{background:var(--paper);color:var(--void)}
+.top nav a:hover{color:var(--paper)}
+.top nav a.cta{color:var(--void);background:var(--oro);padding:10px 16px;border-radius:2px}
+.top nav a.cta:hover{background:var(--paper)}
 
-/* Botones */
-.btn{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:50px;padding:0 22px;font:500 15.5px/1.2 var(--sans);
-  border:1px solid rgba(227,176,75,.7);border-radius:2px;color:var(--paper);transition:background .2s,color .2s,border-color .2s}
-.btn:hover,.btn:focus-visible{background:rgba(227,176,75,.14);border-color:var(--oro);color:var(--paper)}
+/* Escenario de pantallas */
+.deck{flex:1 1 auto;min-height:0;position:relative;overflow:hidden;outline:none;background:radial-gradient(ellipse 60% 80% at 80% 40%,rgba(120,12,30,.22),transparent 70%)}
+.slide{position:absolute;inset:0;opacity:0;visibility:hidden;transform:translateX(5%);transition:opacity .45s ease,transform .6s cubic-bezier(.2,.7,.2,1),visibility 0s linear .6s}
+.slide.back{transform:translateX(-5%)}
+.slide.on{opacity:1;visibility:visible;transform:none;transition:opacity .45s ease,transform .6s cubic-bezier(.2,.7,.2,1),visibility 0s}
+.slide .in{height:100%;max-width:var(--max);margin:0 auto;padding:clamp(12px,3.2svh,44px) var(--gut);
+  display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);grid-template-rows:minmax(0,1fr);gap:clamp(20px,3.6vw,56px);align-items:center}
+.sm{position:relative;height:100%;min-height:0;display:flex;flex-direction:column;justify-content:center}
+.sm>picture,.sm>img:not(.round),.sm .frame,.sm>video,.sm .yt,.sm .voyage{width:100%;flex:1 1 auto;min-height:0;max-height:100%}
+.sm picture{display:block;position:relative;overflow:hidden;border-radius:2px}
+.sm picture img,.sm .frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sm .cap{flex:none;margin-top:8px;font-size:12.5px;color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st{min-height:0;max-height:100%;overflow:hidden;align-self:center}
+.st>*+*{margin-top:calc(clamp(10px,1.8svh,18px) * var(--k) * var(--z))}
+.st h1{font:400 calc(clamp(42px,min(6vw,11svh),108px) * var(--k) * var(--z))/.9 var(--serif);letter-spacing:-.025em}
+.st h1 em{display:block;color:var(--oro)}
+.st h2{font:400 calc(clamp(32px,min(4.2vw,8svh),70px) * var(--k) * var(--z))/.98 var(--serif);letter-spacing:-.02em;text-wrap:balance}
+.st h2 i{color:var(--oro)}
+.st h2.etitle{font-size:calc(clamp(24px,min(2.5vw,5svh),40px) * var(--k) * var(--z));line-height:1.12;color:var(--paper)}
+.st h2.big{font-size:calc(clamp(36px,min(5vw,9svh),84px) * var(--k) * var(--z))}
+.st p{font-size:calc(clamp(15.5px,min(1.3vw,2.5svh),20px) * var(--k) * var(--z));color:rgba(241,231,214,.88);max-width:58ch}
+.st p.lead{font:400 calc(clamp(20px,min(2vw,3.6svh),31px) * var(--k) * var(--z))/1.32 var(--serif);color:var(--paper)}
+.st p.lede{color:var(--dim)}
+.st p.small,.st .small{font-size:calc(14px * var(--k) * var(--z));color:var(--faint)}
+.st strong{font-weight:500;color:var(--paper)}
+.ctas{display:flex;flex-wrap:wrap;gap:10px}
+.btn{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 20px;font:500 15.5px/1.2 var(--sans);
+  border:1px solid rgba(227,176,75,.7);border-radius:2px;color:var(--paper);transition:background .2s,color .2s}
+.btn:hover,.btn:focus-visible{background:rgba(227,176,75,.14)}
 .btn.solid{background:var(--oro);border-color:var(--oro);color:var(--void)}
-.btn.solid:hover,.btn.solid:focus-visible{background:var(--paper);border-color:var(--paper);color:var(--void)}
-.btn:focus-visible{outline:2px solid var(--paper);outline-offset:3px}
+.btn.solid:hover,.btn.solid:focus-visible{background:var(--paper);border-color:var(--paper)}
 
-/* Portada: cabe entera en la pantalla, con su botón y la barra de abajo a la vista */
-.hero{--pad:clamp(14px,3.6svh,52px);--avail:calc(100svh - var(--mb,0px) - var(--hh) - var(--dock) - env(safe-area-inset-bottom));height:var(--avail);min-height:360px;overflow:hidden;
-  background:radial-gradient(ellipse 60% 80% at 80% 40%,rgba(120,12,30,.28),transparent 70%)}
-.hero .wrap{height:100%;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,64px);align-items:center;padding-top:var(--pad);padding-bottom:var(--pad)}
-.htext{min-height:0}
-.crumbs{font:400 13.5px/1.5 var(--sans);color:var(--faint);margin-bottom:clamp(10px,2svh,22px)}
-.crumbs ol{list-style:none;display:flex;flex-wrap:wrap;gap:8px}
-.crumbs li+li::before{content:"/";margin-right:8px;color:var(--rule)}
-.crumbs a{text-decoration:none;color:var(--dim)}
-.hero h1{font:400 clamp(42px,min(6.4vw,12svh),112px)/.9 var(--serif);letter-spacing:-.025em;margin:clamp(6px,1.4svh,14px) 0 clamp(12px,2.4svh,22px)}
-.hero h1 em{display:block;color:var(--oro)}
-.lede{font:400 clamp(16px,min(1.35vw,2.4svh),20px)/1.55 var(--sans);color:var(--dim);max-width:44ch}
-.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(14px,3svh,30px)}
-.hmedia{min-height:0;max-height:100%;display:flex;flex-direction:column;justify-content:center}
-.hmedia .frame{position:relative;width:100%;aspect-ratio:16/10;max-height:calc(var(--avail) - 2 * var(--pad) - 44px);overflow:hidden;background:#000;border-radius:2px;box-shadow:0 30px 80px -30px rgba(0,0,0,.9)}
-.hmedia picture,.hmedia img,.hmedia .hv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.hmedia img{object-position:58% 30%}
-.hmedia .hv{opacity:0;transition:opacity 1s}
-.hmedia .hv.on{opacity:1}
-.sound{all:unset;cursor:pointer;position:absolute;left:14px;bottom:14px;z-index:2;font:500 14px/1 var(--sans);color:var(--paper);background:rgba(7,2,3,.72);border:1px solid rgba(227,176,75,.7);padding:11px 15px;border-radius:40px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+/* Portada */
+.hero .frame{position:relative;overflow:hidden;background:#000;border-radius:2px}
+.hero .frame picture{position:absolute;inset:0}
+.hero .hv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s}
+.hero .hv.on{opacity:1}
+.sound{all:unset;cursor:pointer;position:absolute;left:12px;bottom:12px;z-index:2;font:500 14px/1 var(--sans);color:var(--paper);background:rgba(7,2,3,.72);border:1px solid rgba(227,176,75,.7);padding:10px 14px;border-radius:40px}
 .sound:hover,.sound:focus-visible{background:var(--oro);color:var(--void)}
-.hmedia figcaption{margin-top:10px;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-@media (max-height:800px){.crumbs{display:none}}
+.facts{display:flex;gap:28px;border-top:1px solid var(--rule);padding-top:calc(12px * var(--k) * var(--z))}
+.facts dt{font:500 11.5px/1.3 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+.facts dd{font:400 calc(19px * var(--k) * var(--z))/1.2 var(--serif)}
 
-/* Barra de abajo: Anterior · dónde estás · Siguiente. Siempre visible. */
-body{padding-bottom:calc(var(--dock) + env(safe-area-inset-bottom))}
-.dock{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(9,3,4,.97);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid rgba(227,176,75,.35);padding-bottom:env(safe-area-inset-bottom)}
-.dock .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px;height:var(--dock)}
-.dock button{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:10px;min-height:48px;border-radius:2px;font:500 15.5px/1.15 var(--sans);transition:background .2s,color .2s,opacity .2s}
-.dock button:focus-visible{outline:2px solid var(--oro);outline-offset:2px}
-.dock button[disabled]{opacity:.28;pointer-events:none}
-.dock .pv{justify-self:start;padding:0 16px;color:var(--paper);border:1px solid var(--rule)}
-.dock .pv:hover{border-color:var(--oro)}
-.dock .nx{justify-self:end;padding:0 18px;background:var(--oro);color:var(--void)}
-.dock .nx:hover{background:var(--paper)}
-.dock .nx .l{font-weight:400;opacity:.75}
-.dock .now{flex-direction:column;justify-content:center;align-items:center;gap:6px;padding:4px 14px;color:var(--paper);font:400 19px/1 var(--serif)}
-.dock .now:hover{background:rgba(241,231,214,.06)}
-.dock .dots{display:flex;gap:5px}
-.dock .dots i{width:6px;height:6px;border-radius:50%;background:rgba(241,231,214,.22)}
-.dock .dots i.on{background:var(--oro)}
-.sheet{position:fixed;left:0;right:0;bottom:calc(var(--dock) + env(safe-area-inset-bottom));z-index:39;background:#0d0607;border-top:1px solid var(--rule);box-shadow:0 -30px 60px rgba(0,0,0,.6);max-height:70svh;overflow:auto}
-.sheet .wrap{padding-top:18px;padding-bottom:18px}
-.sheet ol{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:10px}
-.sheet button{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;padding:13px 14px;border:1px solid var(--rule);border-radius:2px;font:400 19px/1.1 var(--serif);color:var(--paper)}
-.sheet button small{display:block;font:500 12px/1 var(--sans);letter-spacing:.1em;color:var(--oro);margin-bottom:6px}
-.sheet button:hover,.sheet button.on{border-color:var(--oro);background:rgba(227,176,75,.08)}
-.sec.arrive{animation:arrive .7s cubic-bezier(.2,.7,.2,1)}
-@keyframes arrive{from{opacity:.25;transform:translateY(14px)}to{opacity:1;transform:none}}
+/* Pantallas solo de texto */
+.slide.text .in{grid-template-columns:minmax(0,1fr);justify-items:start}
+.slide.text .st{width:100%}
+.slide.end .st{max-width:860px}
 
-/* Datos */
-.facts{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);background:var(--ink)}
-.facts dl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
-.facts div{padding:20px 18px 20px 0}
-.facts div+div{padding-left:18px;border-left:1px solid var(--rule)}
-.facts dt{font:500 12px/1.4 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin-bottom:6px}
-.facts dd{font:400 21px/1.2 var(--serif)}
-.facts dd i{color:var(--oro)}
-
-/* Índice fijo */
-.toc{position:sticky;top:0;z-index:15;background:rgba(7,2,3,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
-.toc .wrap{display:flex;gap:clamp(18px,2.4vw,30px);align-items:center;overflow-x:auto;scrollbar-width:none;min-height:54px}
-.toc .wrap::-webkit-scrollbar{display:none}
-.toc a{flex:none;font:500 14.5px/1 var(--sans);text-decoration:none;color:var(--dim);padding:8px 0;border-bottom:2px solid transparent}
-.toc a.on,.toc a:hover{color:var(--paper);border-color:var(--oro)}
-.toc .go{margin-left:auto;color:var(--oro)}
-
-/* Secciones */
-section{scroll-margin-top:64px}
-.sec{padding:clamp(64px,8.5vw,120px) 0 0}
-.head{display:flex;align-items:baseline;gap:clamp(12px,1.6vw,22px);margin-bottom:clamp(24px,3.4vw,44px)}
-.head .num{font:italic 400 clamp(28px,2.6vw,40px)/1 var(--serif);color:var(--oro)}
-.head h2{font:400 clamp(36px,4.4vw,66px)/1 var(--serif);letter-spacing:-.02em;text-wrap:balance}
-.head h2 i{color:var(--oro)}
-.cols{display:grid;grid-template-columns:240px minmax(0,1fr);gap:clamp(28px,4.5vw,64px)}
-.side{font:400 15px/1.55 var(--sans);color:var(--dim)}
-.side b{display:block;font:500 12px/1.4 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--oro);margin-bottom:4px}
-.side p+p{margin-top:18px}
-.prose{max-width:68ch}
-.prose p{margin-bottom:1.1em;color:rgba(241,231,214,.88)}
-.prose p.big{font:400 clamp(21px,1.9vw,27px)/1.38 var(--serif);color:var(--paper)}
-.prose p.big::first-letter{font-size:2.6em;float:left;line-height:.82;margin:.08em .08em 0 0;color:var(--oro);font-style:italic}
-.etitle{font:400 clamp(22px,2.1vw,30px)/1.2 var(--serif);color:var(--oro);margin-bottom:18px;max-width:32ch;text-wrap:balance}
-.etitle + .big::first-letter{font-size:1em;float:none;margin:0;color:inherit;font-style:normal}
-.prose strong{font-weight:500;color:var(--paper)}
-.pull{margin:clamp(40px,6vw,72px) 0 0;padding:4px 0 4px clamp(18px,2vw,28px);border-left:2px solid var(--oro);max-width:28ch;font:italic 400 clamp(28px,3.2vw,46px)/1.12 var(--serif);color:var(--paper)}
-.pull::before{content:"«"}.pull .q::after{content:"»"}
-.pull footer{margin-top:14px;font:400 14px/1.5 var(--sans);font-style:normal;color:var(--dim)}
-.pull footer a{color:var(--oro)}
-figure figcaption{font:400 13.5px/1.5 var(--sans);color:var(--faint)}
-.sfig{margin:clamp(36px,5vw,60px) 0 0;max-width:900px}
-.sfig img{width:100%;height:auto;border-radius:2px}
-.sfig figcaption{margin-top:10px}
-.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,56px);align-items:start}
+/* Cita */
+.pull p{font:italic 400 calc(clamp(28px,min(3.4vw,6svh),54px) * var(--k) * var(--z))/1.12 var(--serif)!important;color:var(--paper)!important;max-width:22ch!important}
+.pull footer{margin-top:10px;font-size:14px;color:var(--dim)}
 
 /* Mapa */
-.voyage{margin-top:clamp(36px,5vw,60px);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);position:relative}
-.voyage svg{width:100%;height:auto;display:block}
+.voyage{position:relative;display:flex;align-items:center;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.voyage svg{width:100%;height:100%;display:block}
 .voyage .grat{stroke:rgba(241,231,214,.06);stroke-width:.6;fill:none}
 .voyage .eq{stroke:rgba(241,231,214,.12);stroke-dasharray:2 4}
 .voyage .route{fill:none;stroke:var(--oro);stroke-width:1.8;stroke-linecap:round}
@@ -179,26 +129,27 @@ figure figcaption{font:400 13.5px/1.5 var(--sans);color:var(--faint)}
 .voyage .city.key circle{fill:var(--oro)}
 .voyage .city .halo{fill:none;stroke:var(--oro);stroke-width:1;opacity:.6;transform-box:fill-box;transform-origin:center;animation:halo 2.8s ease-out infinite}
 @keyframes halo{from{transform:scale(1);opacity:.7}to{transform:scale(4);opacity:0}}
-.voyage .city text{font:500 12px var(--sans);letter-spacing:.04em;fill:var(--dim)}
-.voyage .city.key text{fill:var(--paper);font-size:14px}
-.voyage .city text.yr{fill:var(--oro);font-size:12px}
-.stations{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--rule)}
-.stations li{list-style:none;padding:22px 18px 24px 0}
+.voyage .city text{font:500 13px var(--sans);fill:var(--dim)}
+.voyage .city.key text{fill:var(--paper);font-size:16px}
+.voyage .city text.yr{fill:var(--oro);font-size:13px}
+
+/* Recorrido en cuatro paradas */
+.stations{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--rule)}
+.stations li{padding:calc(16px * var(--k) * var(--z)) 18px 0 0}
 .stations li+li{padding-left:18px;border-left:1px solid var(--rule)}
-.stations .y{font:italic 400 30px/1 var(--serif);color:var(--oro)}
-.stations h3{font:400 23px/1.15 var(--serif);margin:8px 0 6px}
-.stations p{font-size:15px;line-height:1.55;color:var(--dim)}
+.stations .y{display:block;font:italic 400 calc(clamp(26px,3vw,40px) * var(--k) * var(--z))/1 var(--serif);color:var(--oro)}
+.stations b{display:block;font:400 calc(24px * var(--k) * var(--z))/1.15 var(--serif);margin:6px 0 4px}
+.stations p{font-size:calc(15.5px * var(--k) * var(--z))!important;color:var(--dim)!important}
 
 /* Repertorio y compás */
-.palos{list-style:none;display:flex;flex-wrap:wrap;gap:2px 0;font:400 clamp(26px,3vw,44px)/1.2 var(--serif);margin:clamp(36px,5vw,56px) 0 10px}
+.palos{list-style:none;display:flex;flex-wrap:wrap;font:400 calc(clamp(28px,min(3.6vw,6.4svh),58px) * var(--k) * var(--z))/1.18 var(--serif)}
 .palos li:not(:last-child)::after{content:"·";color:var(--oro);margin:0 .3em}
 .palos li.cadiz{font-style:italic;color:var(--oro)}
-.palos-note{font:400 14px/1.5 var(--sans);color:var(--faint)}
-.compasrow{display:flex;align-items:center;gap:clamp(20px,3vw,40px);margin-top:clamp(30px,4vw,48px);padding:22px clamp(18px,2.4vw,30px);background:var(--ink);border:1px solid var(--rule);border-radius:2px;max-width:760px}
-.compas{display:flex;align-items:center;gap:22px;flex:none}
-.compas svg{width:120px;height:auto;overflow:visible;flex:none}
+.compasrow{display:flex;align-items:center;gap:22px;padding:calc(14px * var(--k) * var(--z)) 18px;background:var(--ink);border:1px solid var(--rule);border-radius:2px;max-width:760px}
+.compas{display:flex;align-items:center;gap:18px;flex:none}
+.compas svg{width:calc(104px * var(--k) * var(--z));height:auto;overflow:visible;flex:none}
 .compas .t{fill:none;stroke:var(--rule);stroke-width:1}
-.compas .b{fill:var(--paper);opacity:.35;transition:opacity .08s,fill .08s}
+.compas .b{fill:var(--paper);opacity:.35}
 .compas .b.ac{fill:var(--oro);opacity:.7}
 .compas .b.on{opacity:1;fill:var(--paper)}
 .compas .b.ac.on{fill:var(--oro)}
@@ -207,342 +158,211 @@ figure figcaption{font:400 13.5px/1.5 var(--sans);color:var(--faint)}
 .compas .hand{stroke:var(--oro);stroke-width:1;opacity:.55}
 .compas button{all:unset;cursor:pointer;font:500 15px/1.2 var(--sans);color:var(--void);background:var(--oro);padding:12px 16px;border-radius:2px;white-space:nowrap}
 .compas button:hover,.compas button[aria-pressed=true]{background:var(--paper)}
-.compas p{display:none}
-.compasnote{font-size:15px;color:var(--dim);line-height:1.55}
 
 /* Reconocimientos */
 .awards{list-style:none;border-top:1px solid var(--rule)}
-.awards li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:24px;padding:22px 0;border-bottom:1px solid var(--rule)}
-.awards .y{font:italic 400 34px/1 var(--serif);color:var(--oro)}
-.awards h3{font:400 24px/1.2 var(--serif);margin-bottom:4px}
-.awards p{color:var(--dim);font-size:15.5px}
+.awards li{display:grid;grid-template-columns:calc(84px * var(--k) * var(--z)) minmax(0,1fr);gap:16px;padding:calc(14px * var(--k) * var(--z)) 0;border-bottom:1px solid var(--rule)}
+.awards .y{font:italic 400 calc(30px * var(--k) * var(--z))/1 var(--serif);color:var(--oro)}
+.awards b{display:block;font:400 calc(23px * var(--k) * var(--z))/1.15 var(--serif);margin-bottom:4px}
+.awards p{font-size:calc(15.5px * var(--k) * var(--z))!important;color:var(--dim)!important}
 
 /* Discos */
-.discs{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,36px)}
-.disc .sleeve{aspect-ratio:1;position:relative;overflow:hidden;background:var(--ink);border:1px solid var(--rule);display:grid;place-items:center;border-radius:2px}
-.disc .sleeve::before{content:"";position:absolute;width:86%;aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(circle,#0b0506 0 1.4px,#140a0c 1.4px 2.8px);transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
-.disc .sleeve::after{content:"";position:absolute;width:30%;aspect-ratio:1;border-radius:50%;background:var(--c,var(--rojo));box-shadow:inset 0 0 0 6px rgba(0,0,0,.25)}
-.disc:hover .sleeve::before{transform:rotate(200deg)}
-.disc .sleeve span{position:relative;z-index:1;font:italic 400 clamp(15px,1.5vw,20px)/1 var(--serif);color:var(--paper);text-align:center;max-width:26%}
-.disc h3{font:400 26px/1.1 var(--serif);margin:16px 0 6px}
-.disc p{font-size:15px;color:var(--dim)}
-.disc .meta{font:500 12px/1.5 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--oro);margin-top:10px}
+.discs{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,40px);width:100%}
+.disc .sleeve{aspect-ratio:1;max-height:calc(34svh * var(--k) * var(--z));margin:0 auto 0 0;position:relative;overflow:hidden;background:var(--ink);border:1px solid var(--rule);display:grid;place-items:center;border-radius:2px}
+.disc .sleeve::before{content:"";position:absolute;width:86%;aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(circle,#0b0506 0 1.4px,#140a0c 1.4px 2.8px)}
+.disc .sleeve::after{content:"";position:absolute;width:30%;aspect-ratio:1;border-radius:50%;background:var(--c,var(--rojo))}
+.disc .sleeve span{position:relative;z-index:1;font:italic 400 calc(clamp(13px,1.4vw,19px) * var(--k) * var(--z))/1 var(--serif);text-align:center;max-width:26%}
+.disc b{display:block;font:400 calc(24px * var(--k) * var(--z))/1.1 var(--serif);margin:12px 0 4px}
+.disc p{font-size:calc(15px * var(--k) * var(--z))!important;color:var(--dim)!important}
 
 /* Entrevista */
-.player{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);border:1px solid var(--rule);background:#050102;height:min(72vh,640px);min-height:500px;border-radius:2px;overflow:hidden}
-.stage{position:relative;display:flex;flex-direction:column;min-width:0;border-right:1px solid var(--rule)}
-.stage video{width:100%;flex:1;min-height:0;background:#000;object-fit:contain;display:block}
-.nowcap{min-height:4.8em;padding:14px 20px 16px;border-top:1px solid var(--rule);font:italic 400 clamp(18px,1.6vw,23px)/1.3 var(--serif);color:var(--paper)}
+.player .in{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}
+.player .sm video{width:100%;height:100%;background:#000;object-fit:contain;border-radius:2px}
+.nowcap{font:italic 400 calc(clamp(18px,min(1.7vw,3svh),24px) * var(--k) * var(--z))/1.3 var(--serif)!important;color:var(--paper)!important;min-height:4.2em}
 .nowcap b{display:block;font:500 12px/1 var(--sans);font-style:normal;letter-spacing:.1em;text-transform:uppercase;color:var(--oro);margin-bottom:8px}
 .nowcap b.e{color:var(--dim)}
-.chapters{display:flex;overflow-x:auto;scrollbar-width:thin;border-top:1px solid var(--rule)}
-.chapters button{all:unset;flex:none;cursor:pointer;padding:12px 16px;font:500 13.5px/1.3 var(--sans);color:var(--dim);border-right:1px solid var(--rule);white-space:nowrap}
-.chapters button span{color:var(--faint);margin-right:8px;font-variant-numeric:tabular-nums}
-.chapters button:hover,.chapters button.on{color:var(--paper);background:rgba(227,176,75,.08)}
+.chapters{display:flex;flex-direction:column;border-top:1px solid var(--rule);max-height:calc(36svh * var(--k) * var(--z));overflow-y:auto}
+.chapters button{all:unset;cursor:pointer;padding:calc(9px * var(--k) * var(--z)) 4px;font:500 calc(14.5px * var(--k) * var(--z))/1.3 var(--sans);color:var(--dim);border-bottom:1px solid var(--rule)}
+.chapters button span{color:var(--faint);margin-right:10px;font-variant-numeric:tabular-nums}
+.chapters button:hover,.chapters button.on{color:var(--paper)}
 .chapters button.on span{color:var(--oro)}
-.chapters button:focus-visible{outline:2px solid var(--oro);outline-offset:-2px}
-.transcript{display:flex;flex-direction:column;min-height:0}
-.transcript header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--rule);font:500 13.5px/1 var(--sans);color:var(--dim)}
-.transcript header label{display:flex;gap:8px;align-items:center;cursor:pointer}
-.transcript header input{accent-color:var(--oro);width:16px;height:16px}
-.tx{flex:1;overflow-y:auto;padding:0 0 40px;scroll-behavior:smooth;overscroll-behavior:contain}
-.tx h4{position:sticky;top:0;background:#050102;padding:14px 16px 8px;font:500 12px/1.2 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--oro);z-index:1}
-.tx p{display:grid;grid-template-columns:40px minmax(0,1fr);gap:10px;padding:7px 16px;cursor:pointer;font-size:15px;line-height:1.5;color:var(--dim);border-left:2px solid transparent;transition:color .2s,background .2s}
-.tx p:hover{color:var(--paper);background:rgba(241,231,214,.03)}
-.tx p time{font:400 12.5px/1.9 var(--sans);color:var(--faint);font-variant-numeric:tabular-nums}
+.person .in{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+.person .sm{align-items:center}
+.person .round{width:min(100%,calc(42svh * var(--k) * var(--z)));aspect-ratio:1;height:auto;border-radius:50%;object-fit:cover;border:1px solid var(--oro)}
+.txpanel{position:fixed;z-index:60;right:0;top:0;bottom:0;width:min(520px,100%);display:flex;flex-direction:column;background:#0b0506;border-left:1px solid var(--rule);box-shadow:-30px 0 60px rgba(0,0,0,.6)}
+.txpanel[hidden]{display:none}
+.txpanel header{display:flex;gap:14px;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--rule);font-size:14px;color:var(--dim)}
+.txpanel header b{font:400 22px/1 var(--serif);color:var(--paper)}
+.txpanel header label{display:flex;gap:8px;align-items:center;margin-left:auto}
+.txpanel header button{all:unset;cursor:pointer;padding:8px 10px;border:1px solid var(--rule);border-radius:2px;color:var(--paper)}
+.tx{flex:1;overflow-y:auto;padding:0 0 40px;overscroll-behavior:contain}
+.tx h4{position:sticky;top:0;background:#0b0506;padding:14px 18px 8px;font:500 12px/1.2 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--oro)}
+.tx p{display:grid;grid-template-columns:40px minmax(0,1fr);gap:10px;padding:7px 18px;cursor:pointer;font-size:15.5px;line-height:1.5;color:var(--dim);border-left:2px solid transparent}
+.tx p:hover{color:var(--paper)}
+.tx p time{font-size:12.5px;line-height:1.9;color:var(--faint);font-variant-numeric:tabular-nums}
 .tx p.e{font-style:italic}
-.tx p.e span::before{content:"— ";color:var(--faint)}
+.tx p.e span::before{content:"— "}
 .tx p.now{color:var(--paper);background:rgba(227,176,75,.07);border-left-color:var(--oro)}
 .tx p.now time{color:var(--oro)}
 .tx p.sing span{color:var(--oro);font-style:italic}
-.credits{display:flex;flex-wrap:wrap;gap:22px 40px;align-items:center;margin-top:28px}
-.who{display:flex;gap:22px;align-items:center}
-.who img{width:clamp(120px,13vw,180px);height:clamp(120px,13vw,180px);border-radius:50%;object-fit:cover;border:1px solid var(--oro)}
-.who b{display:block;font:400 clamp(28px,2.6vw,36px)/1.05 var(--serif);margin:4px 0}
-.who span{font-size:15px;color:var(--dim)}
-.who small{font:500 12px/1.5 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--oro)}
-.credits .note{font:400 13.5px/1.6 var(--sans);color:var(--faint);max-width:52ch;margin-left:auto}
 
 /* Vídeos */
-.yt{position:relative;aspect-ratio:16/9;background:#000;overflow:hidden;border-radius:2px}
+.yt{position:relative;background:#000;overflow:hidden;border-radius:2px}
+.video .sm .yt{aspect-ratio:16/9;flex:none;height:auto;max-height:100%}
 .yt button{all:unset;cursor:pointer;position:absolute;inset:0;display:grid;place-items:center}
-.yt button img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.75;transition:opacity .3s,transform 1.2s}
-.yt button:hover img{opacity:.92;transform:scale(1.03)}
-.yt button .play{position:relative;display:flex;gap:12px;align-items:center;font:500 15px/1 var(--sans);padding:14px 20px;background:rgba(7,2,3,.75);border:1px solid rgba(227,176,75,.7);border-radius:40px}
-.yt button .play::before{content:"";border-left:11px solid var(--oro);border-top:7px solid transparent;border-bottom:7px solid transparent}
-.yt button:focus-visible .play{outline:2px solid var(--paper);outline-offset:4px}
+.yt button img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.78}
+.yt button:hover img{opacity:.95}
+.yt .play{position:relative;display:flex;gap:12px;align-items:center;font:500 15px/1 var(--sans);padding:14px 20px;background:rgba(7,2,3,.75);border:1px solid rgba(227,176,75,.7);border-radius:40px}
+.yt .play::before{content:"";border-left:11px solid var(--oro);border-top:7px solid transparent;border-bottom:7px solid transparent}
 .yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.vids{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,48px)}
-.suma{margin-top:clamp(40px,6vw,64px);max-width:900px}
-.yt + h3{font:400 26px/1.15 var(--serif);margin:16px 0 4px}
-.vnote{font-size:15px;color:var(--dim)}
-.privacy{font:400 13px/1.5 var(--sans);color:var(--faint);margin-top:8px}
 
 /* Galería */
-.gal{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:clamp(80px,9vw,130px);gap:clamp(6px,.9vw,12px)}
-.gal button{all:unset;cursor:zoom-in;position:relative;overflow:hidden;background:var(--ink);border-radius:2px}
-.gal button picture{display:block;width:100%;height:100%}
-.gal button img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.gallery .in{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);align-items:stretch}
+.gallery .st{order:-1;display:flex;gap:18px;align-items:baseline}
+.gallery .st>*+*{margin-top:0}
+.gal{height:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:minmax(0,1fr);gap:clamp(6px,1vw,14px)}
+.gal button{all:unset;cursor:zoom-in;position:relative;overflow:hidden;background:var(--ink);border-radius:2px;min-height:0}
+.gal button picture{position:absolute;inset:0}
+.gal button img{width:100%;height:100%;object-fit:cover;transition:transform 1s}
 .gal button:hover img{transform:scale(1.04)}
-.gal button:focus-visible{outline:2px solid var(--oro);outline-offset:2px}
 .gal button span{display:none}
-.gal .g1{grid-column:span 7;grid-row:span 4}.gal .g2{grid-column:span 5;grid-row:span 2}.gal .g3{grid-column:span 5;grid-row:span 2}
-.gal .g4{grid-column:span 4;grid-row:span 2}.gal .g5{grid-column:span 4;grid-row:span 2}.gal .g6{grid-column:span 4;grid-row:span 2}
-.gal .g7{grid-column:span 5;grid-row:span 3}.gal .g8{grid-column:span 7;grid-row:span 3}
-.gal .g9{grid-column:span 3;grid-row:span 2}.gal .g10{grid-column:span 3;grid-row:span 2}.gal .g11{grid-column:span 3;grid-row:span 2}.gal .g12{grid-column:span 3;grid-row:span 2}
 dialog.lb{margin:auto;border:0;padding:0;background:transparent;max-width:min(1400px,96vw);max-height:94vh;color:var(--paper)}
 dialog.lb::backdrop{background:rgba(7,2,3,.95)}
-dialog.lb img{max-height:82vh;width:auto;margin:0 auto}
-dialog.lb .bar{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-top:12px;font:400 14px/1.5 var(--sans);color:var(--dim)}
+dialog.lb img{max-height:80vh;width:auto;margin:0 auto}
+dialog.lb .bar{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-top:12px;font-size:14px;color:var(--dim)}
 dialog.lb button{all:unset;cursor:pointer;font:500 14.5px/1 var(--sans);color:var(--paper);padding:10px 14px;border:1px solid var(--rule);border-radius:2px}
-dialog.lb button:hover,dialog.lb button:focus-visible{color:var(--oro);border-color:var(--oro)}
-dialog.lb .nav{display:flex;gap:10px;flex:none}
+dialog.lb .nav{display:flex;gap:8px}
 
-/* Contratación */
-.hire{margin-top:clamp(72px,10vw,140px);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);background:radial-gradient(ellipse 70% 120% at 85% 50%,rgba(196,24,47,.22),transparent 60%),var(--ink)}
-.hire .wrap{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center;padding-top:clamp(48px,6.5vw,88px);padding-bottom:clamp(48px,6.5vw,88px)}
-.hire h2{font:400 clamp(36px,4.4vw,64px)/1 var(--serif);letter-spacing:-.02em}
-.hire h2 i{color:var(--oro)}
-.hire p{color:var(--dim);margin:16px 0 0;max-width:46ch}
-.hire .act{display:flex;flex-direction:column;gap:14px;align-items:flex-start}
-.hire small{font:400 13.5px/1.6 var(--sans);color:var(--faint)}
+/* Fuentes */
+.sources summary{cursor:pointer;font-size:14px;color:var(--dim)}
+.sources ol{margin-top:10px;padding-left:20px;font-size:13px;line-height:1.55;color:var(--dim);max-height:30svh;overflow:auto}
 
-/* Fuentes y pie */
-.sources{margin-top:clamp(56px,7vw,96px)}
-.sources ol{font:400 14.5px/1.7 var(--sans);color:var(--dim);padding-left:22px}
-.sources li{margin-bottom:6px}
-.sources li::marker{color:var(--oro)}
-.foot{margin-top:clamp(56px,7vw,96px);border-top:1px solid var(--rule);padding:30px 0 48px;font:400 14px/1.7 var(--sans);color:var(--faint)}
-.foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px}
-.foot nav{display:flex;gap:22px;flex-wrap:wrap}
-.foot a{color:var(--dim);text-decoration:none}
-.foot .flogo{flex-basis:100%}
-.foot .flogo img{width:200px;margin-bottom:8px}
+/* Barra de abajo */
+.dock{flex:none;background:rgba(9,3,4,.98);border-top:1px solid rgba(227,176,75,.35);padding-bottom:env(safe-area-inset-bottom);z-index:40}
+.dock .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px;height:70px}
+.dock button{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:10px;min-height:48px;border-radius:2px;font:500 15.5px/1.15 var(--sans)}
+.dock button:focus-visible{outline:2px solid var(--oro);outline-offset:2px}
+.dock button[disabled]{opacity:.28;pointer-events:none}
+.dock .pv{justify-self:start;padding:0 16px;color:var(--paper);border:1px solid var(--rule)}
+.dock .pv:hover{border-color:var(--oro)}
+.dock .nx{justify-self:end;padding:0 18px;background:var(--oro);color:var(--void)}
+.dock .nx:hover{background:var(--paper)}
+.dock .nx .l{font-weight:400;opacity:.75}
+.dock .now{flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:4px 12px;color:var(--paper);font:400 19px/1 var(--serif);min-width:0}
+.dock .now .ct{font:500 12px/1 var(--sans);color:var(--faint)}
+.dock .dots{display:flex;gap:5px}
+.dock .dots i{width:6px;height:6px;border-radius:50%;background:rgba(241,231,214,.22)}
+.dock .dots i.on{background:var(--oro)}
+.sheet{position:fixed;left:0;right:0;bottom:calc(71px + env(safe-area-inset-bottom));z-index:39;background:#0d0607;border-top:1px solid var(--rule);box-shadow:0 -30px 60px rgba(0,0,0,.6)}
+.sheet .wrap{padding-top:16px;padding-bottom:16px}
+.sheet ol{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:10px}
+.sheet button{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;padding:12px 14px;border:1px solid var(--rule);border-radius:2px;font:400 19px/1.1 var(--serif)}
+.sheet button small{display:block;font:500 12px/1 var(--sans);letter-spacing:.1em;color:var(--oro);margin-bottom:6px}
+.sheet button:hover,.sheet button.on{border-color:var(--oro);background:rgba(227,176,75,.08)}
 
-/* Aparición suave */
-.rv{opacity:0;transform:translateY(18px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
-.rv.in{opacity:1;transform:none}
-.voyage .route{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);transition:stroke-dashoffset 2.6s cubic-bezier(.6,.05,.25,1) var(--d,0s)}
-.voyage.in .route{stroke-dashoffset:0}
-.voyage.in .route.tour{stroke-dasharray:1 5;stroke-dashoffset:0}
-.voyage .city{opacity:0;transition:opacity .8s var(--d,0s)}
-.voyage.in .city{opacity:1}
-
-/* Escritorio: fotos, citas y repertorio alineados con la columna de texto */
-@media (min-width:1021px){
-  .sfig,.pull,.palos,.palos-note,.compasrow{margin-left:calc(240px + clamp(28px,4.5vw,64px))}
-  .sfig{max-width:820px}
-}
-/* ── Tableta ── */
-@media (max-width:1020px){
-  .toc{display:none}
-  section{scroll-margin-top:0}
-  .hero .wrap{display:flex;flex-direction:column;align-items:stretch;gap:clamp(12px,2.4svh,26px);padding-top:0}
-  .hmedia{order:-1;flex:1 1 0;min-height:110px;margin:0 calc(var(--gut) * -1)}
-  .hmedia .frame{aspect-ratio:auto;height:100%;max-height:none;border-radius:0;box-shadow:none}
-  .hmedia figcaption{display:none}
-  .htext{flex:none}
-  .lede{max-width:60ch}
-  .sheet ol{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .facts dl{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .facts div,.facts div+div{padding:16px 14px;border-left:0;border-top:1px solid var(--rule)}
-  .facts div:nth-child(even){border-left:1px solid var(--rule)}
-  .facts div:first-child{grid-column:span 2;border-top:0;padding-left:0}
-  .facts div:nth-child(odd):not(:first-child){padding-left:0}
-  .cols{grid-template-columns:1fr;gap:22px}
-  aside.side{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px 28px;order:2}
-  aside.side p+p{margin-top:0}
-  .player{grid-template-columns:1fr;height:auto;min-height:0}
-  .stage{border-right:0}
-  .stage video{flex:none;aspect-ratio:16/9;height:auto}
-  .transcript{height:56vh;border-top:1px solid var(--rule)}
+/* ── En vertical (móviles y tabletas): imagen arriba, texto debajo ── */
+@media (orientation:portrait),(max-width:760px){
+  .slide .in{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr) auto;gap:clamp(10px,2svh,22px);align-items:stretch;padding-top:0}
+  .slide.text .in,.slide.gallery .in{grid-template-rows:minmax(0,1fr);padding-top:clamp(12px,2.4svh,28px)}
+  .slide.gallery .in{grid-template-rows:auto minmax(0,1fr)}
+  .slide.text .st{align-self:center}
+  .sm{margin:0 calc(var(--gut) * -1);min-height:90px}
+  .sm picture,.hero .frame,.sm>video{border-radius:0}
+  .sm .cap{padding:0 var(--gut)}
+  .st{align-self:end}
+  .gal{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr))}
   .stations{grid-template-columns:1fr 1fr}
   .stations li:nth-child(3){padding-left:0;border-left:0}
-  .stations li:nth-child(n+3){border-top:1px solid var(--rule)}
-  .hire .wrap{grid-template-columns:1fr}
+  .stations li:nth-child(n+3){border-top:1px solid var(--rule);margin-top:12px}
+  .person .sm{margin:0;padding-top:clamp(12px,2.4svh,28px)}
+  .player .sm{margin:0 calc(var(--gut) * -1)}
+  .video .sm{margin:0 calc(var(--gut) * -1);justify-content:flex-start;padding-top:0}
+  .video .sm .yt{border-radius:0;width:100%}
+  .chapters{max-height:calc(24svh * var(--k) * var(--z))}
+  .txpanel{width:100%}
+  .sheet ol{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 /* ── Móvil ── */
 @media (max-width:640px){
-  body{font-size:16.5px}
-  :root{--hh:63px;--dock:66px}
-  .top .wrap{height:62px}
-  .brand .emb{height:38px}.brand .wm{height:16px}
+  body{font-size:16px}
+  .top .wrap{height:56px}
+  .brand .emb{height:34px}.brand .wm{height:15px}
   .top nav .opt{display:none}
-  .top nav a.cta{padding:10px 14px;font-size:14.5px}
-  .crumbs{display:none}
-  .hmedia img{object-position:40% 30%}
-  .hero h1{font-size:clamp(40px,min(14vw,8.5svh),72px);margin:6px 0 12px}
-  .lede{font-size:15.5px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-  .ctas .btn{flex:1 1 100%}
-  .dock .wrap{gap:8px;grid-template-columns:auto minmax(0,1fr) auto}
-  .dock .nx{max-width:54vw}.dock .nx b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .dock .now{min-width:0}.dock .now #dkname{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .top nav a.cta{padding:9px 13px;font-size:14.5px}
+  .facts{display:none}
+  .discs{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .disc p{display:none}
+  .disc b{font-size:calc(17px * var(--k) * var(--z))}
+  .compasrow{flex-direction:column;align-items:flex-start;gap:12px}
+  .dock .wrap{height:62px;gap:8px;grid-template-columns:auto minmax(0,1fr) auto}
   .dock .pv{padding:0 14px}.dock .pv .l{display:none}
-  .dock .nx{padding:0 14px;flex-direction:row;gap:8px}.dock .nx .l{display:none}
-  .dock .now{font-size:16px;padding:4px 6px}
+  .dock .nx{padding:0 14px;max-width:52vw}.dock .nx .l{display:none}
+  .dock .nx b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .dock .now{font-size:16px;padding:4px 4px}
+  .dock .now .nm{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .sheet{bottom:calc(63px + env(safe-area-inset-bottom))}
   .sheet ol{grid-template-columns:1fr 1fr}
-  .head{flex-direction:column;gap:4px}
-  .split{grid-template-columns:1fr}
-  .discs{grid-template-columns:1fr 1fr}
-  .discs li:last-child{grid-column:span 2;max-width:50%}
-  .disc h3{font-size:22px}
-  .awards li{grid-template-columns:1fr;gap:4px}
-  .stations{grid-template-columns:1fr}
-  .stations li,.stations li+li,.stations li:nth-child(3){padding:16px 0;border-left:0;border-top:1px solid var(--rule)}
-  .stations li:first-child{border-top:0}
   .voyage .city:not(.key) text{display:none}
   .voyage .city.key text{font-size:30px}.voyage .city text.yr{font-size:24px}
-  .compasrow{flex-direction:column;align-items:flex-start}
-  .vids{grid-template-columns:1fr}
-  .gal{grid-template-columns:repeat(6,1fr);grid-auto-rows:26vw}
-  .gal .g1{grid-column:span 6;grid-row:span 3}.gal .g2,.gal .g3,.gal .g4,.gal .g5,.gal .g9,.gal .g10,.gal .g11,.gal .g12{grid-column:span 3;grid-row:span 2}.gal .g6,.gal .g7,.gal .g8{grid-column:span 6;grid-row:span 2}
-  .credits .note{margin-left:0}
-  .who img{width:110px;height:110px}
-  .toc .go{display:none}
-  .toc .wrap{-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent);padding-right:40px}
+  .gallery .st .small{display:none}
 }
-@media (max-width:380px){.brand .wm{height:13px}.brand .emb{height:32px}.brand{gap:7px}.top nav a.cta{padding:9px 12px}}
-/* ── Móvil en horizontal ── */
-@media (max-height:700px) and (max-width:1020px){.lede{-webkit-line-clamp:2}}
-@media (max-height:590px) and (max-width:1020px){.lede{display:none}}
+@media (max-width:380px){.brand .wm{height:13px}.brand .emb{height:30px}.brand{gap:7px}}
+/* ── Pantallas bajas (móvil en horizontal) ── */
 @media (max-height:520px) and (orientation:landscape){
-  :root{--hh:53px;--dock:58px}
-  .top .wrap{height:52px}.brand .emb{height:32px}.brand .wm{height:14px}
-  .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center;gap:24px;padding-top:12px;padding-bottom:12px}
-  .hmedia{order:0;margin:0;height:100%}
-  .hmedia .frame{height:100%;border-radius:2px}
-  .hero h1{font-size:clamp(32px,12svh,54px);margin:2px 0 8px}
-  .hero h1 em{display:inline}
-  .hero .kicker{font-size:11.5px}
-  .lede{display:none}
-  .ctas{margin-top:10px}.btn{min-height:44px}
-  .dock button{min-height:42px}
+  .top .wrap{height:48px}.brand .emb{height:30px}.brand .wm{height:13px}
+  .top nav a.cta{padding:8px 12px}
+  .dock .wrap{height:54px}.dock button{min-height:40px}
+  .sheet{bottom:calc(55px + env(safe-area-inset-bottom))}
+  .facts,.sm .cap{display:none}
+  .slide .in{padding-top:10px;padding-bottom:10px}
 }
 /* ── Pantallas grandes ── */
 @media (min-width:1700px){
-  :root{--max:1440px}
+  :root{--max:1600px;--z:1.18}
   body{font-size:18.5px}
-  :root{--hh:85px;--dock:80px}
-  .top .wrap{height:84px}
-  .dock button{font-size:17px;min-height:54px}.dock .now{font-size:22px}
-  .brand .emb{height:52px}.brand .wm{height:22px}
+  .top .wrap{height:80px}
+  .brand .emb{height:50px}.brand .wm{height:21px}
   .top nav ul{font-size:16.5px}
-  .kicker,.label,.facts dt,.side b,.nowcap b,.tx h4,.who small,.disc .meta{font-size:13.5px}
-  .side,.stations p,.awards p,.disc p,.vnote,.who span,.compasnote{font-size:16.5px}
-  .toc a{font-size:15.5px}
-  .btn{font-size:16.5px;min-height:56px;padding:0 26px}
-  .facts dd{font-size:24px}
-  .voyage .city text{font-size:13px}.voyage .city.key text{font-size:16px}
+  .btn{font-size:17px;min-height:54px;padding:0 24px}
+  .dock .wrap{height:84px}.dock button{font-size:17px;min-height:56px}.dock .now{font-size:22px}
+  .sheet{bottom:calc(85px + env(safe-area-inset-bottom))}
+  .sm .cap,.facts dt{font-size:14px}
 }
-@media (min-width:2300px){
-  :root{--max:1720px}
-  body{font-size:20px}
-  .kicker,.label,.facts dt,.side b,.nowcap b,.tx h4,.who small,.disc .meta{font-size:14.5px}
-  .side,.stations p,.awards p,.disc p,.vnote,.who span,.compasnote,.tx p{font-size:18px}
-  .toc a{font-size:17px}
-}
+@media (min-width:2300px){:root{--max:2000px;--z:1.42}.btn{font-size:20px;min-height:62px}.dock button{font-size:19px;min-height:62px}.dock .wrap{height:96px}.sheet{bottom:calc(97px + env(safe-area-inset-bottom))}.top .wrap{height:92px}.brand .emb{height:58px}.brand .wm{height:24px}.top nav ul{font-size:19px}}
 @media (prefers-reduced-motion:reduce){
-  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
-  .rv{opacity:1;transform:none}
-  .voyage .route{stroke-dashoffset:0}.voyage .city{opacity:1}
+  .slide,.slide.on{transition:none!important;transform:none!important}
+  .voyage .city .halo{animation:none}
 }
+/* mapa animado al entrar */
+.voyage .route{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);transition:stroke-dashoffset 2.6s cubic-bezier(.6,.05,.25,1) var(--d,0s)}
+.slide.on .voyage .route{stroke-dashoffset:0}
+.slide.on .voyage .route.tour{stroke-dasharray:1 5}
+.voyage .city{opacity:0;transition:opacity .8s var(--d,0s)}
+.slide.on .voyage .city{opacity:1}
+
 </style>
 </head>
 <body>
-<a class="skip" href="#contenido">Saltar al contenido</a>
-
+<a class="skip" href="#deck">Saltar al contenido</a>
 <header class="top">
   <div class="wrap">
     <a class="brand" href="https://soniqueteflamenco.jigretera.com/" aria-label="soniqueteflamenco.com, inicio"><img class="emb" src="img/logo-emblema-160.png" width="196" height="160" alt=""><img class="wm" src="img/logo-texto-64.png" width="614" height="64" alt="soniqueteflamenco.com"></a>
     <nav aria-label="Principal"><ul>
-      <li class="opt"><a href="../" aria-current="page">Artistas</a></li>
+      <li class="opt"><a href="../">Artistas</a></li>
       <li class="opt"><a href="recorrido/">Ver el recorrido</a></li>
       <li><a class="cta" href="https://soniqueteflamenco.jigretera.com/#contacto" data-contacto>Contratar</a></li>
     </ul></nav>
   </div>
 </header>
-
-<main id="contenido">
-<section class="hero" id="inicio" aria-labelledby="nombre">
-  <div class="wrap">
-    <div class="htext">
-      <nav class="crumbs" aria-label="Ruta"><ol>
-        <li><a href="https://soniqueteflamenco.jigretera.com/">Inicio</a></li><li><a href="../">Artistas</a></li><li aria-current="page">Yeyé de Cádiz</li>
-      </ol></nav>
-      <p class="kicker">Cantaor · Cádiz, 1948</p>
-      <h1 id="nombre">Yeyé <em>de Cádiz</em></h1>
-      <p class="lede">Setenta años cantando. Nació en el barrio de Santa María, aprendió el cante para el baile en los tablaos de Madrid, tuvo tablao propio en Japón y ha cantado en medio mundo. Su cante suena a Cádiz.</p>
-      <div class="ctas">
-        <a class="btn solid" href="https://soniqueteflamenco.jigretera.com/#contacto" data-contacto>Información y contratación <span aria-hidden="true">→</span></a>
-      </div>
-    </div>
-    <figure class="hmedia">
-      <div class="frame">
-        <picture>
-          <source type="image/webp" srcset="img/yeye-de-cadiz-cantaor-agustin-verdura-800.webp 800w, img/yeye-de-cadiz-cantaor-agustin-verdura-1300.webp 1300w" sizes="(max-width:900px) 100vw, 58vw">
-          <img src="img/yeye-de-cadiz-cantaor-agustin-verdura-1300.jpg" srcset="img/yeye-de-cadiz-cantaor-agustin-verdura-800.jpg 800w, img/yeye-de-cadiz-cantaor-agustin-verdura-1300.jpg 1300w" sizes="(max-width:900px) 100vw, 58vw" width="1300" height="800" alt="Yeyé de Cádiz, de perfil y sonriendo, con el pelo largo y canoso y un aro en la oreja, sobre fondo negro" fetchpriority="high">
-        </picture>
-        <video class="hv" id="hv" muted loop playsinline preload="none" poster="media/yeye-de-cadiz-hero-poster.jpg" aria-label="Vídeo: retratos animados de Yeyé de Cádiz y su cante al final de la entrevista" data-src1080="media/yeye-de-cadiz-hero-1080.mp4" data-src720="media/yeye-de-cadiz-hero-720.mp4"></video>
-        <button class="sound" id="hvsnd" type="button" aria-pressed="false">▶ Escúchale cantar</button>
-      </div>
-      <figcaption>Fotos: Agustín Verdura, Estela Zatania y Archivo Yeyé de Cádiz, animadas con Wan 2.2. Al final, su cante en la entrevista.</figcaption>
-    </figure>
-  </div>
-</section>
-
-<div class="facts">
-  <div class="wrap">
-    <dl>
-      <div><dt>Nombre artístico</dt><dd>Yeyé de <i>Cádiz</i></dd></div>
-      <div><dt>Nombre real</dt><dd>Antonio López Olmo</dd></div>
-      <div><dt>Nacimiento</dt><dd>Cádiz, 1948</dd></div>
-      <div><dt>Disciplina</dt><dd>Cante flamenco</dd></div>
-      <div><dt>Especialidad</dt><dd>Cantes de Cádiz y tradicionales</dd></div>
-    </dl>
-  </div>
-</div>
-
-<nav class="toc" aria-label="En esta página">
-  <div class="wrap">
-    <a href="#origenes">Orígenes</a><a href="#trayectoria">Por el mundo</a><a href="#personalidad">Su cante</a><a href="#reconocimientos">Reconocimientos</a><a href="#discografia">Discos</a><a href="#entrevista">Entrevista</a><a href="#videos">Vídeos</a><a href="#galeria">Galería</a>
-    <a class="go" href="https://soniqueteflamenco.jigretera.com/#contacto" data-contacto>Contratación →</a>
-  </div>
-</nav>
-
-<!-- 01 Orígenes -->
-<section class="sec" id="origenes" aria-labelledby="h-origenes">
-  <div class="wrap">
-    <div class="head rv"><span class="num" aria-hidden="true">01</span><h2 id="h-origenes">Santa María, <i>1948</i></h2></div>
-    <div class="cols">
-      <aside class="side rv"><p><b>Barrio</b>Santa María, Cádiz: una de las cunas históricas del cante.</p><p><b>El apodo</b>Del Carnaval de los años sesenta.</p><p><b>Primeros maestros</b>Los cantaores y guitarristas de los bares gaditanos de su niñez.</p></aside>
-      <div class="prose rv">
-        <p class="big">Antonio López Olmo nació en 1948 en el barrio de Santa María, en Cádiz. Lo cuenta él: en su casa había hambre y necesidad, y en el barrio se mataba el hambre con el cante, el baile y la guitarra.</p>
-        <p>Pasó la infancia en la estrechez de la posguerra gaditana, tras la explosión del polvorín de 1947, y se crio escuchando a los cantaores y guitarristas de los bares del barrio. A unos kilómetros, en San Fernando, crecía José Monje, Camarón de la Isla: se conocieron de niños y fueron amigos.</p>
-        <p>El nombre se lo puso el Carnaval. De joven salió en una comparsa de aire <em>ye-yé</em> —él la recuerda como <strong>Los Yeyés Gaditanos</strong>; otras crónicas la llaman Los Beatles de Cádiz— y, cuando se hizo cantaor, el mote se quedó para siempre.</p>
-        <p>Con dieciséis años, en 1965, se marchó a Madrid. Empezó en la sala Pasapoga de la Gran Vía y pasó después al tablao Arco de Cuchilleros, donde compartió cuatro o cinco años con su paisano <strong>Chano Lobato</strong> y aprendió el oficio de cantar para el baile. También pasó por <strong>Torres Bermejas</strong>, la casa de los grandes de aquellos años.</p>
-      </div>
-    </div>
-    <figure class="sfig rv"><picture><source type="image/webp" srcset="img/yeye-de-cadiz-cantando-bodega-agustin-verdura-800.webp 800w, img/yeye-de-cadiz-cantando-bodega-agustin-verdura-1300.webp 1300w" sizes="(max-width:760px) 100vw, 60vw"><img src="img/yeye-de-cadiz-cantando-bodega-agustin-verdura-1300.jpg" srcset="img/yeye-de-cadiz-cantando-bodega-agustin-verdura-800.jpg 800w, img/yeye-de-cadiz-cantando-bodega-agustin-verdura-1300.jpg 1300w" sizes="(max-width:760px) 100vw, 60vw" width="1300" height="800" alt="Yeyé de Cádiz cantando con pañuelo rojo al cuello, delante de unas botas de vino" loading="lazy"></picture><figcaption>Cantando entre botas de vino. Foto: Agustín Verdura</figcaption></figure>
-    <blockquote class="pull rv"><span class="q">Matábamos el hambre con el cante, el baile y la guitarra.</span><footer>Yeyé de Cádiz · <a href="#entrevista" data-seek="98.9">Escúchalo en la entrevista, 1:39</a></footer></blockquote>
-  </div>
-</section>
-
-<!-- 02 Trayectoria internacional -->
-<section class="sec" id="trayectoria" aria-labelledby="h-tray">
-  <div class="wrap">
-    <div class="head rv"><span class="num" aria-hidden="true">02</span><h2 id="h-tray">Madrid, <i>Japón</i>, el mundo</h2></div>
-    <div class="cols">
-      <aside class="side rv"><p><b>Compañías</b>Antonio el Bailarín, Manuela Vargas, María Rosa, Joaquín Cortés.</p><p><b>Compañeros de cante</b>Chano Lobato, Rafael Romero «El Gallina», El Caobo.</p></aside>
-      <div class="prose rv">
-        <p>La siguiente parada fue Japón, donde pasó un largo periodo de su vida. Allí llegó a tener <strong>su propio tablao</strong> y se convirtió en la referencia de los artistas españoles que viajaban al país: todos acababan pasando por su casa. Volvió a Japón de gira con Antonio el Bailarín, junto a Chano Lobato, Rafael Romero «El Gallina» y El Caobo.</p>
-        <p>Ha cantado para las compañías de Antonio, Manuela Vargas, María Rosa y Joaquín Cortés, y ha compartido escenario con Javier Barón, Antonio Canales y Vicente Soto «Sordera», entre muchos otros. En la entrevista repasa de memoria las giras: Nueva Zelanda, Australia, Hong Kong, Bangkok, Singapur, la India, Japón, Estados Unidos, Sudamérica y Europa entera, «y en los mejores teatros del mundo».</p>
-      </div>
-    </div>
-  </div>
-  <div class="wrap">
-    <figure class="sfig rv"><picture><source type="image/webp" srcset="img/yeye-de-cadiz-cuadro-flamenco-japon-800.webp 800w, img/yeye-de-cadiz-cuadro-flamenco-japon-1300.webp 1300w" sizes="(max-width:760px) 100vw, 60vw"><img src="img/yeye-de-cadiz-cuadro-flamenco-japon-1300.jpg" srcset="img/yeye-de-cadiz-cuadro-flamenco-japon-800.jpg 800w, img/yeye-de-cadiz-cuadro-flamenco-japon-1300.jpg 1300w" sizes="(max-width:760px) 100vw, 60vw" width="1300" height="800" alt="Yeyé de Cádiz cantando y dando palmas en un tablao junto a un guitarrista, palmeros y una bailaora japonesa con bata de lunares" loading="lazy"></picture><figcaption>Con un cuadro flamenco en Japón. Foto: Archivo Yeyé de Cádiz</figcaption></figure>
-    <figure class="voyage rv" id="voyage">
-      <svg viewBox="0 0 1000 420" role="img" aria-labelledby="maptitle"><title id="maptitle">De Cádiz a Madrid, de Madrid a Japón, y de gira por el mundo</title>
+<main id="deck" class="deck" tabindex="-1">
+<section class="slide split hero" id="inicio" data-sec="inicio" data-tsec="Inicio" aria-label="Inicio" aria-hidden="true"><div class="in"><div class="sm"><div class="frame"><picture><source type="image/webp" srcset="img/yeye-de-cadiz-cantaor-agustin-verdura-800.webp 800w, img/yeye-de-cadiz-cantaor-agustin-verdura-1300.webp 1300w" sizes="(orientation:portrait) 100vw, 60vw"><img src="img/yeye-de-cadiz-cantaor-agustin-verdura-1300.jpg" srcset="img/yeye-de-cadiz-cantaor-agustin-verdura-800.jpg 800w, img/yeye-de-cadiz-cantaor-agustin-verdura-1300.jpg 1300w" sizes="(orientation:portrait) 100vw, 60vw" alt="Yeyé de Cádiz, de perfil y sonriendo, con el pelo largo y canoso" style="object-position:58% 30%" decoding="async"></picture><video class="hv" id="hv" muted loop playsinline preload="none" poster="media/yeye-de-cadiz-hero-poster.jpg" aria-label="Vídeo: retratos animados de Yeyé de Cádiz y su cante al final de la entrevista" data-src1080="media/yeye-de-cadiz-hero-1080.mp4" data-src720="media/yeye-de-cadiz-hero-720.mp4"></video><button class="sound" id="hvsnd" type="button" aria-pressed="false">▶ Escúchale cantar</button></div></div><div class="st"><p class="kicker">Cantaor · Cádiz, 1948</p><h1 id="nombre">Yeyé <em>de Cádiz</em></h1><p class="lede">Setenta años cantando. Nació en el barrio de Santa María, aprendió el cante para el baile en los tablaos de Madrid, tuvo tablao propio en Japón y ha cantado en medio mundo. Su cante suena a Cádiz.</p><div class="ctas"><a class="btn solid" href="https://soniqueteflamenco.jigretera.com/#contacto" data-contacto>Información y contratación <span aria-hidden="true">→</span></a></div><dl class="facts"><div><dt>Nombre real</dt><dd>Antonio López Olmo</dd></div><div><dt>Especialidad</dt><dd>Cantes de Cádiz</dd></div></dl></div></div></section>
+<section class="slide split" id="origenes" data-sec="origenes" data-tsec="Orígenes" aria-label="Orígenes" aria-hidden="true"><div class="in"><div class="sm"><picture><source type="image/webp" srcset="img/yeye-de-cadiz-cantando-bodega-agustin-verdura-800.webp 800w, img/yeye-de-cadiz-cantando-bodega-agustin-verdura-1300.webp 1300w" sizes="(orientation:portrait) 100vw, 60vw"><img src="img/yeye-de-cadiz-cantando-bodega-agustin-verdura-1300.jpg" srcset="img/yeye-de-cadiz-cantando-bodega-agustin-verdura-800.jpg 800w, img/yeye-de-cadiz-cantando-bodega-agustin-verdura-1300.jpg 1300w" sizes="(orientation:portrait) 100vw, 60vw" alt="Yeyé de Cádiz cantando con pañuelo rojo al cuello, delante de unas botas de vino" style="object-position:40% 30%" loading="lazy" decoding="async"></picture><p class="cap">Foto: Agustín Verdura</p></div><div class="st"><p class="kicker">01 · Orígenes</p><h2>Santa María, <i>1948</i></h2><p class="lead">Antonio López Olmo nació en 1948 en el barrio de Santa María, en Cádiz. Lo cuenta él: en su casa había hambre y necesidad, y en el barrio se mataba el hambre con el cante, el baile y la guitarra.</p></div></div></section>
+<section class="slide split" data-sec="origenes" data-tsec="Orígenes" aria-label="Orígenes" aria-hidden="true"><div class="in"><div class="sm"><picture><source type="image/webp" srcset="img/yeye-de-cadiz-entrevista-01-640.webp 640w, img/yeye-de-cadiz-entrevista-01-1280.webp 1280w" sizes="(orientation:portrait) 100vw, 60vw"><img src="img/yeye-de-cadiz-entrevista-01-1280.jpg" srcset="img/yeye-de-cadiz-entrevista-01-640.jpg 640w, img/yeye-de-cadiz-entrevista-01-1280.jpg 1280w" sizes="(orientation:portrait) 100vw, 60vw" alt="Yeyé de Cádiz pensativo durante la entrevista" style="object-position:50% 30%" loading="lazy" decoding="async"></picture><p class="cap">Fotograma de la entrevista</p></div><div class="st"><p class="kicker">01 · Orígenes</p><h2>El <i>barrio</i></h2><p>Pasó la infancia en la estrechez de la posguerra gaditana, tras la explosión del polvorín de 1947, y se crio escuchando a los cantaores y guitarristas de los bares del barrio.</p><p>A unos kilómetros, en San Fernando, crecía José Monje, Camarón de la Isla: se conocieron de niños y fueron amigos.</p></div></div></section>
+<section class="slide split" data-sec="origenes" data-tsec="Orígenes" aria-label="Orígenes" aria-hidden="true"><div class="in"><div class="sm"><picture><source type="image/webp" srcset="img/yeye-de-cadiz-entrevista-02-640.webp 640w, img/yeye-de-cadiz-entrevista-02-1280.webp 1280w" sizes="(orientation:portrait) 100vw, 60vw"><img src="img/yeye-de-cadiz-entrevista-02-1280.jpg" srcset="img/yeye-de-cadiz-entrevista-02-640.jpg 640w, img/yeye-de-cadiz-entrevista-02-1280.jpg 1280w" sizes="(orientation:portrait) 100vw, 60vw" alt="Yeyé de Cádiz explicando con las manos" style="object-position:50% 30%" loading="lazy" decoding="async"></picture><p class="cap">Fotograma de la entrevista</p></div><div class="st"><p class="kicker">01 · Orígenes</p><h2>El <i>apodo</i></h2><p>El nombre se lo puso el Carnaval. De joven salió en una comparsa de aire <em>ye-yé</em> —él la recuerda como <strong>Los Yeyés Gaditanos</strong>; otras crónicas la llaman Los Beatles de Cádiz— y, cuando se hizo cantaor, el mote se quedó para siempre.</p></div></div></section>
+<section class="slide split" data-sec="origenes" data-tsec="Orígenes" aria-label="Orígenes" aria-hidden="true"><div class="in"><div class="sm"><picture><source type="image/webp" srcset="img/yeye-de-cadiz-entrevista-06-640.webp 640w, img/yeye-de-cadiz-entrevista-06-1280.webp 1280w" sizes="(orientation:portrait) 100vw, 60vw"><img src="img/yeye-de-cadiz-entrevista-06-1280.jpg" srcset="img/yeye-de-cadiz-entrevista-06-640.jpg 640w, img/yeye-de-cadiz-entrevista-06-1280.jpg 1280w" sizes="(orientation:portrait) 100vw, 60vw" alt="Yeyé de Cádiz en blanco y negro, gesticulando" style="object-position:50% 30%" loading="lazy" decoding="async"></picture><p class="cap">Fotograma de la entrevista</p></div><div class="st"><p class="kicker">01 · Orígenes</p><h2>Madrid, <i>1965</i></h2><p>Con dieciséis años se marchó a Madrid. Empezó en la sala Pasapoga de la Gran Vía y pasó al tablao Arco de Cuchilleros, donde compartió cuatro o cinco años con su paisano <strong>Chano Lobato</strong> y aprendió el oficio de cantar para el baile.</p><p>También pasó por <strong>Torres Bermejas</strong>, la casa de los grandes de aquellos años.</p></div></div></section>
+<section class="slide split" data-sec="origenes" data-tsec="Orígenes" aria-label="Orígenes" aria-hidden="true"><div class="in"><div class="sm"><picture><source type="image/webp" srcset="img/yeye-de-cadiz-entrevista-11-640.webp 640w, img/yeye-de-cadiz-entrevista-11-1280.webp 1280w" sizes="(orientation:portrait) 100vw, 60vw"><img src="img/yeye-de-cadiz-entrevista-11-1280.jpg" srcset="img/yeye-de-cadiz-entrevista-11-640.jpg 640w, img/yeye-de-cadiz-entrevista-11-1280.jpg 1280w" sizes="(orientation:portrait) 100vw, 60vw" alt="Primer plano de Yeyé de Cádiz hablando" style="object-position:50% 30%" loading="lazy" decoding="async"></picture></div><div class="st"><blockquote class="pull"><p>«Matábamos el hambre con el cante, el baile y la guitarra.»</p><footer>Yeyé de Cádiz, en la entrevista</footer></blockquote><a class="btn" href="#entrevista-video" data-seek="98.9">▶ Escúchalo (1:39)</a></div></div></section>
+<section class="slide split" id="trayectoria" data-sec="trayectoria" data-tsec="Por el mundo" aria-label="Por el mundo" aria-hidden="true"><div class="in"><div class="sm"><picture><source type="image/webp" srcset="img/yeye-de-cadiz-cuadro-flamenco-japon-800.webp 800w, img/yeye-de-cadiz-cuadro-flamenco-japon-1300.webp 1300w" sizes="(orientation:portrait) 100vw, 60vw"><img src="img/yeye-de-cadiz-cuadro-flamenco-japon-1300.jpg" srcset="img/yeye-de-cadiz-cuadro-flamenco-japon-800.jpg 800w, img/yeye-de-cadiz-cuadro-flamenco-japon-1300.jpg 1300w" sizes="(orientation:portrait) 100vw, 60vw" alt="Yeyé de Cádiz con un cuadro flamenco y una bailaora japonesa" style="object-position:50% 40%" loading="lazy" decoding="async"></picture><p class="cap">Con un cuadro flamenco en Japón. Foto: Archivo Yeyé de Cádiz</p></div><div class="st"><p class="kicker">02 · Por el mundo</p><h2>Japón, <i>tablao propio</i></h2><p>La siguiente parada fue Japón, donde pasó un largo periodo de su vida. Allí llegó a tener <strong>su propio tablao</strong> y fue la referencia de los artistas españoles que viajaban al país: todos acababan pasando por su casa.</p></div></div></section>
+<section class="slide split map" data-sec="trayectoria" data-tsec="Por el mundo" aria-label="Por el mundo" aria-hidden="true"><div class="in"><div class="sm"><figure class="voyage" id="voyage"><svg viewBox="0 0 1000 420" role="img" aria-labelledby="maptitle"><title id="maptitle">De Cádiz a Madrid, de Madrid a Japón, y de gira por el mundo</title>
 <line class="grat" x1="53.6" y1="0" x2="53.6" y2="420"/>
 <line class="grat" x1="125.0" y1="0" x2="125.0" y2="420"/>
 <line class="grat" x1="196.4" y1="0" x2="196.4" y2="420"/>
@@ -586,94 +406,46 @@ dialog.lb .nav{display:flex;gap:10px;flex:none}
 <g class="city" style="--d:2.83s"><circle cx="710.1" cy="231.6" r="2.6"/><text x="720.1" y="245.6" text-anchor="start">Singapur</text></g>
 <g class="city" style="--d:2.9000000000000004s"><circle cx="879.3" cy="366.0" r="2.6"/><text x="869.3" y="384.0" text-anchor="end">Australia</text></g>
 <g class="city" style="--d:2.97s"><circle cx="963.4" cy="377.4" r="2.6"/><text x="961.4" y="399.4" text-anchor="end">Nueva Zelanda</text></g>
-</svg>
-      <figcaption class="vh">Mapa del recorrido de Yeyé de Cádiz: de Cádiz a Madrid, de Madrid a Japón y las giras por Oceanía, Asia, América y Europa.</figcaption>
-    </figure>
-    <ol class="stations">
-      <li class="rv"><span class="y">1948</span><h3>Cádiz</h3><p>Barrio de Santa María. Carnaval, bares de cante y las primeras letras.</p></li>
-      <li class="rv"><span class="y">1965</span><h3>Madrid</h3><p>Pasapoga, Arco de Cuchilleros con Chano Lobato, Torres Bermejas. Cante para el baile.</p></li>
-      <li class="rv"><span class="y">Japón</span><h3>Tablao propio</h3><p>Muchos años en el país; su tablao fue punto de encuentro de los flamencos que llegaban de España.</p></li>
-      <li class="rv"><span class="y">El mundo</span><h3>De gira</h3><p>Oceanía, Asia, América y Europa con las grandes compañías de baile.</p></li>
-    </ol>
-  </div>
-</section>
-
-<!-- 03 Personalidad artística -->
-<section class="sec" id="personalidad" aria-labelledby="h-pers">
+</svg></figure></div><div class="st"><p class="kicker">02 · Por el mundo</p><h2>De <i>gira</i></h2><p>Ha cantado para las compañías de Antonio, Manuela Vargas, María Rosa y Joaquín Cortés, y ha compartido escenario con Javier Barón, Antonio Canales y Vicente Soto «Sordera».</p><p class="small">Nueva Zelanda, Australia, Hong Kong, Bangkok, Singapur, la India, Japón, Estados Unidos, Sudamérica y Europa entera, «y en los mejores teatros del mundo».</p></div></div></section>
+<section class="slide text" data-sec="trayectoria" data-tsec="Por el mundo" aria-label="Por el mundo" aria-hidden="true"><div class="in"><div class="st"><p class="kicker">02 · Por el mundo</p><h2>El <i>recorrido</i></h2><ol class="stations"><li><span class="y">1948</span><b>Cádiz</b><p>Barrio de Santa María. Carnaval y bares de cante.</p></li><li><span class="y">1965</span><b>Madrid</b><p>Pasapoga, Arco de Cuchilleros, Torres Bermejas.</p></li><li><span class="y">Japón</span><b>Tablao propio</b><p>Punto de encuentro de los flamencos de España.</p></li><li><span class="y">El mundo</span><b>De gira</b><p>Oceanía, Asia, América y Europa.</p></li></ol></div></div></section>
+<section class="slide split" id="personalidad" data-sec="personalidad" data-tsec="Su cante" aria-label="Su cante" aria-hidden="true"><div class="in"><div class="sm"><picture><source type="image/webp" srcset="img/yeye-de-cadiz-con-antonio-jero-estela-zatania-800.webp 800w, img/yeye-de-cadiz-con-antonio-jero-estela-zatania-1300.webp 1300w" sizes="(orientation:portrait) 100vw, 60vw"><img src="img/yeye-de-cadiz-con-antonio-jero-estela-zatania-1300.jpg" srcset="img/yeye-de-cadiz-con-antonio-jero-estela-zatania-800.jpg 800w, img/yeye-de-cadiz-con-antonio-jero-estela-zatania-1300.jpg 1300w" sizes="(orientation:portrait) 100vw, 60vw" alt="Yeyé de Cádiz cantando con el guitarrista Antonio Jero" style="object-position:40% 35%" loading="lazy" decoding="async"></picture><p class="cap">Con el guitarrista Antonio Jero. Foto: Estela Zatania</p></div><div class="st"><p class="kicker">03 · Su cante</p><h2>Gaditano <i>hasta la médula</i></h2><p class="lead">Su cante es el de Cádiz: alegre, con mucho compás y medido, salado. Lo domina igual detrás de un bailaor que solo, delante de una guitarra.</p></div></div></section>
+<section class="slide split" data-sec="personalidad" data-tsec="Su cante" aria-label="Su cante" aria-hidden="true"><div class="in"><div class="sm"><picture><source type="image/webp" srcset="img/yeye-de-cadiz-cantando-palmas-600.webp 600w, img/yeye-de-cadiz-cantando-palmas-942.webp 942w" sizes="(orientation:portrait) 100vw, 60vw"><img src="img/yeye-de-cadiz-cantando-palmas-942.jpg" srcset="img/yeye-de-cadiz-cantando-palmas-600.jpg 600w, img/yeye-de-cadiz-cantando-palmas-942.jpg 942w" sizes="(orientation:portrait) 100vw, 60vw" alt="Yeyé de Cádiz cantando y dando palmas" style="object-position:50% 25%" loading="lazy" decoding="async"></picture><p class="cap">Foto: Agustín Verdura</p></div><div class="st"><p class="kicker">03 · Su cante</p><h2>De Cádiz <i>a todas partes</i></h2><p>Es autor de muchas de las letras que canta. Ha ido de los cantes más gaditanos a los de levante, del tablao al teatro, y hasta la música sufí o el proyecto <em>Chanson Flamenca</em>, donde versionó <em>Couleur café</em> de Serge Gainsbourg.</p></div></div></section>
+<section class="slide split" data-sec="personalidad" data-tsec="Su cante" aria-label="Su cante" aria-hidden="true"><div class="in"><div class="sm"><picture><source type="image/webp" srcset="img/yeye-de-cadiz-entrevista-07-640.webp 640w, img/yeye-de-cadiz-entrevista-07-1280.webp 1280w" sizes="(orientation:portrait) 100vw, 60vw"><img src="img/yeye-de-cadiz-entrevista-07-1280.jpg" srcset="img/yeye-de-cadiz-entrevista-07-640.jpg 640w, img/yeye-de-cadiz-entrevista-07-1280.jpg 1280w" sizes="(orientation:portrait) 100vw, 60vw" alt="Yeyé de Cádiz con las manos abiertas" style="object-position:50% 30%" loading="lazy" decoding="async"></picture><p class="cap">Fotograma de la entrevista</p></div><div class="st"><p class="kicker">03 · Su cante</p><h2>Sello <i>propio</i></h2><p>En la entrevista lo resume en un consejo: aprender de todos, pero cantar con sello propio,</p><p class="lead">«que la gente sepa decir: ese que está cantando es el Yeyé».</p></div></div></section>
+<section class="slide text" data-sec="personalidad" data-tsec="Su cante" aria-label="Su cante" aria-hidden="true"><div class="in"><div class="st"><p class="kicker">03 · Su cante</p><h2>Su <i>repertorio</i></h2><ul class="palos" aria-label="Repertorio"><li class="cadiz">alegrías</li><li class="cadiz">cantiñas</li><li>soleares</li><li>seguiriyas</li><li>tangos</li><li class="cadiz">tanguillos</li><li>bulerías</li><li>tarantas</li><li>guajiras</li></ul><p class="small">En cursiva y oro, los cantes de Cádiz.</p><div class="compasrow"><div class="compas" id="compas"><svg viewBox="-60 -60 120 120" role="img" aria-label="Rueda del compás de alegrías: doce tiempos, con acentos en 3, 6, 8, 10 y 12"><circle class="t" r="44"/><line class="hand" x1="0" y1="0" x2="0" y2="-44" id="hand"/></svg><button type="button" id="palmas" aria-pressed="false">Tocar las palmas</button></div><p class="small">El compás de las alegrías: doce tiempos, con acentos en el 3, 6, 8, 10 y 12.</p></div></div></div></section>
+<section class="slide split" id="reconocimientos" data-sec="reconocimientos" data-tsec="Reconocimientos" aria-label="Reconocimientos" aria-hidden="true"><div class="in"><div class="sm"><picture><source type="image/webp" srcset="img/yeye-de-cadiz-cantaor-agustin-verdura-800.webp 800w, img/yeye-de-cadiz-cantaor-agustin-verdura-1300.webp 1300w" sizes="(orientation:portrait) 100vw, 60vw"><img src="img/yeye-de-cadiz-cantaor-agustin-verdura-1300.jpg" srcset="img/yeye-de-cadiz-cantaor-agustin-verdura-800.jpg 800w, img/yeye-de-cadiz-cantaor-agustin-verdura-1300.jpg 1300w" sizes="(orientation:portrait) 100vw, 60vw" alt="Yeyé de Cádiz sonriendo en el escenario" style="object-position:60% 30%" loading="lazy" decoding="async"></picture><p class="cap">Foto: Agustín Verdura</p></div><div class="st"><p class="kicker">04 · Reconocimientos</p><h2>Premio <i>Camarón</i></h2><ul class="awards"><li><span class="y">2004</span><div><b>Premio Camarón</b><p>Concurso Nacional de Arte Flamenco de Córdoba. Fue el primer concurso al que se presentó, y el premio lleva el nombre de su amigo de la infancia.</p></div></li><li><span class="y">1988</span><div><b>Recital en Casa Patas</b><p>Con Pedro Sierra. Ángel Álvarez Caballero lo reseñó en <em>El País</em> como un recital gaditano de principio a fin.</p></div></li></ul></div></div></section>
+<section class="slide split" data-sec="reconocimientos" data-tsec="Reconocimientos" aria-label="Reconocimientos" aria-hidden="true"><div class="in"><div class="sm"><picture><source type="image/webp" srcset="img/yeye-de-cadiz-carmen-de-la-jara-suma-flamenca-800.webp 800w, img/yeye-de-cadiz-carmen-de-la-jara-suma-flamenca-1600.webp 1600w" sizes="(orientation:portrait) 100vw, 60vw"><img src="img/yeye-de-cadiz-carmen-de-la-jara-suma-flamenca-1600.jpg" srcset="img/yeye-de-cadiz-carmen-de-la-jara-suma-flamenca-800.jpg 800w, img/yeye-de-cadiz-carmen-de-la-jara-suma-flamenca-1600.jpg 1600w" sizes="(orientation:portrait) 100vw, 60vw" alt="Carmen de la Jara con un abanico y Yeyé de Cádiz cantando" style="object-position:50% 35%" loading="lazy" decoding="async"></picture><p class="cap">Fotos: Almudena Torres / Agustín Verdura</p></div><div class="st"><p class="kicker">04 · Reconocimientos</p><h2>Suma <i>Flamenca</i> 2023</h2><p class="lead">«Cádiz, profunda y vibrante», con Carmen de la Jara.</p><p>En el festival flamenco de la Comunidad de Madrid. Centro Cultural Paco Rabal, 3 de noviembre de 2023.</p></div></div></section>
+<section class="slide text" id="discografia" data-sec="discografia" data-tsec="Discos" aria-label="Discos" aria-hidden="true"><div class="in"><div class="st"><p class="kicker">05 · Discografía</p><h2>Sus <i>discos</i></h2><ul class="discs"><li class="disc" style="--c:#c4182f"><div class="sleeve" aria-hidden="true"><span>Puerta Tierra</span></div><b>Puerta Tierra</b><p>Su primer disco en solitario, con Pedro Sierra como guitarrista y productor.</p></li><li class="disc" style="--c:#e3b04b"><div class="sleeve" aria-hidden="true"><span>Llega lejos Andalucía</span></div><b>Llega lejos Andalucía</b><p>Con José María Molero, Andrés Heredia, Rafael Andújar y Diego Losada.</p></li><li class="disc" style="--c:#6d4a2a"><div class="sleeve" aria-hidden="true"><span>Color Café</span></div><b>Color Café</b><p>Grabado junto a Pedro Sierra.</p></li></ul></div></div></section>
+<section class="slide split" data-sec="discografia" data-tsec="Discos" aria-label="Discos" aria-hidden="true"><div class="in"><div class="sm"><picture><source type="image/webp" srcset="img/yeye-de-cadiz-cantando-palmas-600.webp 600w, img/yeye-de-cadiz-cantando-palmas-942.webp 942w" sizes="(orientation:portrait) 100vw, 60vw"><img src="img/yeye-de-cadiz-cantando-palmas-942.jpg" srcset="img/yeye-de-cadiz-cantando-palmas-600.jpg 600w, img/yeye-de-cadiz-cantando-palmas-942.jpg 942w" sizes="(orientation:portrait) 100vw, 60vw" alt="Yeyé de Cádiz cantando y dando palmas" style="object-position:50% 20%" loading="lazy" decoding="async"></picture></div><div class="st"><p class="kicker">05 · Discografía</p><h2>La guitarra <i>de Molero</i></h2><p>Entre los guitarristas de su carrera destaca su amigo José María Molero Zayas (†), de la escuela jerezana, que firmó la guitarra de <em>Llega lejos Andalucía</em>.</p><p>Es él quien toca en el vídeo de bulerías de esta ficha.</p></div></div></section>
+<section class="slide split" id="entrevista" data-sec="entrevista" data-tsec="Entrevista" aria-label="Entrevista" aria-hidden="true"><div class="in"><div class="sm"><picture><source type="image/webp" srcset="img/yeye-de-cadiz-entrevista-05-640.webp 640w, img/yeye-de-cadiz-entrevista-05-1280.webp 1280w" sizes="(orientation:portrait) 100vw, 60vw"><img src="img/yeye-de-cadiz-entrevista-05-1280.jpg" srcset="img/yeye-de-cadiz-entrevista-05-640.jpg 640w, img/yeye-de-cadiz-entrevista-05-1280.jpg 1280w" sizes="(orientation:portrait) 100vw, 60vw" alt="Yeyé de Cádiz en su casa durante la entrevista" style="object-position:50% 30%" loading="lazy" decoding="async"></picture></div><div class="st"><p class="kicker">06 · La entrevista</p><h2 class="etitle">Entrevista en casa de Antonio López Olmos, conocido artísticamente como «Yeyé de Cádiz»</h2><p>Habla del hambre y del compás, de Camarón, de las noches en las ventas de la carretera de Barcelona, de lo que se ha perdido y de su concierto de despedida. Y al final, en lugar de despedirse, canta.</p><p class="small">6 min 33 s · transcrita y sincronizada</p></div></div></section>
+<section class="slide split player" id="entrevista-video" data-sec="entrevista" data-tsec="Entrevista" aria-label="Entrevista" aria-hidden="true"><div class="in"><div class="sm"><video id="vid" controls preload="metadata" playsinline poster="media/poster.jpg" width="832" height="464"><source src="media/yeye-de-cadiz-entrevista.mp4" type="video/mp4"><track kind="subtitles" src="media/yeye-de-cadiz-entrevista.vtt" srclang="es" label="Español">Tu navegador no reproduce vídeo. <a href="media/yeye-de-cadiz-entrevista.mp4">Descarga la entrevista</a>.</video></div><div class="st"><p class="nowcap" id="nowcap" aria-live="off"><b>Entrevista</b>Pulsa reproducir o elige un capítulo.</p><div class="chapters" id="chapters" role="list"></div><button type="button" class="btn" id="txopen">Leer la transcripción</button></div></div></section>
+<section class="slide split person" data-sec="entrevista" data-tsec="Entrevista" aria-label="Entrevista" aria-hidden="true"><div class="in"><div class="sm"><img class="round" src="img/entrevistador-paco-gonzalez.jpg" width="210" height="210" alt="Paco González, autor de la entrevista" loading="lazy"></div><div class="st"><p class="kicker">06 · La entrevista</p><h2>Paco <i>González</i></h2><p class="lead">Entrevista en casa de Yeyé de Cádiz.</p><p class="small">Transcripción revisada a partir del audio. Los nombres marcados con [?] o […] no se entienden con seguridad en la grabación.</p></div></div></section>
+<section class="slide split video" id="videos" data-sec="videos" data-tsec="Vídeos" aria-label="Vídeos" aria-hidden="true"><div class="in"><div class="sm"><div class="yt" data-yt="Q8UETtyKUZA" data-title="Yeyé de Cádiz y José María Molero, bulerías"><button type="button" aria-label="Reproducir: Yeyé de Cádiz y José María Molero, bulerías"><img src="https://i.ytimg.com/vi/Q8UETtyKUZA/hqdefault.jpg" data-fb="img/yeye-de-cadiz-cantando-palmas-942.jpg" alt="" loading="lazy" width="480" height="360"><span class="play">Bulerías</span></button></div></div><div class="st"><p class="kicker">07 · En directo</p><h2>Bulerías, <i>con Molero</i></h2><p>Yeyé de Cádiz al cante y José María Molero a la guitarra. Canal de YouTube Jose M. Z.</p><p class="small"><a href="https://www.youtube.com/watch?v=Q8UETtyKUZA" rel="noopener" target="_blank">Ver en YouTube</a></p></div></div></section>
+<section class="slide split video" data-sec="videos" data-tsec="Vídeos" aria-label="Vídeos" aria-hidden="true"><div class="in"><div class="sm"><div class="yt" data-yt="gRJIDO8YWuI" data-title="Casa Patas, flamenco en vivo 56: Yeyé de Cádiz"><button type="button" aria-label="Reproducir: Casa Patas, flamenco en vivo 56: Yeyé de Cádiz"><img src="https://i.ytimg.com/vi/gRJIDO8YWuI/hqdefault.jpg" data-fb="img/yeye-de-cadiz-cantaor-agustin-verdura-800.jpg" alt="" loading="lazy" width="480" height="360"><span class="play">Casa Patas</span></button></div></div><div class="st"><p class="kicker">07 · En directo</p><h2>Casa Patas, <i>en vivo</i></h2><p>Programa 56 de «Casa Patas, flamenco en vivo», dedicado a Yeyé de Cádiz, desde el tablao madrileño.</p><p class="small"><a href="https://www.youtube.com/watch?v=gRJIDO8YWuI" rel="noopener" target="_blank">Ver en YouTube</a></p></div></div></section>
+<section class="slide gallery" id="galeria" data-sec="galeria" data-tsec="Galería" aria-label="Galería" aria-hidden="true"><div class="in"><div class="sm"><div class="gal"><button type="button" class="g1" aria-label="Ampliar: Yeyé de Cádiz sonriendo en el escenario"><picture><source type="image/webp" srcset="img/yeye-de-cadiz-cantaor-agustin-verdura-800.webp 800w, img/yeye-de-cadiz-cantaor-agustin-verdura-1300.webp 1300w" sizes="(max-width:760px) 50vw, 40vw"><img src="img/yeye-de-cadiz-cantaor-agustin-verdura-800.jpg" width="800" height="492" alt="Yeyé de Cádiz sonriendo en el escenario" loading="lazy" decoding="async"></picture><span>Foto: Agustín Verdura</span></button>
+<button type="button" class="g2" aria-label="Ampliar: Yeyé de Cádiz explicando con las manos durante la entrevista"><picture><source type="image/webp" srcset="img/yeye-de-cadiz-entrevista-02-640.webp 640w, img/yeye-de-cadiz-entrevista-02-1280.webp 1280w" sizes="(max-width:760px) 50vw, 40vw"><img src="img/yeye-de-cadiz-entrevista-02-640.jpg" width="640" height="360" alt="Yeyé de Cádiz explicando con las manos durante la entrevista" loading="lazy" decoding="async"></picture><span>Fotograma de la entrevista</span></button>
+<button type="button" class="g3" aria-label="Ampliar: Yeyé de Cádiz cantando y dando palmas con chaqueta oscura"><picture><source type="image/webp" srcset="img/yeye-de-cadiz-cantando-palmas-600.webp 600w, img/yeye-de-cadiz-cantando-palmas-942.webp 942w" sizes="(max-width:760px) 50vw, 40vw"><img src="img/yeye-de-cadiz-cantando-palmas-600.jpg" width="600" height="736" alt="Yeyé de Cádiz cantando y dando palmas con chaqueta oscura" loading="lazy" decoding="async"></picture><span>Suma Flamenca 2023. Foto: Agustín Verdura</span></button>
+<button type="button" class="g4" aria-label="Ampliar: Primer plano de Yeyé de Cádiz hablando, con gafas y barba blanca"><picture><source type="image/webp" srcset="img/yeye-de-cadiz-entrevista-11-640.webp 640w, img/yeye-de-cadiz-entrevista-11-1280.webp 1280w" sizes="(max-width:760px) 50vw, 40vw"><img src="img/yeye-de-cadiz-entrevista-11-640.jpg" width="640" height="360" alt="Primer plano de Yeyé de Cádiz hablando, con gafas y barba blanca" loading="lazy" decoding="async"></picture><span>Fotograma de la entrevista</span></button></div></div><div class="st"><p class="kicker">08 · Galería · 1/3</p><p class="small">Pulsa una foto para ampliarla.</p></div></div></section>
+<section class="slide gallery" data-sec="galeria" data-tsec="Galería" aria-label="Galería" aria-hidden="true"><div class="in"><div class="sm"><div class="gal"><button type="button" class="g5" aria-label="Ampliar: Yeyé de Cádiz en blanco y negro, gesticulando"><picture><source type="image/webp" srcset="img/yeye-de-cadiz-entrevista-06-640.webp 640w, img/yeye-de-cadiz-entrevista-06-1280.webp 1280w" sizes="(max-width:760px) 50vw, 40vw"><img src="img/yeye-de-cadiz-entrevista-06-640.jpg" width="640" height="360" alt="Yeyé de Cádiz en blanco y negro, gesticulando" loading="lazy" decoding="async"></picture><span>Fotograma de la entrevista</span></button>
+<button type="button" class="g6" aria-label="Ampliar: Yeyé de Cádiz pensativo, mirando hacia abajo"><picture><source type="image/webp" srcset="img/yeye-de-cadiz-entrevista-01-640.webp 640w, img/yeye-de-cadiz-entrevista-01-1280.webp 1280w" sizes="(max-width:760px) 50vw, 40vw"><img src="img/yeye-de-cadiz-entrevista-01-640.jpg" width="640" height="360" alt="Yeyé de Cádiz pensativo, mirando hacia abajo" loading="lazy" decoding="async"></picture><span>Fotograma de la entrevista</span></button>
+<button type="button" class="g7" aria-label="Ampliar: Yeyé de Cádiz con las manos abiertas"><picture><source type="image/webp" srcset="img/yeye-de-cadiz-entrevista-07-640.webp 640w, img/yeye-de-cadiz-entrevista-07-1280.webp 1280w" sizes="(max-width:760px) 50vw, 40vw"><img src="img/yeye-de-cadiz-entrevista-07-640.jpg" width="640" height="360" alt="Yeyé de Cádiz con las manos abiertas" loading="lazy" decoding="async"></picture><span>Fotograma de la entrevista</span></button>
+<button type="button" class="g8" aria-label="Ampliar: Carmen de la Jara y Yeyé de Cádiz"><picture><source type="image/webp" srcset="img/yeye-de-cadiz-carmen-de-la-jara-suma-flamenca-800.webp 800w, img/yeye-de-cadiz-carmen-de-la-jara-suma-flamenca-1600.webp 1600w" sizes="(max-width:760px) 50vw, 40vw"><img src="img/yeye-de-cadiz-carmen-de-la-jara-suma-flamenca-800.jpg" width="800" height="486" alt="Carmen de la Jara y Yeyé de Cádiz" loading="lazy" decoding="async"></picture><span>«Cádiz, profunda y vibrante», Suma Flamenca 2023. Fotos: Almudena Torres / Agustín Verdura</span></button></div></div><div class="st"><p class="kicker">08 · Galería · 2/3</p><p class="small">Pulsa una foto para ampliarla.</p></div></div></section>
+<section class="slide gallery" data-sec="galeria" data-tsec="Galería" aria-label="Galería" aria-hidden="true"><div class="in"><div class="sm"><div class="gal"><button type="button" class="g9" aria-label="Ampliar: Yeyé de Cádiz cantando delante de unas botas de vino"><picture><source type="image/webp" srcset="img/yeye-de-cadiz-cantando-bodega-agustin-verdura-800.webp 800w, img/yeye-de-cadiz-cantando-bodega-agustin-verdura-1300.webp 1300w" sizes="(max-width:760px) 50vw, 40vw"><img src="img/yeye-de-cadiz-cantando-bodega-agustin-verdura-800.jpg" width="800" height="492" alt="Yeyé de Cádiz cantando delante de unas botas de vino" loading="lazy" decoding="async"></picture><span>Foto: Agustín Verdura</span></button>
+<button type="button" class="g10" aria-label="Ampliar: Yeyé de Cádiz con un cuadro flamenco y una bailaora japonesa"><picture><source type="image/webp" srcset="img/yeye-de-cadiz-cuadro-flamenco-japon-800.webp 800w, img/yeye-de-cadiz-cuadro-flamenco-japon-1300.webp 1300w" sizes="(max-width:760px) 50vw, 40vw"><img src="img/yeye-de-cadiz-cuadro-flamenco-japon-800.jpg" width="800" height="492" alt="Yeyé de Cádiz con un cuadro flamenco y una bailaora japonesa" loading="lazy" decoding="async"></picture><span>Con un cuadro flamenco en Japón. Foto: Archivo Yeyé de Cádiz</span></button>
+<button type="button" class="g11" aria-label="Ampliar: Yeyé de Cádiz cantando con el guitarrista Antonio Jero"><picture><source type="image/webp" srcset="img/yeye-de-cadiz-con-antonio-jero-estela-zatania-800.webp 800w, img/yeye-de-cadiz-con-antonio-jero-estela-zatania-1300.webp 1300w" sizes="(max-width:760px) 50vw, 40vw"><img src="img/yeye-de-cadiz-con-antonio-jero-estela-zatania-800.jpg" width="800" height="492" alt="Yeyé de Cádiz cantando con el guitarrista Antonio Jero" loading="lazy" decoding="async"></picture><span>Con Antonio Jero. Foto: Estela Zatania</span></button>
+<button type="button" class="g12" aria-label="Ampliar: Yeyé de Cádiz levantando el brazo antes de cantar"><picture><source type="image/webp" srcset="img/yeye-de-cadiz-entrevista-08-640.webp 640w, img/yeye-de-cadiz-entrevista-08-1280.webp 1280w" sizes="(max-width:760px) 50vw, 40vw"><img src="img/yeye-de-cadiz-entrevista-08-640.jpg" width="640" height="360" alt="Yeyé de Cádiz levantando el brazo antes de cantar" loading="lazy" decoding="async"></picture><span>Fotograma de la entrevista, al final</span></button></div></div><div class="st"><p class="kicker">08 · Galería · 3/3</p><p class="small">Pulsa una foto para ampliarla.</p></div></div></section>
+<section class="slide text end" id="contratacion" data-sec="contratacion" data-tsec="Contratación" aria-label="Contratación" aria-hidden="true"><div class="in"><div class="st"><p class="kicker">Información y contratación</p><h2 class="big">Cante de Cádiz <i>para tu escenario</i></h2><p class="lead">Recitales, cante para el baile, festivales y peñas. Escríbenos y te contamos disponibilidad y formatos.</p><div class="ctas"><a class="btn solid" href="https://soniqueteflamenco.jigretera.com/#contacto" data-contacto>Solicitar información y contratación <span aria-hidden="true">→</span></a></div><details class="sources"><summary>Fuentes y créditos</summary><ol><li>Estela Zatania, «Yeyé de Cádiz: gaditano hasta la médula», Expoflamenco, 10/02/2022. <a href="https://expoflamenco.com/archivo/estela-archivo/cantaor-yeye-de-cadiz-soy-gaditano-hasta-la-medula/" rel="noopener">expoflamenco.com</a></li><li>«Yeyé de Cádiz», DeFlamenco.com, 03/08/2012. <a href="https://www.deflamenco.com/revista/cante/yeye-de-cadiz-3.html" rel="noopener">deflamenco.com</a></li><li>Suma Flamenca 2023, programación. <a href="https://www.madrid.org/sumaflamenca/2023/programacion.html" rel="noopener">madrid.org</a></li><li>Ángel Álvarez Caballero, «Un cante gaditano», <em>El País</em>, 08/11/1988.</li><li>Paco González, entrevista para Soniquete Flamenco. Fotos: Agustín Verdura, Almudena Torres, Estela Zatania, Archivo Yeyé de Cádiz y fotogramas de la entrevista.</li></ol></details></div></div></section>
+</main>
+<nav class="dock" id="dock" aria-label="Pantallas de la ficha">
   <div class="wrap">
-    <div class="head rv"><span class="num" aria-hidden="true">03</span><h2 id="h-pers">Gaditano <i>hasta la médula</i></h2></div>
-    <div class="cols">
-      <aside class="side rv"><p><b>Letras</b>Autor de muchas de las letras que canta.</p><p><b>Oficio</b>Cante para el baile y cante en solitario.</p></aside>
-      <div class="prose rv">
-        <p class="big">Su cante es el de Cádiz: alegre, con mucho compás y medido, salado. Lo domina igual detrás de un bailaor que solo, delante de una guitarra.</p>
-        <p>Es autor de muchas de las letras que canta, y su versatilidad le ha llevado de los cantes más gaditanos a los cantes de levante, del tablao al teatro y a proyectos tan lejos de lo habitual como la música sufí o el proyecto <em>Chanson Flamenca</em>, en el que versionó <em>Couleur café</em> de Serge Gainsbourg.</p>
-        <p>En la entrevista lo resume en una idea que repite como consejo: aprender de todos, pero cantar con sello propio, «que la gente sepa decir: ese que está cantando es el Yeyé».</p>
-      </div>
-    </div>
-    <figure class="sfig rv"><picture><source type="image/webp" srcset="img/yeye-de-cadiz-con-antonio-jero-estela-zatania-800.webp 800w, img/yeye-de-cadiz-con-antonio-jero-estela-zatania-1300.webp 1300w" sizes="(max-width:760px) 100vw, 60vw"><img src="img/yeye-de-cadiz-con-antonio-jero-estela-zatania-1300.jpg" srcset="img/yeye-de-cadiz-con-antonio-jero-estela-zatania-800.jpg 800w, img/yeye-de-cadiz-con-antonio-jero-estela-zatania-1300.jpg 1300w" sizes="(max-width:760px) 100vw, 60vw" width="1300" height="800" alt="Yeyé de Cádiz cantando al micrófono con la mano en el pecho, con el guitarrista Antonio Jero detrás" loading="lazy"></picture><figcaption>Con el guitarrista Antonio Jero. Foto: Estela Zatania</figcaption></figure>
-    <ul class="palos rv" aria-label="Repertorio">
-      <li class="cadiz">alegrías</li><li class="cadiz">cantiñas</li><li>soleares</li><li>seguiriyas</li><li>tangos</li><li class="cadiz">tanguillos</li><li>bulerías</li><li>tarantas</li><li>guajiras</li>
-    </ul>
-    <p class="palos-note">En cursiva y oro, los cantes de Cádiz.</p>
-    <div class="compasrow rv">
-      <div class="compas" id="compas">
-      <svg viewBox="-60 -60 120 120" role="img" aria-label="Rueda del compás de alegrías: doce tiempos, con acentos en 3, 6, 8, 10 y 12"><circle class="t" r="44"/><line class="hand" x1="0" y1="0" x2="0" y2="-44" id="hand"/></svg>
-      <div>
-        <button type="button" id="palmas" aria-pressed="false">Tocar las palmas</button>
-        <p>Compás de alegrías,<br>el de Cádiz: 12 tiempos</p>
-      </div>
-    </div>
-      <p class="compasnote">El compás de las alegrías, el cante de Cádiz por excelencia: doce tiempos con acentos en el 3, 6, 8, 10 y 12. Pulsa y suenan las palmas.</p>
-    </div>
+    <button type="button" class="pv" id="dkprev"><span aria-hidden="true">←</span><span class="l">Anterior</span></button>
+    <button type="button" class="now" id="dknow" aria-expanded="false" aria-controls="sheet"><span class="nm"><span id="dkname">Inicio</span> <span class="ct" id="dkcount"></span></span><span class="dots" id="dkdots" aria-hidden="true"></span></button>
+    <button type="button" class="nx" id="dknext"><span class="l">Siguiente</span><b id="dknextname">Orígenes</b><span aria-hidden="true">→</span></button>
   </div>
-</section>
-
-<!-- 04 Reconocimientos -->
-<section class="sec" id="reconocimientos" aria-labelledby="h-rec">
-  <div class="wrap">
-    <div class="head rv"><span class="num" aria-hidden="true">04</span><h2 id="h-rec">Recono<i>cimientos</i></h2></div>
-    <ul class="awards">
-      <li class="rv"><span class="y">2004</span><div><h3>Premio Camarón</h3><p>Concurso Nacional de Arte Flamenco de Córdoba. Fue el primer concurso al que se presentó, y el premio lleva el nombre de su amigo de la infancia.</p></div></li>
-      <li class="rv"><span class="y">2023</span><div><h3>Suma Flamenca: «Cádiz, profunda y vibrante»</h3><p>Con Carmen de la Jara, en el festival flamenco de la Comunidad de Madrid. Centro Cultural Paco Rabal, 3 de noviembre de 2023.</p></div></li>
-      <li class="rv"><span class="y">1988</span><div><h3>Recital en Casa Patas</h3><p>Con Pedro Sierra a la guitarra. Ángel Álvarez Caballero lo reseñó en <em>El País</em> como un recital gaditano de principio a fin, con los tanguillos incluidos.</p></div></li>
-    </ul>
-  </div>
-</section>
-
-<!-- 05 Discografía -->
-<section class="sec" id="discografia" aria-labelledby="h-disc">
-  <div class="wrap">
-    <div class="head rv"><span class="num" aria-hidden="true">05</span><h2 id="h-disc">Disco<i>grafía</i></h2></div>
-    <ul class="discs">
-      <li class="disc rv" style="--c:#c4182f"><div class="sleeve" aria-hidden="true"><span>Puerta Tierra</span></div><h3>Puerta Tierra</h3><p>Su primer disco en solitario, con Pedro Sierra como guitarrista y productor. Lleva el nombre de la entrada histórica de Cádiz.</p><p class="meta">En solitario</p></li>
-      <li class="disc rv" style="--c:#e3b04b"><div class="sleeve" aria-hidden="true"><span>Llega lejos Andalucía</span></div><h3>Llega lejos Andalucía</h3><p>Con las guitarras de José María Molero, Andrés Heredia, Rafael Andújar y Diego Losada. Abre con «Yo soy el Yeyé de Cádiz», por tanguillos.</p><p class="meta">En solitario</p></li>
-      <li class="disc rv" style="--c:#6d4a2a"><div class="sleeve" aria-hidden="true"><span>Color Café</span></div><h3>Color Café</h3><p>Grabado junto a Pedro Sierra.</p><p class="meta">Con Pedro Sierra</p></li>
-    </ul>
-    <p class="side rv" style="margin-top:28px;max-width:70ch">Entre los guitarristas de su carrera destaca su amigo José María Molero Zayas (†), de la escuela jerezana, que firmó la guitarra de <em>Llega lejos Andalucía</em>. Es él quien toca en el vídeo de bulerías de esta página.</p>
-  </div>
-</section>
-
-<!-- 06 Entrevista -->
-<section class="sec" id="entrevista" aria-labelledby="h-ent">
-  <div class="wrap">
-    <div class="head rv"><span class="num" aria-hidden="true">06</span><h2 id="h-ent">La <i>entrevista</i></h2></div>
-    <div class="cols" style="margin-bottom:34px">
-      <aside class="side rv"><p><b>Duración</b>6 min 33 s</p><p><b>Transcripción</b>Completa, sincronizada con el vídeo. Pulsa cualquier frase para ir a ese momento.</p></aside>
-      <div class="prose rv"><h3 class="etitle">Entrevista en casa de Antonio López Olmos, conocido artísticamente como «Yeyé de Cádiz»</h3><p class="big">Habla del hambre y del compás, de Camarón, de las noches en las ventas de la carretera de Barcelona, de lo que se ha perdido y de su concierto de despedida. Y al final, en lugar de despedirse, canta.</p></div>
-    </div>
-    <div class="player rv">
-      <div class="stage">
-        <video id="vid" controls preload="metadata" playsinline poster="media/poster.jpg" width="832" height="464">
-          <source src="media/yeye-de-cadiz-entrevista.mp4" type="video/mp4">
-          <track kind="subtitles" src="media/yeye-de-cadiz-entrevista.vtt" srclang="es" label="Español">
-          Tu navegador no reproduce vídeo. <a href="media/yeye-de-cadiz-entrevista.mp4">Descarga la entrevista</a>.
-        </video>
-        <p class="nowcap" id="nowcap" aria-live="off"><b>Entrevista</b>Pulsa reproducir o elige un capítulo.</p>
-        <div class="chapters" id="chapters" role="list"></div>
-      </div>
-      <div class="transcript">
-        <header><span>Transcripción</span><label><input type="checkbox" id="follow" checked> Seguir el vídeo</label></header>
-        <div class="tx" id="tx" tabindex="0" aria-label="Transcripción de la entrevista"><h4 id="cap-1">0:00 · La despedida</h4>
+</nav>
+<div class="sheet" id="sheet" hidden><div class="wrap"><p class="kicker">Ir a</p><ol id="sheetlist"></ol></div></div>
+<div class="txpanel" id="txpanel" hidden role="dialog" aria-label="Transcripción de la entrevista">
+  <header><b>Transcripción</b><label><input type="checkbox" id="follow" checked> Seguir el vídeo</label><button type="button" id="txclose">Cerrar ✕</button></header>
+  <div class="tx" id="tx" tabindex="0"><h4 id="cap-1">0:00 · La despedida</h4>
 <p class="e" data-t="0.08" id="t-0"><time datetime="PT0M0S">0:00</time><span>Buenas noches. Estamos con Antonio López Olmos, conocido artísticamente como Yeyé de Cádiz,</span></p>
 <p class="e" data-t="6.33" id="t-6"><time datetime="PT0M6S">0:06</time><span>y acabamos de disfrutar del que se supone que es su concierto de despedida, aunque…</span></p>
 <p class="e" data-t="12.73" id="t-12"><time datetime="PT0M12S">0:12</time><span>Antonio, todos estamos dudando de que vaya a ser el último concierto realmente, después de haber cantado con ese pedazo de voz.</span></p>
@@ -739,211 +511,110 @@ dialog.lb .nav{display:flex;gap:10px;flex:none}
 <p class="y sing" data-t="372.00" id="t-372"><time datetime="PT6M12S">6:12</time><span>Canta. Un último cante para despedir la entrevista.</span></p>
 <p class="y" data-t="384.00" id="t-384"><time datetime="PT6M24S">6:24</time><span>A ver, calculen ustedes cómo está el hombre con 79 años todavía.</span></p>
 <p class="e" data-t="389.50" id="t-389"><time datetime="PT6M29S">6:29</time><span>¡Mucha vida, Yeyé! Venga, gracias.</span></p></div>
-      </div>
-    </div>
-    <div class="credits rv">
-      <div class="who"><img src="img/entrevistador-paco-gonzalez.jpg" width="210" height="210" alt="Paco González, autor de la entrevista" loading="lazy"><div><small>Entrevista</small><b>Paco González</b><span>En casa de Yeyé de Cádiz</span></div></div>
-      <p class="note">Transcripción revisada a partir del audio. Los nombres marcados con [?] o […] no se entienden con seguridad en la grabación.</p>
-    </div>
-  </div>
-</section>
-
-<!-- 07 Vídeos -->
-<section class="sec" id="videos" aria-labelledby="h-vid">
-  <div class="wrap">
-    <div class="head rv"><span class="num" aria-hidden="true">07</span><h2 id="h-vid">En <i>directo</i></h2></div>
-    <div class="vids">
-      <div class="rv">
-        <div class="yt" data-yt="Q8UETtyKUZA" data-title="Yeyé de Cádiz y José María Molero, bulerías">
-          <button type="button" aria-label="Reproducir: Yeyé de Cádiz y José María Molero, bulerías">
-            <img src="https://i.ytimg.com/vi/Q8UETtyKUZA/hqdefault.jpg" data-fb="img/yeye-de-cadiz-cantando-palmas-942.jpg" alt="" loading="lazy" width="480" height="360">
-            <span class="play">Bulerías</span>
-          </button>
-        </div>
-        <h3>Bulerías, con José María Molero</h3>
-        <p class="vnote">Yeyé de Cádiz al cante y José María Molero a la guitarra. Canal de YouTube Jose M. Z.</p>
-        <p class="privacy"><a href="https://www.youtube.com/watch?v=Q8UETtyKUZA" rel="noopener" target="_blank">Ver en YouTube</a></p>
-      </div>
-      <div class="rv">
-        <div class="yt" data-yt="gRJIDO8YWuI" data-title="Casa Patas, flamenco en vivo 56: Yeyé de Cádiz">
-          <button type="button" aria-label="Reproducir: Casa Patas, flamenco en vivo 56, Yeyé de Cádiz">
-            <img src="https://i.ytimg.com/vi/gRJIDO8YWuI/hqdefault.jpg" data-fb="img/yeye-de-cadiz-cantaor-agustin-verdura-800.jpg" alt="" loading="lazy" width="480" height="360">
-            <span class="play">Casa Patas</span>
-          </button>
-        </div>
-        <h3>Casa Patas, flamenco en vivo</h3>
-        <p class="vnote">Programa 56 de «Casa Patas, flamenco en vivo», dedicado a Yeyé de Cádiz, desde el tablao madrileño.</p>
-        <p class="privacy"><a href="https://www.youtube.com/watch?v=gRJIDO8YWuI" rel="noopener" target="_blank">Ver en YouTube</a></p>
-      </div>
-    </div>
-    <figure class="rv suma">
-      <picture><source type="image/webp" srcset="img/yeye-de-cadiz-carmen-de-la-jara-suma-flamenca-800.webp 800w, img/yeye-de-cadiz-carmen-de-la-jara-suma-flamenca-1600.webp 1600w" sizes="(max-width:760px) 100vw, 60vw"><img src="img/yeye-de-cadiz-carmen-de-la-jara-suma-flamenca-1600.jpg" srcset="img/yeye-de-cadiz-carmen-de-la-jara-suma-flamenca-800.jpg 800w, img/yeye-de-cadiz-carmen-de-la-jara-suma-flamenca-1600.jpg 1600w" sizes="(max-width:760px) 100vw, 60vw" width="1600" height="972" alt="Carmen de la Jara con un abanico y Yeyé de Cádiz cantando y dando palmas, imagen de «Cádiz, profunda y vibrante»" loading="lazy"></picture>
-      <figcaption>«Cádiz, profunda y vibrante», con Carmen de la Jara. Suma Flamenca 2023. Fotos: Almudena Torres / Agustín Verdura.</figcaption>
-    </figure>
-  </div>
-</section>
-
-<!-- 08 Galería -->
-<section class="sec" id="galeria" aria-labelledby="h-gal">
-  <div class="wrap">
-    <div class="head rv"><span class="num" aria-hidden="true">08</span><h2 id="h-gal">Gale<i>ría</i></h2></div>
-    <div class="gal rv" id="gal"><button type="button" class="g1" aria-label="Ampliar: Yeyé de Cádiz sonriendo en el escenario"><picture><source type="image/webp" srcset="img/yeye-de-cadiz-cantaor-agustin-verdura-800.webp 800w, img/yeye-de-cadiz-cantaor-agustin-verdura-1300.webp 1300w" sizes="(max-width:760px) 50vw, 40vw"><img src="img/yeye-de-cadiz-cantaor-agustin-verdura-800.jpg" width="800" height="492" alt="Yeyé de Cádiz sonriendo en el escenario" loading="lazy" decoding="async"></picture><span>Foto: Agustín Verdura</span></button>
-<button type="button" class="g2" aria-label="Ampliar: Yeyé de Cádiz explicando con las manos durante la entrevista"><picture><source type="image/webp" srcset="img/yeye-de-cadiz-entrevista-02-640.webp 640w, img/yeye-de-cadiz-entrevista-02-1280.webp 1280w" sizes="(max-width:760px) 50vw, 40vw"><img src="img/yeye-de-cadiz-entrevista-02-640.jpg" width="640" height="360" alt="Yeyé de Cádiz explicando con las manos durante la entrevista" loading="lazy" decoding="async"></picture><span>Fotograma de la entrevista</span></button>
-<button type="button" class="g3" aria-label="Ampliar: Yeyé de Cádiz cantando y dando palmas con chaqueta oscura"><picture><source type="image/webp" srcset="img/yeye-de-cadiz-cantando-palmas-600.webp 600w, img/yeye-de-cadiz-cantando-palmas-942.webp 942w" sizes="(max-width:760px) 50vw, 40vw"><img src="img/yeye-de-cadiz-cantando-palmas-600.jpg" width="600" height="736" alt="Yeyé de Cádiz cantando y dando palmas con chaqueta oscura" loading="lazy" decoding="async"></picture><span>Suma Flamenca 2023. Foto: Agustín Verdura</span></button>
-<button type="button" class="g4" aria-label="Ampliar: Primer plano de Yeyé de Cádiz hablando, con gafas y barba blanca"><picture><source type="image/webp" srcset="img/yeye-de-cadiz-entrevista-11-640.webp 640w, img/yeye-de-cadiz-entrevista-11-1280.webp 1280w" sizes="(max-width:760px) 50vw, 40vw"><img src="img/yeye-de-cadiz-entrevista-11-640.jpg" width="640" height="360" alt="Primer plano de Yeyé de Cádiz hablando, con gafas y barba blanca" loading="lazy" decoding="async"></picture><span>Fotograma de la entrevista</span></button>
-<button type="button" class="g5" aria-label="Ampliar: Yeyé de Cádiz en blanco y negro, gesticulando"><picture><source type="image/webp" srcset="img/yeye-de-cadiz-entrevista-06-640.webp 640w, img/yeye-de-cadiz-entrevista-06-1280.webp 1280w" sizes="(max-width:760px) 50vw, 40vw"><img src="img/yeye-de-cadiz-entrevista-06-640.jpg" width="640" height="360" alt="Yeyé de Cádiz en blanco y negro, gesticulando" loading="lazy" decoding="async"></picture><span>Fotograma de la entrevista</span></button>
-<button type="button" class="g6" aria-label="Ampliar: Yeyé de Cádiz pensativo, mirando hacia abajo"><picture><source type="image/webp" srcset="img/yeye-de-cadiz-entrevista-01-640.webp 640w, img/yeye-de-cadiz-entrevista-01-1280.webp 1280w" sizes="(max-width:760px) 50vw, 40vw"><img src="img/yeye-de-cadiz-entrevista-01-640.jpg" width="640" height="360" alt="Yeyé de Cádiz pensativo, mirando hacia abajo" loading="lazy" decoding="async"></picture><span>Fotograma de la entrevista</span></button>
-<button type="button" class="g7" aria-label="Ampliar: Yeyé de Cádiz con las manos abiertas"><picture><source type="image/webp" srcset="img/yeye-de-cadiz-entrevista-07-640.webp 640w, img/yeye-de-cadiz-entrevista-07-1280.webp 1280w" sizes="(max-width:760px) 50vw, 40vw"><img src="img/yeye-de-cadiz-entrevista-07-640.jpg" width="640" height="360" alt="Yeyé de Cádiz con las manos abiertas" loading="lazy" decoding="async"></picture><span>Fotograma de la entrevista</span></button>
-<button type="button" class="g8" aria-label="Ampliar: Carmen de la Jara y Yeyé de Cádiz"><picture><source type="image/webp" srcset="img/yeye-de-cadiz-carmen-de-la-jara-suma-flamenca-800.webp 800w, img/yeye-de-cadiz-carmen-de-la-jara-suma-flamenca-1600.webp 1600w" sizes="(max-width:760px) 50vw, 40vw"><img src="img/yeye-de-cadiz-carmen-de-la-jara-suma-flamenca-800.jpg" width="800" height="486" alt="Carmen de la Jara y Yeyé de Cádiz" loading="lazy" decoding="async"></picture><span>«Cádiz, profunda y vibrante», Suma Flamenca 2023. Fotos: Almudena Torres / Agustín Verdura</span></button>
-<button type="button" class="g9" aria-label="Ampliar: Yeyé de Cádiz cantando delante de unas botas de vino"><picture><source type="image/webp" srcset="img/yeye-de-cadiz-cantando-bodega-agustin-verdura-800.webp 800w, img/yeye-de-cadiz-cantando-bodega-agustin-verdura-1300.webp 1300w" sizes="(max-width:760px) 50vw, 40vw"><img src="img/yeye-de-cadiz-cantando-bodega-agustin-verdura-800.jpg" width="800" height="492" alt="Yeyé de Cádiz cantando delante de unas botas de vino" loading="lazy" decoding="async"></picture><span>Foto: Agustín Verdura</span></button>
-<button type="button" class="g10" aria-label="Ampliar: Yeyé de Cádiz con un cuadro flamenco y una bailaora japonesa"><picture><source type="image/webp" srcset="img/yeye-de-cadiz-cuadro-flamenco-japon-800.webp 800w, img/yeye-de-cadiz-cuadro-flamenco-japon-1300.webp 1300w" sizes="(max-width:760px) 50vw, 40vw"><img src="img/yeye-de-cadiz-cuadro-flamenco-japon-800.jpg" width="800" height="492" alt="Yeyé de Cádiz con un cuadro flamenco y una bailaora japonesa" loading="lazy" decoding="async"></picture><span>Con un cuadro flamenco en Japón. Foto: Archivo Yeyé de Cádiz</span></button>
-<button type="button" class="g11" aria-label="Ampliar: Yeyé de Cádiz cantando con el guitarrista Antonio Jero"><picture><source type="image/webp" srcset="img/yeye-de-cadiz-con-antonio-jero-estela-zatania-800.webp 800w, img/yeye-de-cadiz-con-antonio-jero-estela-zatania-1300.webp 1300w" sizes="(max-width:760px) 50vw, 40vw"><img src="img/yeye-de-cadiz-con-antonio-jero-estela-zatania-800.jpg" width="800" height="492" alt="Yeyé de Cádiz cantando con el guitarrista Antonio Jero" loading="lazy" decoding="async"></picture><span>Con Antonio Jero. Foto: Estela Zatania</span></button>
-<button type="button" class="g12" aria-label="Ampliar: Yeyé de Cádiz levantando el brazo antes de cantar"><picture><source type="image/webp" srcset="img/yeye-de-cadiz-entrevista-08-640.webp 640w, img/yeye-de-cadiz-entrevista-08-1280.webp 1280w" sizes="(max-width:760px) 50vw, 40vw"><img src="img/yeye-de-cadiz-entrevista-08-640.jpg" width="640" height="360" alt="Yeyé de Cádiz levantando el brazo antes de cantar" loading="lazy" decoding="async"></picture><span>Fotograma de la entrevista, al final</span></button></div>
-    <p class="side" style="margin-top:16px">Los retratos en casa son fotogramas de la entrevista, iluminados de nuevo. Pulsa una imagen para ampliarla.</p>
-  </div>
-  <dialog class="lb" id="lb" aria-label="Imagen ampliada">
-    <img id="lbimg" alt="">
-    <div class="bar"><span id="lbcap"></span><span class="nav"><button type="button" id="lbprev">‹ Anterior</button><button type="button" id="lbnext">Siguiente ›</button><button type="button" id="lbclose">Cerrar</button></span></div>
-  </dialog>
-</section>
-
-<!-- Contratación -->
-<section class="hire" id="contratacion" aria-labelledby="h-hire" data-pag>
-  <div class="wrap">
-    <div class="rv">
-      <p class="kicker">Información y contratación</p>
-      <h2 id="h-hire">Cante de Cádiz <i>para tu escenario</i></h2>
-      <p>Recitales, cante para el baile, festivales y peñas. Escríbenos y te contamos disponibilidad y formatos.</p>
-    </div>
-    <div class="act rv">
-      <a class="btn solid" href="https://soniqueteflamenco.jigretera.com/#contacto" data-contacto>Solicitar información y contratación <span aria-hidden="true">→</span></a>
-      <small>Te responde el equipo de Soniquete Flamenco.</small>
-    </div>
-  </div>
-</section>
-
-<section class="sources" aria-labelledby="h-src">
-  <div class="wrap">
-    <p class="kicker" id="h-src" style="margin-bottom:16px">Fuentes</p>
-    <ol>
-      <li>Estela Zatania, «Yeyé de Cádiz: gaditano hasta la médula», Expoflamenco, 10 de febrero de 2022. <a href="https://expoflamenco.com/archivo/estela-archivo/cantaor-yeye-de-cadiz-soy-gaditano-hasta-la-medula/" rel="noopener">expoflamenco.com</a></li>
-      <li>«Yeyé de Cádiz», Revista DeFlamenco.com, 3 de agosto de 2012. <a href="https://www.deflamenco.com/revista/cante/yeye-de-cadiz-3.html" rel="noopener">deflamenco.com</a></li>
-      <li>Suma Flamenca 2023, programación. Comunidad de Madrid. <a href="https://www.madrid.org/sumaflamenca/2023/programacion.html" rel="noopener">madrid.org</a></li>
-      <li>Ángel Álvarez Caballero, «Un cante gaditano», <em>El País</em>, 8 de noviembre de 1988.</li>
-      <li>Paco González, «Entrevista en casa de Antonio López Olmos, conocido artísticamente como “Yeyé de Cádiz”», Soniquete Flamenco.</li>
-    </ol>
-  </div>
-</section>
-</main>
-
-<nav class="dock" id="dock" aria-label="Pantallas de la ficha">
-  <div class="wrap">
-    <button type="button" class="pv" id="dkprev"><span aria-hidden="true">←</span><span class="l">Anterior</span></button>
-    <button type="button" class="now" id="dknow" aria-expanded="false" aria-controls="sheet"><span id="dkname">Inicio</span><span class="dots" id="dkdots" aria-hidden="true"></span></button>
-    <button type="button" class="nx" id="dknext"><span class="l">Siguiente</span><b id="dknextname">Orígenes</b><span aria-hidden="true">→</span></button>
-  </div>
-</nav>
-<div class="sheet" id="sheet" hidden><div class="wrap"><p class="kicker">Ir a</p><ol id="sheetlist"></ol></div></div>
-
-<footer class="foot">
-  <div class="wrap">
-    <a href="https://soniqueteflamenco.jigretera.com/" class="flogo"><img src="img/logo-oscuro-600.png" width="600" height="526" alt="soniqueteflamenco.com · Promoción de Artistas y Realización de Eventos de Flamenco" loading="lazy"></a>
-    <span>© Soniquete Flamenco · Fotografías: Agustín Verdura, Almudena Torres, Estela Zatania, Archivo Yeyé de Cádiz y fotogramas de la entrevista</span>
-    <nav aria-label="Pie"><a href="../">Todos los artistas</a><a href="recorrido/">Artista del mes</a><a href="https://soniqueteflamenco.jigretera.com/#contacto" data-contacto>Contacto</a></nav>
-  </div>
-</footer>
-
-<script>
-window.SONIQUETE_FICHA={artista:'Yeyé de Cádiz',slug:'yeye-de-cadiz',contacto:'https://soniqueteflamenco.jigretera.com/#contacto'};
-window.__CUES=[[0.08, 6.33, "E", "Buenas noches. Estamos con Antonio López Olmos, conocido artísticamente como Yeyé de Cádiz,"], [6.33, 12.73, "E", "y acabamos de disfrutar del que se supone que es su concierto de despedida, aunque…"], [12.73, 20.53, "E", "Antonio, todos estamos dudando de que vaya a ser el último concierto realmente, después de haber cantado con ese pedazo de voz."], [20.53, 28.68, "Y", "Bueno, a mí me gustaría que lo fuera, pero la gente me sigue llamando y me sigue invitando a que vaya a hacer cosas; entonces ya hasta dudo de mí."], [28.68, 34.23, "Y", "En condiciones me encuentro para seguir trabajando: la voz me suena, tengo facultades todavía,"], [34.23, 40.28, "Y", "pero ya estoy muy cansado. Llevo setenta años cantando y yo creo que me he ganado ya el descanso del guerrero."], [41.48, 48.18, "E", "Estupendo. ¿Qué le gustaría añadir al mundo flamenco de hoy, al flamenco que se vive hoy? ¿Qué añadiría?"], [48.18, 57.33, "Y", "Añadiría que la gente que está metida ahora en el flamenco le pusiera más voluntad de la que le pone, y que no se conformara con aprender ocho o nueve números,"], [57.33, 65.62, "Y", "porque el flamenco es muy extenso, es muy largo, y tanto en el baile, en la guitarra como en el cante, la gente se estanca con siete u ocho números"], [65.62, 73.98, "Y", "y ya de ahí no sale. Y casi todos, sobre todo en el cante, todos imitan a Camarón. Y Camarón ha habido uno nada más, y creo que en mucho tiempo no va a salir otro."], [73.98, 83.68, "Y", "Entonces tenían que aprender un poquito de Camarón, ¿por qué no?, pero que lo hicieran a su manera y tuvieran su criterio personal y cantaran con su estilo propio,"], [83.68, 94.93, "Y", "tanto el baile, el cante como la guitarra. Porque es que la gente se acomoda mucho, y con tres o cuatro cantecitos ya creen que lo tienen todo ganado. Y el flamenco es más que todo eso."], [94.93, 98.93, "E", "¿Cuándo sintió el Yeyé de Cádiz que quería ser artista?"], [98.93, 108.48, "Y", "Yo creo que desde que nací. En Cádiz yo nací en unas condiciones en que había mucha hambre, mucha necesidad, y creo que matábamos el hambre con el cante y el baile y la guitarra."], [108.48, 115.73, "Y", "En el barrio de Santa María, en Cádiz, todo el mundo cantaba y tocaba las palmas, y con eso nos divertíamos y nos olvidábamos del hambre."], [116.93, 120.08, "E", "¿Y qué le ha aportado el flamenco a su vida?"], [120.08, 130.33, "Y", "Pues me lo ha aportado todo. Yo tengo cinco hijos, tengo nueve nietos, mi mujer, mi casa… Lo poco o lo mucho que tengo se lo debo al flamenco. Yo no he hecho otra cosa en mi vida nada más que eso."], [130.33, 132.5, "E", "¿Le han compensado los aplausos del público?"], [132.5, 145.72, "Y", "Relativamente. Yo he ido viviendo, he ido tirando y hemos ido luchando. De vez en cuando sí te ha servido de satisfacción, pero prácticamente el aplauso no nos llena el estómago."], [145.72, 149.5, "E", "¿Hay algún continente donde el Yeyé de Cádiz no haya estado cantando?"], [149.5, 159.28, "Y", "Hombre, en alguno habrá, pero he estado en muchísimos. Yo estuve muchos años empezando una gira en Nueva Zelanda, y era Nueva Zelanda, Australia, Hong Kong, Bangkok, Singapur, India, Japón,"], [159.28, 169.28, "Y", "Estados Unidos, Sudamérica, Europa entera… En fin, he estado en muchísimos sitios y en los mejores teatros del mundo."], [169.28, 172.6, "E", "¿Le hubiera gustado vivir otra época del flamenco?"], [172.6, 176.33, "Y", "No, no. Yo he vivido, creo, la mejor que ha tenido el flamenco."], [176.33, 178.58, "E", "¿La mejor por…?"], [178.58, 188.12, "Y", "Pues porque estaba Manolo Caracol, estaba Antonio Mairena, estaba Juanito Maravilla, estaba Curro de Utrera, estaba…"], [188.12, 196.43, "Y", "Camarón de la Isla, Paco de Lucía, Enrique de Melchor, Enrique Morente… En fin, la flor y la nata. Joaquín Cortés,"], [196.43, 206.88, "Y", "Cristóbal Reyes… Ha sido una época muy buena: el hijo de Caracol, El Bo… [?]. Hemos estado en la época más buena del flamenco; la he vivido yo."], [206.88, 208.6, "E", "¿Donde había más personalidad?"], [208.6, 218.33, "Y", "Muchísima. Y cada uno tenía su estilo propio y su sello. Escuchabas cantar a uno y sabías inmediatamente decir: «Ese que está cantando es el Indio Gitano»,"], [218.33, 226.78, "Y", "«este otro que está cantando es […]» o «aquel que está cantando es Mairena». Pero hoy escuchas cantar y todos te suenan igual; todos parece que son el mismo."], [226.78, 231.2, "E", "¿Y entonces qué les recomendaría a los que quieren ser profesionales?"], [231.2, 241.88, "Y", "Eso: que le pongan voluntad, que el flamenco no es ninguna tontería, que es un sacrificio el que hay que hacer. Y que le pongan atención, que aprendan de todo, porque todos hemos aprendido de todo,"], [241.88, 251.18, "Y", "pero que luego den su estilo propio y lo hagan a su forma y a su manera, que no tienen que imitarlo exactamente igual que lo hace del que él esté aprendiendo."], [251.18, 261.12, "Y", "Es muy importante darle tu sello propio, que la gente sepa decir: «Pues ese que está cantando», por ejemplo, con perdón, «es el Yeyé, o es el Chocolate, o es Pansequito»."], [261.12, 266.53, "Y", "Pero es que de esta forma que está la gente aprendiendo, todos te suenan lo mismo, todos hacen lo mismo."], [266.53, 268.32, "E", "¿Están faltos de fiesta?"], [268.32, 276.12, "Y", "Están faltos de… Es que también se ha perdido eso de la fiesta. Antes estábamos deseando todos terminar; cada uno estábamos en un sitio de trabajo,"], [276.12, 286.32, "Y", "y nos juntábamos, unos con 15 pesetas, otros con 10, otros con 25, para irnos a las ventas de la carretera de Barcelona, y ahí nos comprábamos dos botellas de vino y dos pollos,"], [286.32, 291.53, "Y", "y nos daban las ocho o las nueve de la mañana escuchándonos el uno al otro. Y aprendíamos el uno del otro."], [291.53, 300.23, "Y", "Pero es que hoy terminamos de trabajar y a los dos minutos de haber terminado ya no hay un alma en el teatro. Me refiero a los artistas: todos han desaparecido,"], [300.23, 310.53, "Y", "y no tenemos ni dónde juntarnos. Entonces se ha perdido todo lo que era la ciencia del cante, del baile y de la guitarra. Eso se está perdiendo cada día a marcha más acelerada."], [312.48, 316.73, "E", "¿La gente prefiere internet a las reuniones flamencas?"], [316.73, 326.28, "Y", "Yo creo que sí. Internet… Ha cambiado todo, ya no es en el cante ni en el baile ni en el toque: la vida pega un cambio, y yo creo que va a malo."], [326.28, 334.78, "Y", "Se ha perdido la ciencia, se ha perdido la pureza. Todo el mundo va a lo suyo y todo el mundo quiere hacerse rico en dos días."], [334.78, 340.08, "Y", "Se creen que las cosas las regalan. Todo hay que lucharlo mucho en la vida."], [340.08, 344.08, "E", "¿Y volvería a ser flamenco?"], [344.08, 348.38, "Y", "Pues no lo sé. Según están las cosas ahora mismo, creo que no."], [348.38, 350.9, "E", "¿Pero con la vida que ha vivido?"], [350.9, 355.68, "Y", "Sí, con la que he vivido, por supuesto. A esa me hubiera apuntado siete vidas más."], [355.68, 362.5, "E", "Muy bien. Pues muchas gracias, y esperamos que no sea el concierto de retirada."], [362.5, 372.0, "Y", "Te voy a dar un vocalizo para que más o menos veas cómo está el hombre de la voz. Mira."], [372.0, 384.0, "Y", "(canta)"], [384.0, 389.5, "Y", "A ver, calculen ustedes cómo está el hombre con 79 años todavía."], [389.5, 392.53, "E", "¡Mucha vida, Yeyé! Venga, gracias."]];window.__CAPS=[[0.0, "La despedida"], [41.5, "El flamenco de hoy"], [94.9, "Santa María, el hambre y el cante"], [116.9, "Lo que le ha dado el flamenco"], [130.3, "Por el mundo"], [169.3, "La mejor época"], [206.9, "El sello propio"], [266.5, "Las fiestas que se perdieron"], [312.5, "Internet y la pureza"], [340.1, "¿Volvería a ser flamenco?"], [355.7, "El último cante"]];window.__GAL=[{"big": "img/yeye-de-cadiz-cantaor-agustin-verdura-1300.jpg", "alt": "Yeyé de Cádiz sonriendo en el escenario", "cap": "Foto: Agustín Verdura"}, {"big": "img/yeye-de-cadiz-entrevista-02-1280.jpg", "alt": "Yeyé de Cádiz explicando con las manos durante la entrevista", "cap": "Fotograma de la entrevista"}, {"big": "img/yeye-de-cadiz-cantando-palmas-942.jpg", "alt": "Yeyé de Cádiz cantando y dando palmas con chaqueta oscura", "cap": "Suma Flamenca 2023. Foto: Agustín Verdura"}, {"big": "img/yeye-de-cadiz-entrevista-11-1280.jpg", "alt": "Primer plano de Yeyé de Cádiz hablando, con gafas y barba blanca", "cap": "Fotograma de la entrevista"}, {"big": "img/yeye-de-cadiz-entrevista-06-1280.jpg", "alt": "Yeyé de Cádiz en blanco y negro, gesticulando", "cap": "Fotograma de la entrevista"}, {"big": "img/yeye-de-cadiz-entrevista-01-1280.jpg", "alt": "Yeyé de Cádiz pensativo, mirando hacia abajo", "cap": "Fotograma de la entrevista"}, {"big": "img/yeye-de-cadiz-entrevista-07-1280.jpg", "alt": "Yeyé de Cádiz con las manos abiertas", "cap": "Fotograma de la entrevista"}, {"big": "img/yeye-de-cadiz-carmen-de-la-jara-suma-flamenca-1600.jpg", "alt": "Carmen de la Jara y Yeyé de Cádiz", "cap": "«Cádiz, profunda y vibrante», Suma Flamenca 2023. Fotos: Almudena Torres / Agustín Verdura"}, {"big": "img/yeye-de-cadiz-cantando-bodega-agustin-verdura-1300.jpg", "alt": "Yeyé de Cádiz cantando delante de unas botas de vino", "cap": "Foto: Agustín Verdura"}, {"big": "img/yeye-de-cadiz-cuadro-flamenco-japon-1300.jpg", "alt": "Yeyé de Cádiz con un cuadro flamenco y una bailaora japonesa", "cap": "Con un cuadro flamenco en Japón. Foto: Archivo Yeyé de Cádiz"}, {"big": "img/yeye-de-cadiz-con-antonio-jero-estela-zatania-1300.jpg", "alt": "Yeyé de Cádiz cantando con el guitarrista Antonio Jero", "cap": "Con Antonio Jero. Foto: Estela Zatania"}, {"big": "img/yeye-de-cadiz-entrevista-08-1280.jpg", "alt": "Yeyé de Cádiz levantando el brazo antes de cantar", "cap": "Fotograma de la entrevista, al final"}];
-</script>
+</div>
+<dialog class="lb" id="lb" aria-label="Imagen ampliada">
+  <img id="lbimg" alt="">
+  <div class="bar"><span id="lbcap"></span><span class="nav"><button type="button" id="lbprev">‹ Anterior</button><button type="button" id="lbnext">Siguiente ›</button><button type="button" id="lbclose">Cerrar</button></span></div>
+</dialog>
+<script>window.__CUES=[[0.08, 6.33, "E", "Buenas noches. Estamos con Antonio López Olmos, conocido artísticamente como Yeyé de Cádiz,"], [6.33, 12.73, "E", "y acabamos de disfrutar del que se supone que es su concierto de despedida, aunque…"], [12.73, 20.53, "E", "Antonio, todos estamos dudando de que vaya a ser el último concierto realmente, después de haber cantado con ese pedazo de voz."], [20.53, 28.68, "Y", "Bueno, a mí me gustaría que lo fuera, pero la gente me sigue llamando y me sigue invitando a que vaya a hacer cosas; entonces ya hasta dudo de mí."], [28.68, 34.23, "Y", "En condiciones me encuentro para seguir trabajando: la voz me suena, tengo facultades todavía,"], [34.23, 40.28, "Y", "pero ya estoy muy cansado. Llevo setenta años cantando y yo creo que me he ganado ya el descanso del guerrero."], [41.48, 48.18, "E", "Estupendo. ¿Qué le gustaría añadir al mundo flamenco de hoy, al flamenco que se vive hoy? ¿Qué añadiría?"], [48.18, 57.33, "Y", "Añadiría que la gente que está metida ahora en el flamenco le pusiera más voluntad de la que le pone, y que no se conformara con aprender ocho o nueve números,"], [57.33, 65.62, "Y", "porque el flamenco es muy extenso, es muy largo, y tanto en el baile, en la guitarra como en el cante, la gente se estanca con siete u ocho números"], [65.62, 73.98, "Y", "y ya de ahí no sale. Y casi todos, sobre todo en el cante, todos imitan a Camarón. Y Camarón ha habido uno nada más, y creo que en mucho tiempo no va a salir otro."], [73.98, 83.68, "Y", "Entonces tenían que aprender un poquito de Camarón, ¿por qué no?, pero que lo hicieran a su manera y tuvieran su criterio personal y cantaran con su estilo propio,"], [83.68, 94.93, "Y", "tanto el baile, el cante como la guitarra. Porque es que la gente se acomoda mucho, y con tres o cuatro cantecitos ya creen que lo tienen todo ganado. Y el flamenco es más que todo eso."], [94.93, 98.93, "E", "¿Cuándo sintió el Yeyé de Cádiz que quería ser artista?"], [98.93, 108.48, "Y", "Yo creo que desde que nací. En Cádiz yo nací en unas condiciones en que había mucha hambre, mucha necesidad, y creo que matábamos el hambre con el cante y el baile y la guitarra."], [108.48, 115.73, "Y", "En el barrio de Santa María, en Cádiz, todo el mundo cantaba y tocaba las palmas, y con eso nos divertíamos y nos olvidábamos del hambre."], [116.93, 120.08, "E", "¿Y qué le ha aportado el flamenco a su vida?"], [120.08, 130.33, "Y", "Pues me lo ha aportado todo. Yo tengo cinco hijos, tengo nueve nietos, mi mujer, mi casa… Lo poco o lo mucho que tengo se lo debo al flamenco. Yo no he hecho otra cosa en mi vida nada más que eso."], [130.33, 132.5, "E", "¿Le han compensado los aplausos del público?"], [132.5, 145.72, "Y", "Relativamente. Yo he ido viviendo, he ido tirando y hemos ido luchando. De vez en cuando sí te ha servido de satisfacción, pero prácticamente el aplauso no nos llena el estómago."], [145.72, 149.5, "E", "¿Hay algún continente donde el Yeyé de Cádiz no haya estado cantando?"], [149.5, 159.28, "Y", "Hombre, en alguno habrá, pero he estado en muchísimos. Yo estuve muchos años empezando una gira en Nueva Zelanda, y era Nueva Zelanda, Australia, Hong Kong, Bangkok, Singapur, India, Japón,"], [159.28, 169.28, "Y", "Estados Unidos, Sudamérica, Europa entera… En fin, he estado en muchísimos sitios y en los mejores teatros del mundo."], [169.28, 172.6, "E", "¿Le hubiera gustado vivir otra época del flamenco?"], [172.6, 176.33, "Y", "No, no. Yo he vivido, creo, la mejor que ha tenido el flamenco."], [176.33, 178.58, "E", "¿La mejor por…?"], [178.58, 188.12, "Y", "Pues porque estaba Manolo Caracol, estaba Antonio Mairena, estaba Juanito Maravilla, estaba Curro de Utrera, estaba…"], [188.12, 196.43, "Y", "Camarón de la Isla, Paco de Lucía, Enrique de Melchor, Enrique Morente… En fin, la flor y la nata. Joaquín Cortés,"], [196.43, 206.88, "Y", "Cristóbal Reyes… Ha sido una época muy buena: el hijo de Caracol, El Bo… [?]. Hemos estado en la época más buena del flamenco; la he vivido yo."], [206.88, 208.6, "E", "¿Donde había más personalidad?"], [208.6, 218.33, "Y", "Muchísima. Y cada uno tenía su estilo propio y su sello. Escuchabas cantar a uno y sabías inmediatamente decir: «Ese que está cantando es el Indio Gitano»,"], [218.33, 226.78, "Y", "«este otro que está cantando es […]» o «aquel que está cantando es Mairena». Pero hoy escuchas cantar y todos te suenan igual; todos parece que son el mismo."], [226.78, 231.2, "E", "¿Y entonces qué les recomendaría a los que quieren ser profesionales?"], [231.2, 241.88, "Y", "Eso: que le pongan voluntad, que el flamenco no es ninguna tontería, que es un sacrificio el que hay que hacer. Y que le pongan atención, que aprendan de todo, porque todos hemos aprendido de todo,"], [241.88, 251.18, "Y", "pero que luego den su estilo propio y lo hagan a su forma y a su manera, que no tienen que imitarlo exactamente igual que lo hace del que él esté aprendiendo."], [251.18, 261.12, "Y", "Es muy importante darle tu sello propio, que la gente sepa decir: «Pues ese que está cantando», por ejemplo, con perdón, «es el Yeyé, o es el Chocolate, o es Pansequito»."], [261.12, 266.53, "Y", "Pero es que de esta forma que está la gente aprendiendo, todos te suenan lo mismo, todos hacen lo mismo."], [266.53, 268.32, "E", "¿Están faltos de fiesta?"], [268.32, 276.12, "Y", "Están faltos de… Es que también se ha perdido eso de la fiesta. Antes estábamos deseando todos terminar; cada uno estábamos en un sitio de trabajo,"], [276.12, 286.32, "Y", "y nos juntábamos, unos con 15 pesetas, otros con 10, otros con 25, para irnos a las ventas de la carretera de Barcelona, y ahí nos comprábamos dos botellas de vino y dos pollos,"], [286.32, 291.53, "Y", "y nos daban las ocho o las nueve de la mañana escuchándonos el uno al otro. Y aprendíamos el uno del otro."], [291.53, 300.23, "Y", "Pero es que hoy terminamos de trabajar y a los dos minutos de haber terminado ya no hay un alma en el teatro. Me refiero a los artistas: todos han desaparecido,"], [300.23, 310.53, "Y", "y no tenemos ni dónde juntarnos. Entonces se ha perdido todo lo que era la ciencia del cante, del baile y de la guitarra. Eso se está perdiendo cada día a marcha más acelerada."], [312.48, 316.73, "E", "¿La gente prefiere internet a las reuniones flamencas?"], [316.73, 326.28, "Y", "Yo creo que sí. Internet… Ha cambiado todo, ya no es en el cante ni en el baile ni en el toque: la vida pega un cambio, y yo creo que va a malo."], [326.28, 334.78, "Y", "Se ha perdido la ciencia, se ha perdido la pureza. Todo el mundo va a lo suyo y todo el mundo quiere hacerse rico en dos días."], [334.78, 340.08, "Y", "Se creen que las cosas las regalan. Todo hay que lucharlo mucho en la vida."], [340.08, 344.08, "E", "¿Y volvería a ser flamenco?"], [344.08, 348.38, "Y", "Pues no lo sé. Según están las cosas ahora mismo, creo que no."], [348.38, 350.9, "E", "¿Pero con la vida que ha vivido?"], [350.9, 355.68, "Y", "Sí, con la que he vivido, por supuesto. A esa me hubiera apuntado siete vidas más."], [355.68, 362.5, "E", "Muy bien. Pues muchas gracias, y esperamos que no sea el concierto de retirada."], [362.5, 372.0, "Y", "Te voy a dar un vocalizo para que más o menos veas cómo está el hombre de la voz. Mira."], [372.0, 384.0, "Y", "(canta)"], [384.0, 389.5, "Y", "A ver, calculen ustedes cómo está el hombre con 79 años todavía."], [389.5, 392.53, "E", "¡Mucha vida, Yeyé! Venga, gracias."]];window.__CAPS=[[0.0, "La despedida"], [41.5, "El flamenco de hoy"], [94.9, "Santa María, el hambre y el cante"], [116.9, "Lo que le ha dado el flamenco"], [130.3, "Por el mundo"], [169.3, "La mejor época"], [206.9, "El sello propio"], [266.5, "Las fiestas que se perdieron"], [312.5, "Internet y la pureza"], [340.1, "¿Volvería a ser flamenco?"], [355.7, "El último cante"]];window.__GAL=[{"big": "img/yeye-de-cadiz-cantaor-agustin-verdura-1300.jpg", "alt": "Yeyé de Cádiz sonriendo en el escenario", "cap": "Foto: Agustín Verdura"}, {"big": "img/yeye-de-cadiz-entrevista-02-1280.jpg", "alt": "Yeyé de Cádiz explicando con las manos durante la entrevista", "cap": "Fotograma de la entrevista"}, {"big": "img/yeye-de-cadiz-cantando-palmas-942.jpg", "alt": "Yeyé de Cádiz cantando y dando palmas con chaqueta oscura", "cap": "Suma Flamenca 2023. Foto: Agustín Verdura"}, {"big": "img/yeye-de-cadiz-entrevista-11-1280.jpg", "alt": "Primer plano de Yeyé de Cádiz hablando, con gafas y barba blanca", "cap": "Fotograma de la entrevista"}, {"big": "img/yeye-de-cadiz-entrevista-06-1280.jpg", "alt": "Yeyé de Cádiz en blanco y negro, gesticulando", "cap": "Fotograma de la entrevista"}, {"big": "img/yeye-de-cadiz-entrevista-01-1280.jpg", "alt": "Yeyé de Cádiz pensativo, mirando hacia abajo", "cap": "Fotograma de la entrevista"}, {"big": "img/yeye-de-cadiz-entrevista-07-1280.jpg", "alt": "Yeyé de Cádiz con las manos abiertas", "cap": "Fotograma de la entrevista"}, {"big": "img/yeye-de-cadiz-carmen-de-la-jara-suma-flamenca-1600.jpg", "alt": "Carmen de la Jara y Yeyé de Cádiz", "cap": "«Cádiz, profunda y vibrante», Suma Flamenca 2023. Fotos: Almudena Torres / Agustín Verdura"}, {"big": "img/yeye-de-cadiz-cantando-bodega-agustin-verdura-1300.jpg", "alt": "Yeyé de Cádiz cantando delante de unas botas de vino", "cap": "Foto: Agustín Verdura"}, {"big": "img/yeye-de-cadiz-cuadro-flamenco-japon-1300.jpg", "alt": "Yeyé de Cádiz con un cuadro flamenco y una bailaora japonesa", "cap": "Con un cuadro flamenco en Japón. Foto: Archivo Yeyé de Cádiz"}, {"big": "img/yeye-de-cadiz-con-antonio-jero-estela-zatania-1300.jpg", "alt": "Yeyé de Cádiz cantando con el guitarrista Antonio Jero", "cap": "Con Antonio Jero. Foto: Estela Zatania"}, {"big": "img/yeye-de-cadiz-entrevista-08-1280.jpg", "alt": "Yeyé de Cádiz levantando el brazo antes de cantar", "cap": "Fotograma de la entrevista, al final"}];</script>
 <script>(()=>{
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fmt=t=>{t=Math.max(0,Math.floor(t));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
-
 /* Contacto: usa el mecanismo existente de la web. Si el CRM escucha este evento, puede abrir su propio formulario. */
 $$('[data-contacto]').forEach(a=>a.addEventListener('click',e=>{
   const ev=new CustomEvent('soniquete:contacto',{cancelable:true,detail:{artista:'Yeyé de Cádiz',slug:'yeye-de-cadiz',motivo:'informacion-contratacion',origen:location.pathname}});
   if(!window.dispatchEvent(ev))e.preventDefault();   // el CRM llamó a preventDefault(): gestiona él el contacto
 }));
 
-/* Vídeo de portada: retratos animados (Wan 2.2) + el cante real; en silencio y en bucle, con botón para escucharle */
-(function(){
-  const v=$('#hv'),b=$('#hvsnd');if(!v)return;
+
+/* Vídeo de portada: retratos animados (Wan 2.2) + el cante real; en silencio y en bucle */
+const hv=$('#hv'),hvs=$('#hvsnd');
+if(hv){
   const small=matchMedia('(max-width: 900px)').matches||(navigator.connection&&navigator.connection.saveData);
-  v.src=small?v.dataset.src720:v.dataset.src1080;
-  v.addEventListener('playing',()=>v.classList.add('on'),{once:true});
-  if(!reduce){v.preload='auto';v.play().catch(()=>{})}
-  b.addEventListener('click',()=>{
-    const on=v.muted;v.muted=!on;b.setAttribute('aria-pressed',on);
-    b.textContent=on?'■ Silenciar':'▶ Escúchale cantar';
-    if(on){v.currentTime=0;v.play().catch(()=>{})}
-  });
-  // al bajar por la página el vídeo se pausa (ahorra batería) y vuelve al subir
-  new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){if(!reduce||!v.muted)v.play().catch(()=>{})}else v.pause()})).observe(v);
-})();
+  hv.src=small?hv.dataset.src720:hv.dataset.src1080;
+  hv.addEventListener('playing',()=>hv.classList.add('on'),{once:true});
+  if(!reduce){hv.preload='auto';hv.play().catch(()=>{})}
+  hvs.addEventListener('click',()=>{const on=hv.muted;hv.muted=!on;hvs.setAttribute('aria-pressed',on);hvs.textContent=on?'■ Silenciar':'▶ Escúchale cantar';if(on){hv.currentTime=0;hv.play().catch(()=>{})}});
+}
 
-/* Pantallas: barra fija abajo con Anterior · apartado actual · Siguiente */
-(function(){
-  const SEQ=[['inicio','Inicio'],['origenes','Orígenes'],['trayectoria','Por el mundo'],['personalidad','Su cante'],['reconocimientos','Reconocimientos'],
-    ['discografia','Discos'],['entrevista','Entrevista'],['videos','Vídeos'],['galeria','Galería'],['contratacion','Contratación']];
-  const els=SEQ.map(s=>document.getElementById(s[0])),prev=$('#dkprev'),next=$('#dknext'),name=$('#dkname'),nn=$('#dknextname'),dots=$('#dkdots'),
-    nowb=$('#dknow'),sheet=$('#sheet'),list=$('#sheetlist'),toc=$('.toc');
-  if(!prev)return;
-  dots.innerHTML=SEQ.map(()=>'<i></i>').join('');const ds=[...dots.children];
-  list.innerHTML=SEQ.map((x,i)=>'<li><button type="button" data-i="'+i+'"><small>'+String(i).padStart(2,'0')+'</small>'+x[1]+'</button></li>').join('');
-  let cur=-1,lock=0;
-  const off=()=>(toc&&getComputedStyle(toc).display!=='none')?toc.offsetHeight:0;
-  function go(i){
-    i=Math.max(0,Math.min(SEQ.length-1,i));const el=els[i];if(!el)return;
-    const y=i===0?0:el.getBoundingClientRect().top+scrollY-off();
-    lock=performance.now();set(i);
-    scrollTo({top:y,behavior:reduce?'auto':'smooth'});
-    if(i>0&&!reduce&&el.classList.contains('sec')){el.classList.remove('arrive');void el.offsetWidth;el.classList.add('arrive')}
-    history.replaceState(null,'','#'+SEQ[i][0]);close();
-  }
-  function set(i){
-    if(i===cur)return;cur=i;
-    name.textContent=SEQ[i][1];ds.forEach((d,k)=>d.classList.toggle('on',k===i));
-    prev.disabled=i===0;
-    const last=i===SEQ.length-1;nn.textContent=last?'Contratar':SEQ[i+1][1];
-    prev.setAttribute('aria-label','Pantalla anterior'+(i?': '+SEQ[i-1][1]:''));
-    next.setAttribute('aria-label',last?'Solicitar información y contratación':'Siguiente pantalla: '+SEQ[i+1][1]);
-    $$('#sheetlist button').forEach((b,k)=>b.classList.toggle('on',k===i));
-  }
-  function update(){
-    if(performance.now()-lock<900)return;
-    const mark=off()+innerHeight*.35;let k=0;
-    els.forEach((el,i)=>{if(el&&el.getBoundingClientRect().top<=mark)k=i});
-    if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)k=SEQ.length-1;
-    set(k);
-  }
-  function close(){sheet.hidden=true;nowb.setAttribute('aria-expanded','false')}
-  prev.addEventListener('click',()=>go(cur-1));
-  next.addEventListener('click',()=>{if(cur===SEQ.length-1){const c=$('#contratacion [data-contacto]');if(c)c.click();return}go(cur+1)});
-  nowb.addEventListener('click',()=>{const o=sheet.hidden;sheet.hidden=!o;nowb.setAttribute('aria-expanded',String(o))});
-  list.addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)});
-  addEventListener('keydown',e=>{if(e.key==='Escape')close();
-    if(e.target.closest('input,textarea,video,[contenteditable]')||document.querySelector('dialog[open]'))return;
-    if(e.key==='PageDown'||(e.key==='ArrowRight'&&!e.target.closest('.tx'))){e.preventDefault();go(cur+1)}
-    if(e.key==='PageUp'||(e.key==='ArrowLeft'&&!e.target.closest('.tx'))){e.preventDefault();go(cur-1)}});
-  $$('a[href^="#"]').forEach(a=>{const k=SEQ.findIndex(x=>'#'+x[0]===a.getAttribute('href'));if(k>=0&&!a.closest('.dock'))a.addEventListener('click',e=>{e.preventDefault();go(k)})});
-  addEventListener('scroll',update,{passive:true});addEventListener('resize',update);
-  set(0);
-  const h=location.hash.slice(1),k=SEQ.findIndex(x=>x[0]===h);
-  if(k>0)setTimeout(()=>go(k),60);else update();
-})();
+/* ── Pase de pantallas ── */
+const deck=$('#deck'),SL=$$('.slide'),N=SL.length;
+const prev=$('#dkprev'),next=$('#dknext'),nm=$('#dkname'),ct=$('#dkcount'),nn=$('#dknextname'),dots=$('#dkdots'),nowb=$('#dknow'),sheet=$('#sheet'),list=$('#sheetlist');
+const SECS=[];SL.forEach((s,i)=>{const id=s.dataset.sec;let g=SECS.find(x=>x.id===id);if(!g){g={id,t:s.dataset.tsec,first:i,n:0};SECS.push(g)}s.dataset.si=SECS.indexOf(g);s.dataset.sub=g.n++});
+dots.innerHTML=SECS.map(()=>'<i></i>').join('');const ds=[...dots.children];
+list.innerHTML=SECS.map((g,i)=>'<li><button type="button" data-i="'+g.first+'"><small>'+String(i).padStart(2,'0')+'</small>'+g.t+'</button></li>').join('');
+let cur=-1;
 
-/* Aparición al hacer scroll */
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px',threshold:.08});
-$$('.rv').forEach(el=>io.observe(el));
-
-/* Índice: sección activa */
-const links=$$('.toc a[href^="#"]');
-const so=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}})},{rootMargin:'-45% 0px -50% 0px'});
-links.forEach(a=>{const s=document.querySelector(a.getAttribute('href'));if(s)so.observe(s)});
-
+/* Cada pantalla ajusta su letra (--k) hasta caber entera, sin scroll */
+function fit(s){
+  const inn=s.querySelector('.in'),st=s.querySelector('.st'),sm=s.querySelector('.sm');if(!inn||!st)return;
+  let k=1;s.style.setProperty('--k',k);st.style.overflowY='hidden';
+  const over=()=>inn.scrollHeight>inn.clientHeight+1||st.scrollHeight>st.clientHeight+1||(sm&&sm.clientHeight<Math.min(140,inn.clientHeight*.26)&&!s.classList.contains('text'));
+  let n=0;while(over()&&k>.6&&n<20){k-=.04;s.style.setProperty('--k',k.toFixed(2));n++}
+  if(over())st.style.overflowY='auto';
+}
+function fitAll(){SL.forEach(fit)}
+function label(i){const s=SL[i],g=SECS[+s.dataset.si];return g.n>1?g.t+' '+(+s.dataset.sub+1)+'/'+g.n:g.t}
+function show(i,dir){
+  i=Math.max(0,Math.min(N-1,i));if(i===cur)return;
+  const old=SL[cur];
+  SL.forEach((s,k)=>{s.classList.toggle('back',k<i);s.classList.toggle('on',k===i);s.setAttribute('aria-hidden',k===i?'false':'true');s.inert=k!==i});
+  if(old){old.querySelectorAll('video').forEach(v=>{if(v!==hv)v.pause()});old.querySelectorAll('iframe').forEach(f=>{f.src=f.src})}
+  if(hv){if(i===0&&!reduce)hv.play().catch(()=>{});else hv.pause()}
+  cur=i;const s=SL[i],g=SECS[+s.dataset.si];
+  nm.textContent=g.t;ct.textContent=g.n>1?(+s.dataset.sub+1)+'/'+g.n:'';
+  ds.forEach((d,k)=>d.classList.toggle('on',k===+s.dataset.si));
+  prev.disabled=i===0;
+  const last=i===N-1;nn.textContent=last?'Contratar':label(i+1);
+  prev.setAttribute('aria-label','Pantalla anterior'+(i?': '+label(i-1):''));
+  next.setAttribute('aria-label',last?'Solicitar información y contratación':'Siguiente pantalla: '+label(i+1));
+  $$('#sheetlist button').forEach(b=>b.classList.toggle('on',+b.dataset.i===g.first));
+  const id=s.id||('p'+(i+1));history.replaceState(null,'','#'+id);
+  closeSheet();
+}
+function go(x){if(typeof x==='string'){const el=document.getElementById(x);const k=SL.indexOf(el&&el.closest('.slide'));if(k>=0)show(k);return}show(x)}
+window.__go=go;
+function closeSheet(){sheet.hidden=true;nowb.setAttribute('aria-expanded','false')}
+prev.addEventListener('click',()=>show(cur-1));
+next.addEventListener('click',()=>{if(cur===N-1){const c=SL[N-1].querySelector('[data-contacto]');if(c)c.click();return}show(cur+1)});
+nowb.addEventListener('click',()=>{const o=sheet.hidden;sheet.hidden=!o;nowb.setAttribute('aria-expanded',String(o))});
+list.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)});
+/* teclado */
+addEventListener('keydown',e=>{
+  if(e.key==='Escape'){closeSheet();$('#txpanel').hidden=true}
+  if(document.querySelector('dialog[open]')||!$('#txpanel').hidden&&e.target.closest('#txpanel'))return;
+  if(e.target.closest('input,textarea,video,iframe,[contenteditable]'))return;
+  if(['ArrowRight','ArrowDown','PageDown',' '].includes(e.key)){e.preventDefault();show(cur+1)}
+  if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){e.preventDefault();show(cur-1)}
+  if(e.key==='Home'){e.preventDefault();show(0)}if(e.key==='End'){e.preventDefault();show(N-1)}
+});
+/* rueda del ratón o trackpad: una pantalla por gesto */
+let wl=0,acc=0;
+deck.addEventListener('wheel',e=>{
+  const sc=e.target.closest('.chapters,.sources ol,.st');if(sc&&sc.scrollHeight>sc.clientHeight+2)return;
+  e.preventDefault();const now=performance.now();if(now-wl<750){acc=0;return}
+  acc+=Math.abs(e.deltaY)>Math.abs(e.deltaX)?e.deltaY:e.deltaX;
+  if(Math.abs(acc)>40){show(cur+(acc>0?1:-1));wl=now;acc=0}
+},{passive:false});
+/* deslizar con el dedo */
+let tx0=null,ty0=null;
+deck.addEventListener('touchstart',e=>{const t=e.touches[0];tx0=t.clientX;ty0=t.clientY},{passive:true});
+deck.addEventListener('touchend',e=>{if(tx0==null)return;const t=e.changedTouches[0],dx=t.clientX-tx0,dy=t.clientY-ty0;tx0=null;
+  if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.2)show(cur+(dx<0?1:-1));
+  else if(Math.abs(dy)>70&&Math.abs(dy)>Math.abs(dx)*1.5&&!e.target.closest('.chapters,.sources,.st[style*="auto"]'))show(cur+(dy<0?1:-1));},{passive:true});
+/* enlaces internos (#origenes, #entrevista…) */
+$$('a[href^="#"]').forEach(a=>{if(a.hasAttribute('data-seek'))return;a.addEventListener('click',e=>{const id=a.getAttribute('href').slice(1);if(document.getElementById(id)){e.preventDefault();go(id)}})});
+/* transcripción en panel */
+$('#txopen')&&$('#txopen').addEventListener('click',()=>{$('#txpanel').hidden=false});
+$('#txclose').addEventListener('click',()=>{$('#txpanel').hidden=true});
+/* arranque */
+let rt=0;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(fitAll,120)});
+fitAll();(document.fonts&&document.fonts.ready||Promise.resolve()).then(fitAll);
+addEventListener('load',fitAll);
+SL.forEach(s=>s.querySelectorAll('img').forEach(im=>{if(!im.complete)im.addEventListener('load',()=>fit(s),{once:true})}));
+{const h=location.hash.slice(1);let k=0;if(h){const el=document.getElementById(h);if(el&&el.closest('.slide'))k=SL.indexOf(el.closest('.slide'));else if(/^p\d+$/.test(h))k=+h.slice(1)-1}
+ SL.forEach(s=>s.style.transition='none');show(k);requestAnimationFrame(()=>requestAnimationFrame(()=>SL.forEach(s=>s.style.transition='')));}
 /* Compás de alegrías: 12 tiempos, acentos en 3, 6, 8, 10 y 12. Palmas sintetizadas. */
 (function(){
   const svg=$('#compas svg');if(!svg)return;
@@ -992,7 +663,7 @@ links.forEach(a=>{const s=document.querySelector(a.getAttribute('href'));if(s)so
   const cb=$$('#chapters button');
   function seek(t,play){try{v.currentTime=t}catch(e){}if(play)v.play().catch(()=>{});update(true)}
   ps.forEach(p=>p.addEventListener('click',()=>seek(+p.dataset.t,true)));
-  $$('[data-seek]').forEach(a=>a.addEventListener('click',()=>{setTimeout(()=>seek(+a.dataset.seek,true),500)}));
+  $$('[data-seek]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();window.__go&&window.__go('entrevista-video');setTimeout(()=>seek(+a.dataset.seek,true),650)}));
   let cur=-1,curC=-1,userScroll=0;
   tx.addEventListener('wheel',()=>{userScroll=performance.now()},{passive:true});
   tx.addEventListener('touchmove',()=>{userScroll=performance.now()},{passive:true});
@@ -1028,18 +699,13 @@ $$('.yt').forEach(w=>{const b=w.querySelector('button');b.addEventListener('clic
 (function(){
   const G=window.__GAL,lb=$('#lb'),img=$('#lbimg'),cap=$('#lbcap');if(!lb)return;let k=0;
   function show(i){k=(i+G.length)%G.length;img.src=G[k].big;img.alt=G[k].alt;cap.textContent=G[k].cap}
-  $$('#gal button').forEach((b,i)=>b.addEventListener('click',()=>{show(i);lb.showModal()}));
+  $$('.gal button').forEach((b,i)=>b.addEventListener('click',()=>{show(i);lb.showModal()}));
   $('#lbprev').onclick=()=>show(k-1);$('#lbnext').onclick=()=>show(k+1);$('#lbclose').onclick=()=>lb.close();
   lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
   lb.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(k-1);if(e.key==='ArrowRight')show(k+1)});
 })();
 })();
-// En móvil el mapa se desliza: arranca encuadrado en Cádiz-Madrid-Japón
-(function(){const v=document.getElementById('voyage');if(!v)return;
-  const fit=()=>{if(v.scrollWidth<=v.clientWidth+4)return;const c=v.querySelector('.city.key circle'),s=v.querySelector('svg');if(!c||!s)return;
-    const k=s.getBoundingClientRect().width/s.viewBox.baseVal.width;v.scrollLeft=Math.max(0,c.cx.baseVal.value*k-v.clientWidth*.22)};
-  let w0=innerWidth;fit();addEventListener("resize",()=>{if(innerWidth!==w0){w0=innerWidth;fit()}});})();
 </script>
-<style>:root{--mb:38px}</style><script src="../assets/meses.js" data-mes="2026-11" defer></script>
+<script src="../assets/meses.js" data-mes="2026-11" defer></script>
 </body>
 </html>
