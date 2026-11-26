@@ -30,12 +30,12 @@ tools/actualizar.py            copia meses.json dentro de index.html y comprueba
 - **Tarjeta del mes**: pega esto donde quieras que aparezca; se actualiza sola con el último mes publicado:
   ```html
   <div id="soniquete-artista-del-mes"></div>
-  <script src="https://jigomez-gr.github.io/entrevistasmeses/widget.js" defer></script>
+  <script src="https://entrevistasmeses.jigretera.com/widget.js" defer></script>
   ```
   Con `data-mes="2026-11"` en el `div` se fija un mes concreto.
 
 ## Publicarlo
-Con GitHub Pages (Settings → Pages → rama `main`, carpeta raíz) queda en `https://jigomez-gr.github.io/entrevistasmeses/`. Si se sirve desde soniqueteflamenco (p. ej. `/artista-del-mes/`), basta con copiar el repositorio a esa carpeta: todas las rutas son relativas. Cambia entonces el `canonical` de cada ficha (`URL=` al regenerar).
+Se publica con Dokploy (Build Type «Dockerfile», puerto 80) en `https://entrevistasmeses.jigretera.com/`; cada `git push` a `main` redespliega si está activado el autodeploy. Si se sirve desde otra carpeta (p. ej. `/artista-del-mes/`), basta con copiar el repositorio: todas las rutas son relativas. Cambia entonces el `canonical` de cada ficha (`URL=` al regenerar).
 
 Para verlo en local hace falta un servidor (el vídeo de la entrevista necesita poder saltar): `npx http-server -p 8080` en la raíz.
 
