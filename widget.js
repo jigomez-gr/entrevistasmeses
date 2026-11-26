@@ -1,7 +1,7 @@
 /* Tarjeta «Artista del mes» para insertar en la landing general de soniqueteflamenco.com.
    Uso: <div id="soniquete-artista-del-mes"></div>
         <script src="https://<donde-este-este-repositorio>/widget.js" defer></script>
-   Muestra el último mes publicado (o el de data-mes="2026-12") con enlaces al recorrido y a la ficha. */
+   Muestra el último mes publicado (o el de data-mes="2026-11") con enlaces al recorrido y a la ficha. */
 (function(){
   var s=document.currentScript,base=new URL('./',s.src).href,el=document.getElementById('soniquete-artista-del-mes');
   if(!el)return;
