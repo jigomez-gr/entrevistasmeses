@@ -65,6 +65,9 @@ em,i{font-style:italic}
 .top nav a:hover{color:var(--paper)}
 .top nav a.cta{color:var(--void);background:var(--oro);padding:10px 16px;border-radius:2px}
 .top nav a.cta:hover{background:var(--paper)}
+.top nav a.cta2{color:var(--paper);border:1px solid rgba(227,176,75,.7);padding:9px 14px;border-radius:2px;white-space:nowrap}
+.top nav a.cta2 span{color:var(--oro);font-size:.8em}
+.top nav a.cta2:hover{background:rgba(227,176,75,.14);color:var(--paper)}
 
 /* Escenario de pantallas */
 .deck{flex:1 1 auto;min-height:0;position:relative;overflow:hidden;outline:none;background:radial-gradient(ellipse 60% 80% at 80% 40%,rgba(120,12,30,.22),transparent 70%)}
@@ -289,6 +292,8 @@ dialog.lb .nav{display:flex;gap:8px}
   .brand .emb{height:34px}.brand .wm{height:15px}
   .top nav .opt{display:none}
   .top nav a.cta{padding:9px 13px;font-size:14.5px}
+  .top nav ul{gap:8px}
+  .top nav a.cta2{padding:8px 11px;font-size:14.5px}
   .facts{display:none}
   .discs{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
   .disc p{display:none}
@@ -306,11 +311,12 @@ dialog.lb .nav{display:flex;gap:8px}
   .voyage .city.key text{font-size:30px}.voyage .city text.yr{font-size:24px}
   .gallery .st .small{display:none}
 }
-@media (max-width:380px){.brand .wm{height:13px}.brand .emb{height:30px}.brand{gap:7px}}
+@media (max-width:440px){.brand .wm{display:none}.brand .emb{height:36px}}
+@media (max-width:340px){.top nav a.cta,.top nav a.cta2{padding:8px 9px;font-size:13.5px}.top nav a.cta2 span{display:none}}
 /* ── Pantallas bajas (móvil en horizontal) ── */
 @media (max-height:520px) and (orientation:landscape){
   .top .wrap{height:48px}.brand .emb{height:30px}.brand .wm{height:13px}
-  .top nav a.cta{padding:8px 12px}
+  .top nav a.cta,.top nav a.cta2{padding:7px 12px}
   .dock .wrap{height:54px}.dock button{min-height:40px}
   .sheet{bottom:calc(55px + env(safe-area-inset-bottom))}
   .facts,.sm .cap{display:none}
@@ -350,6 +356,7 @@ dialog.lb .nav{display:flex;gap:8px}
     <nav aria-label="Principal"><ul>
       <li class="opt"><a href="../">Artistas</a></li>
       <li class="opt"><a href="recorrido/">Ver el recorrido</a></li>
+      <li><a class="cta2" href="#entrevista-video"><span aria-hidden="true">▶</span> Entrevista</a></li>
       <li><a class="cta" href="https://soniqueteflamenco.jigretera.com/#contacto" data-contacto>Contratar</a></li>
     </ul></nav>
   </div>
