@@ -57,5 +57,5 @@ y «Ver el recorrido» a `#origenes`.
 
 Ningún `.mp4` va al repositorio (`.gitignore` los excluye). Viven en la carpeta de medios de la web, `media_base/videos/`, con el formato
 `Nombre.mp4` + `Nombre-poster.jpg` (≈100 MB máx.). La ficha los lee de la variable `VIDEOS_BASE` al construir
-(por defecto `https://soniqueteflamenco.jigretera.com/media/videos/`). Vídeos de Yeyé: `El-Yeye-Despedida_concierto`, `yeye-de-cadiz-entrevista`,
+(por defecto `https://soniqueteflamenco.jigretera.com/videos/`). Vídeos de Yeyé: `El-Yeye-Despedida_concierto`, `yeye-de-cadiz-entrevista`,
 `yeye-de-cadiz-hero-720` y `yeye-de-cadiz-hero-1080`.
