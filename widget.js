@@ -20,6 +20,6 @@ function busca(M,id){for(var i=0;i<M.length;i++)if(M[i].id===id)return i;for(var
       '@media(max-width:640px){.c{grid-template-columns:1fr}.f{min-height:200px}}</style>'+
       '<div class="c"><div class="f" style="background-image:url(&quot;'+esc(base+m.foto)+'&quot;)" role="img" aria-label="'+esc(m.artista)+'"></div>'+
       '<div class="t"><div class="k">Artista del mes · '+esc(m.mes)+'</div><h3>'+esc((m.nombreLineas||[m.artista])[0])+(m.nombreLineas&&m.nombreLineas[1]?' <i>'+esc(m.nombreLineas[1])+'</i>':'')+'</h3>'+
-      '<p>'+esc(m.resumen||'')+'</p><a class="m" href="'+esc(base+m.recorrido)+'">Ver el recorrido</a><a href="'+esc(base+m.ficha)+'">Su ficha</a><a href="'+esc(base)+'">Todos los meses</a></div></div>';
+      '<p>'+esc(m.resumen||'')+'</p><a class="m" href="'+esc(base+m.recorrido)+'">Comenzar</a><a href="'+esc(base)+'">Todos los meses</a></div></div>';
   }).catch(function(){});
 })();

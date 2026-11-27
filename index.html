@@ -240,7 +240,7 @@ function pinta(j,anim){
     const ln=m.nombreLineas||[m.artista];
     who.className='who';who.innerHTML=ln.map(x=>'<span>'+esc(x)+'</span>').join('');
     $('#sub').textContent=m.disciplina||'';$('#lede').textContent=m.resumen||'';
-    $('#acts').innerHTML='<a class="btn main" href="'+esc(m.ficha)+'">Entrar en la ficha →</a><a class="btn" href="'+esc(m.recorrido)+'">Ver el recorrido</a><a class="btn" href="'+esc(m.entrevista)+'">La entrevista</a>';
+    $('#acts').innerHTML='<a class="btn main" href="'+esc(m.recorrido)+'">Comenzar →</a><a class="btn" href="'+esc(m.entrevista)+'">Ir directo a la entrevista</a>';
     $('#credit').textContent=m.credito||'';
     ph.style.background='center 30%/cover url("'+encodeURI(m.poster||m.foto)+'")';
     if(m.video&&!reduce){if(v.getAttribute('src')!==m.video){v.src=m.video;v.load()}v.style.opacity=1;v.play().catch(()=>{})}else{v.pause();v.style.opacity=0}
