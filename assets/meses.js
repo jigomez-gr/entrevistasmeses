@@ -14,7 +14,7 @@ function busca(M,id){for(var i=0;i<M.length;i++)if(M[i].id===id)return i;for(var
       return '<a class="'+cls+'" href="'+esc(href)+'" aria-label="'+mes+(pub?', '+esc(m.artista):', próximamente')+'">'+(dir<0?'‹ ':'')+
         '<span class="mb-lg">'+mes+(pub?' · '+esc(m.artista):' · próximamente')+'</span><span class="mb-sm">'+corto+'</span>'+(dir>0?' ›':'')+'</a>'}
     var bar=document.createElement('nav');bar.className='meses-bar';bar.setAttribute('aria-label','Otros meses');
-    bar.innerHTML=link(a,-1,'p')+'<a class="todos" href="'+esc(base)+'#'+esc(M[i].id)+'"><span class="mb-lg">Artista del mes · todos los meses</span><span class="mb-sm">Todos los meses</span></a>'+link(b,1,'n');
+    bar.innerHTML=link(a,-1,'p')+'<a class="todos" href="'+esc(base)+'#'+esc(M[i].id)+'"><span class="mb-lg">Artistas del mes · todos los meses</span><span class="mb-sm">Todos los meses</span></a>'+link(b,1,'n');
     var st=document.createElement('style');
     st.textContent='.meses-bar{position:relative;z-index:40;display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;min-height:38px;padding:8px max(4vw,16px);background:#000;border-bottom:1px solid rgba(241,231,214,.16);font:500 12.5px/1.3 "Instrument Sans",system-ui,sans-serif;letter-spacing:.02em}'+
       '.meses-bar a{color:rgba(241,231,214,.72);text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:4px 0}.meses-bar a:hover{color:#e3b04b}'+

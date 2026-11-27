@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Artista del mes · Soniquete Flamenco</title>
-<meta name="description" content="Artista del mes en Soniquete Flamenco: cada mes, un artista con su recorrido, su ficha y una entrevista. Recorre los meses anteriores y los que vienen.">
+<title>Artistas del mes · Soniquete Flamenco</title>
+<meta name="description" content="Artistas del mes en Soniquete Flamenco: cada mes, sus artistas con su recorrido, su ficha y su entrevista. Recorre los meses anteriores y los que vienen.">
 <meta name="theme-color" content="#070203">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Soniquete Flamenco">
-<meta property="og:title" content="Artista del mes · Soniquete Flamenco">
-<meta property="og:description" content="Cada mes, un artista: su recorrido, su ficha y una entrevista.">
+<meta property="og:title" content="Artistas del mes · Soniquete Flamenco">
+<meta property="og:description" content="Cada mes, sus artistas: su recorrido, su ficha y su entrevista.">
 <meta property="og:image" content="2026-11-yeye-de-cadiz/img/og-yeye-de-cadiz.jpg">
 <link rel="icon" type="image/png" href="assets/favicon-64.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon-256.png">
@@ -179,7 +179,7 @@ a{color:inherit}
           <button type="button" id="next" aria-label="Mes siguiente">›</button>
         </div>
         <div id="card" class="anim">
-          <p class="kicker">Artista del mes</p>
+          <p class="kicker">Artistas del mes</p>
           <h1 class="who" id="who"><span>Yeyé</span><span>de Cádiz</span></h1>
           <p class="sub" id="sub">Cantaor · Cádiz, 1948</p>
           <p class="lede" id="lede">Setenta años cantando. Del barrio de Santa María a Japón: su voz, su historia y una entrevista en su casa que termina con él cantando.</p>
@@ -196,7 +196,7 @@ a{color:inherit}
   <section class="season wrap" id="temporada" aria-labelledby="h-temp">
     <div class="intro">
       <h2 id="h-temp">La temporada</h2>
-      <p>Un artista cada mes. Pulsa un mes para verlo arriba, o usa las flechas (también las del teclado).</p>
+      <p>Los artistas del mes. Pulsa un mes para verlo arriba, o usa las flechas (también las del teclado).</p>
     </div>
     <div class="rail" id="rail" role="list"></div>
 
@@ -211,7 +211,7 @@ a{color:inherit}
 <footer class="foot">
   <div class="wrap">
     <img src="assets/logo-oscuro-600.png" width="600" height="526" alt="soniqueteflamenco.com · Promoción de Artistas y Realización de Eventos de Flamenco" loading="lazy">
-    <span>Artista del mes · <a href="https://soniqueteflamenco.jigretera.com/">soniqueteflamenco.com</a> · <a href="https://soniqueteflamenco.jigretera.com/#contacto">Contratación</a></span>
+    <span>Artistas del mes · <a href="https://soniqueteflamenco.jigretera.com/">soniqueteflamenco.com</a> · <a href="https://soniqueteflamenco.jigretera.com/#contacto">Contratación</a></span>
   </div>
 </footer>
 
@@ -246,14 +246,14 @@ function pinta(j,anim){
     if(m.video&&!reduce){if(v.getAttribute('src')!==m.video){v.src=m.video;v.load()}v.style.opacity=1;v.play().catch(()=>{})}else{v.pause();v.style.opacity=0}
   }else{
     who.className='who soon';who.innerHTML='<span>Próximamente</span>';
-    $('#sub').textContent='';$('#lede').textContent='El artista de este mes se anunciará aquí. Mientras tanto, recorre los meses anteriores.';
+    $('#sub').textContent='';$('#lede').textContent='Los artistas de este mes se anunciarán aquí. Mientras tanto, recorre los meses anteriores.';
     const k=actual();$('#acts').innerHTML='<a class="btn" href="#'+esc(M[k].id)+'">← Volver a '+esc(M[k].mes)+'</a><a class="btn" href="'+esc(C.contacto)+'">Propón un artista</a>';
     $('#credit').textContent='';v.pause();v.style.opacity=0;ph.style.background='repeating-linear-gradient(90deg,#3d030d 0,#6a0816 22px,#a01228 34px,#6a0816 52px,#3d030d 68px)';
   }
   document.querySelectorAll('.tile').forEach((t,k)=>{t.classList.toggle('on',k===i);t.setAttribute('aria-current',k===i?'true':'false')});
   if(anim){const c=$('#card');c.classList.remove('anim');void c.offsetWidth;c.classList.add('anim')}
   if(location.hash.slice(1)!==m.id)history.replaceState(null,'','#'+m.id);
-  document.title=(pub?m.artista+' · ':'')+m.mes+' · Artista del mes · Soniquete Flamenco';
+  document.title=(pub?m.artista+' · ':'')+m.mes+' · Artistas del mes · Soniquete Flamenco';
 }
 function rail(){
   $('#rail').innerHTML=M.map((m,j)=>{
