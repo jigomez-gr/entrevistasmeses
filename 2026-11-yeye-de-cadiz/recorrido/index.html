@@ -4475,6 +4475,9 @@ void main(){
 (()=>{const d=document,b=d.body,s=d.getElementById('startm');if(!s)return;
   s.addEventListener('click',()=>{const e=d.getElementById('ent');e&&e.click()});
   const vis=el=>{if(!el)return false;const c=getComputedStyle(el);return c.visibility!=='hidden'&&c.display!=='none'&&parseFloat(c.opacity)>.4};
+  /* Pantalla final: salida hacia el resto de artistas del mes */
+  const hub='../../#'+location.pathname.split('/').filter(Boolean).slice(-2,-1)[0];
+  let n=0;const t=setInterval(()=>{const sf=d.getElementById('secfin');if(sf&&sf.children.length){clearInterval(t);if(!sf.querySelector('.more')){const a=d.createElement('a');a.className='more';a.href=hub;a.textContent='Más artistas del mes ›';sf.appendChild(a)}}else if(++n>40)clearInterval(t)},500);
   setInterval(()=>{b.classList.toggle('startm-on',b.classList.contains('ready')&&!vis(d.querySelector('.final'))&&!vis(d.getElementById('end')))},300);
 })();
 </script>
