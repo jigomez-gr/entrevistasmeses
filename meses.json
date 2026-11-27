@@ -7,22 +7,27 @@
       "id": "2026-11",
       "mes": "Noviembre 2026",
       "estado": "publicado",
-      "artista": "Yeyé de Cádiz",
-      "nombreLineas": [
-        "Yeyé",
-        "de Cádiz"
-      ],
-      "disciplina": "Cantaor · Cádiz, 1948",
-      "resumen": "Setenta años cantando. Del barrio de Santa María a Japón: su voz, su historia y una entrevista en su casa que termina con él cantando.",
-      "carpeta": "2026-11-yeye-de-cadiz/",
-      "ficha": "2026-11-yeye-de-cadiz/",
-      "recorrido": "2026-11-yeye-de-cadiz/recorrido/",
-      "entrevista": "2026-11-yeye-de-cadiz/#entrevista",
-      "foto": "2026-11-yeye-de-cadiz/img/yeye-de-cadiz-cantaor-agustin-verdura-800.jpg",
-      "video": "2026-11-yeye-de-cadiz/media/yeye-de-cadiz-hero-720.mp4",
-      "poster": "2026-11-yeye-de-cadiz/media/yeye-de-cadiz-hero-poster.jpg",
-      "credito": "Fotos: Agustín Verdura, Estela Zatania y Archivo Yeyé de Cádiz",
-      "entrevistador": "Paco González"
+      "entrevistas": [
+        {
+          "artista": "Yeyé de Cádiz",
+          "nombreLineas": [
+            "Yeyé",
+            "de Cádiz"
+          ],
+          "disciplina": "Cantaor · Cádiz, 1948",
+          "resumen": "Setenta años cantando. Del barrio de Santa María a Japón: su voz, su historia y una entrevista en su casa que termina con él cantando.",
+          "carpeta": "2026-11-yeye-de-cadiz/",
+          "ficha": "2026-11-yeye-de-cadiz/",
+          "recorrido": "2026-11-yeye-de-cadiz/recorrido/",
+          "entrevista": "2026-11-yeye-de-cadiz/#entrevista",
+          "foto": "2026-11-yeye-de-cadiz/img/yeye-de-cadiz-cantaor-agustin-verdura-800.jpg",
+          "video": "https://soniqueteflamenco.jigretera.com/media/videos/yeye-de-cadiz-hero-720.mp4",
+          "poster": "2026-11-yeye-de-cadiz/media/yeye-de-cadiz-hero-poster.jpg",
+          "credito": "Fotos: Agustín Verdura, Estela Zatania y Archivo Yeyé de Cádiz",
+          "entrevistador": "Paco González",
+          "id": "2026-11-yeye-de-cadiz"
+        }
+      ]
     },
     {
       "id": "2026-12",
@@ -34,5 +39,6 @@
       "mes": "Enero 2027",
       "estado": "proximamente"
     }
-  ]
+  ],
+  "_nota": "Cada mes puede tener varias entrevistas: añade otro objeto a «entrevistas» (id único, carpeta, ficha, recorrido…). Los vídeos pesados NO van aquí ni en git: viven en media_base/videos de la web."
 }

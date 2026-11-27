@@ -40,3 +40,22 @@ Se publica con Dokploy (Build Type «Dockerfile», puerto 80) en `https://entrev
 Para verlo en local hace falta un servidor (el vídeo de la entrevista necesita poder saltar): `npx http-server -p 8080` en la raíz.
 
 Fotografías: Agustín Verdura, Estela Zatania, Almudena Torres y Archivo Yeyé de Cádiz. Música original sintetizada. three.js (MIT), GSAP (licencia gratuita), fuentes SIL OFL.
+
+## Varias entrevistas en un mismo mes
+
+En `meses.json` cada mes tiene una lista `entrevistas`. Para añadir otra del mismo mes, copia el objeto existente dentro de `entrevistas`
+y cambia `id` (único, p. ej. `2026-11-otro-artista`), `artista`, `carpeta`, `ficha`, `recorrido`, `foto`… Luego `python tools/actualizar.py`.
+La landing, el widget y la barra de meses recorren las entrevistas una a una; `#2026-11` abre la primera de ese mes.
+
+## Cada entrevista empieza en su recorrido
+
+`<carpeta>/recorrido/` es la puerta de entrada. Su botón central dice **Comenzar** y lleva a `../?cante=1#inicio`: la portada de la ficha con
+«Escúchale cantar» ya activado. El botón «Anterior» de la portada vuelve al recorrido. En la cabecera, «Artistas» salta a la portada (`#inicio`)
+y «Ver el recorrido» a `#origenes`.
+
+## Vídeos: nunca en git
+
+Ningún `.mp4` va al repositorio (`.gitignore` los excluye). Viven en la carpeta de medios de la web, `media_base/videos/`, con el formato
+`Nombre.mp4` + `Nombre-poster.jpg` (≈100 MB máx.). La ficha los lee de la variable `VIDEOS_BASE` al construir
+(por defecto `https://soniqueteflamenco.jigretera.com/media/videos/`). Vídeos de Yeyé: `El-Yeye-Despedida_concierto`, `yeye-de-cadiz-entrevista`,
+`yeye-de-cadiz-hero-720` y `yeye-de-cadiz-hero-1080`.

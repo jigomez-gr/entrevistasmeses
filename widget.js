@@ -6,9 +6,11 @@
   var s=document.currentScript,base=new URL('./',s.src).href,el=document.getElementById('soniquete-artista-del-mes');
   if(!el)return;
   function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  function aplana(ms){var o=[];(ms||[]).forEach(function(m){if(m.entrevistas&&m.entrevistas.length){m.entrevistas.forEach(function(e){var x={};for(var k in m)if(k!=='entrevistas')x[k]=m[k];for(var k2 in e)x[k2]=e[k2];x.mesId=m.id;x.estado=e.estado||m.estado||'publicado';o.push(x)})}else{var x={};for(var k in m)x[k]=m[k];x.mesId=m.id;o.push(x)}});return o}
+function busca(M,id){for(var i=0;i<M.length;i++)if(M[i].id===id)return i;for(var j=0;j<M.length;j++)if(M[j].mesId===id)return j;return -1}
   fetch(base+'meses.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(d){
-    var M=d.meses.filter(function(m){return m.estado==='publicado'}),want=el.getAttribute('data-mes');
-    var m=(want&&M.filter(function(x){return x.id===want})[0])||M[M.length-1];if(!m)return;
+    var M=aplana(d.meses).filter(function(m){return m.estado==='publicado'}),want=el.getAttribute('data-mes');
+    var m=(want&&M.filter(function(x){return x.id===want||x.mesId===want})[0])||M[M.length-1];if(!m)return;
     var root=el.attachShadow?el.attachShadow({mode:'open'}):el;
     root.innerHTML='<style>'+
       ':host{display:block}.c{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);background:#070203;color:#f1e7d6;border:1px solid rgba(227,176,75,.5);font:16px/1.5 Georgia,serif;overflow:hidden}'+
