@@ -361,6 +361,10 @@ dialog.lb .nav{display:flex;gap:8px}
 .sfilm .sv{opacity:0;transition:opacity .5s}
 .sfilm.pl .sv{opacity:1}
 
+.sound.attn{animation:svp 1.8s ease-in-out infinite}
+@keyframes svp{0%,100%{box-shadow:0 0 0 0 rgba(227,176,75,.55)}50%{box-shadow:0 0 0 12px rgba(227,176,75,0)}}
+@media (prefers-reduced-motion:reduce){.sound.attn{animation:none}}
+
 </style>
 </head>
 <body>
@@ -586,7 +590,7 @@ function fit(s){
 const sv=$('#sv'),svs=$('#svsnd');
 if(sv){
   const sm=matchMedia('(max-width: 900px)').matches||(navigator.connection&&navigator.connection.saveData);
-  const lab=()=>{svs.textContent=sv.ended?'↻ Ver de nuevo':(sv.muted?'♪ Activar sonido':'■ Silenciar');svs.setAttribute('aria-pressed',String(!sv.muted&&!sv.ended))};
+  const lab=()=>{svs.textContent=sv.ended?'↻ Ver de nuevo':(sv.muted?'♪ Activar sonido':'■ Silenciar');svs.setAttribute('aria-pressed',String(!sv.muted&&!sv.ended));svs.classList.toggle('attn',sv.muted&&!sv.ended)};
   const ld=()=>{if(!sv.getAttribute('src')){sv.src=sm?sv.dataset.src720:sv.dataset.src1080;sv.preload='auto'}};
   window.__ldsv=ld;
   window.__svin=()=>{ld();sv.currentTime=0;sv.muted=false;const p=sv.play();const f=()=>{sv.muted=true;sv.play().catch(()=>{});lab()};if(p&&p.catch)p.catch(f);lab()};
