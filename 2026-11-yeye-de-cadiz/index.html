@@ -594,6 +594,13 @@ if(sv){
   svs.addEventListener('click',()=>{ld();if(sv.ended||sv.paused){sv.currentTime=0;sv.muted=false;sv.play().catch(()=>{})}else sv.muted=!sv.muted;lab()});
   ['ended','play','volumechange'].forEach(e=>sv.addEventListener(e,lab));
   const fr=sv.parentElement;sv.addEventListener('playing',()=>fr.classList.add('pl'));sv.addEventListener('ended',()=>fr.classList.remove('pl'));
+  let um=false;  /* el visitante pidió silencio a mano */
+  const act=()=>SL[cur]&&SL[cur].contains(sv);
+  svs.addEventListener('click',()=>{um=sv.muted});
+  /* si el navegador bloqueó el sonido automático, se activa con el primer gesto del visitante (clic, tecla, toque o rueda) */
+  ['pointerdown','keydown','touchstart','wheel'].forEach(e=>addEventListener(e,ev=>{if(act()&&!um&&sv.muted&&!sv.paused&&!sv.ended&&!(ev.target.closest&&ev.target.closest('#svsnd'))){sv.muted=false;lab()}},{passive:true}));
+  /* si todavía no había datos al entrar, arranca en cuanto los haya */
+  sv.addEventListener('canplay',()=>{if(act()&&sv.paused&&!sv.ended&&!reduce)sv.play().catch(()=>{})});
   sv.addEventListener('error',()=>{svs.hidden=true});
 }
 function fitAll(){SL.forEach(fit)}
