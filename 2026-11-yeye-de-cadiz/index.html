@@ -375,6 +375,18 @@ dialog.lb .nav{display:flex;gap:8px}
 .sfilm .sound.attn:hover{background:var(--oro);color:#1a0a0c;-webkit-text-fill-color:#1a0a0c}
 @media (hover:none){.sound:not(.attn):hover{background:rgba(7,2,3,.72);color:#f5ecd9;-webkit-text-fill-color:#f5ecd9}}
 
+/* Pantalla de la frase: vídeo en bucle sin sonido + voz original en MP3 */
+.lfilm{position:relative;overflow:hidden;background:#000;border-radius:2px}
+.lfilm .lv,.lfilm .sp{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.lfilm .lv{opacity:0;transition:opacity .8s}
+.lfilm.pl .lv{opacity:1}
+.lfilm .era{position:absolute;right:10px;bottom:8px;z-index:2;font:400 11.5px/1 var(--sans);letter-spacing:.04em;color:rgba(245,236,217,.72);text-shadow:0 1px 6px rgba(0,0,0,.85);pointer-events:none}
+.btn.audio{position:relative;overflow:hidden;gap:10px;white-space:nowrap;-webkit-tap-highlight-color:transparent;touch-action:manipulation;font-variant-numeric:tabular-nums}
+.btn.audio .ai{font-size:.85em;width:1.1em;text-align:center}
+.btn.audio .ap{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(227,176,75,.2)}
+.btn.audio .ap i{display:block;height:100%;width:0;background:var(--oro)}
+.btn.audio.on{background:rgba(227,176,75,.14)}
+
 </style>
 </head>
 <body>
@@ -397,7 +409,7 @@ dialog.lb .nav{display:flex;gap:8px}
 <section class="slide split" data-sec="origenes" data-tsec="Orígenes" aria-label="Orígenes" aria-hidden="true"><div class="in"><div class="sm"><div class="frame sfilm"><img class="sp" src="media/yeye-de-cadiz-el-barrio-poster.jpg" alt="Niños jugando en una calle de la posguerra gaditana y un niño cantando con palmas junto a la bahía de Cádiz" decoding="async"><video class="sv" muted playsinline preload="none" poster="media/yeye-de-cadiz-el-barrio-poster.jpg" aria-label="Vídeo: la infancia en el barrio, el cante y las palmas en la bahía de Cádiz, con cante de Yeyé de Cádiz" data-src1080="https://soniqueteflamenco.jigretera.com/videos/yeye-de-cadiz-el-barrio-1080.mp4" data-src720="https://soniqueteflamenco.jigretera.com/videos/yeye-de-cadiz-el-barrio-720.mp4"></video><button class="sound svsnd" type="button" aria-pressed="false">♪ Toca para escuchar</button></div></div><div class="st"><p class="kicker">01 · Orígenes</p><h2>El <i>barrio</i></h2><p>Pasó la infancia en la estrechez de la posguerra gaditana, tras la explosión del polvorín de 1947, y se crio escuchando a los cantaores y guitarristas de los bares del barrio.</p><p>A unos kilómetros, en San Fernando, crecía José Monje, Camarón de la Isla: se conocieron de niños y fueron amigos.</p></div></div></section>
 <section class="slide split" data-sec="origenes" data-tsec="Orígenes" aria-label="Orígenes" aria-hidden="true"><div class="in"><div class="sm"><div class="frame sfilm"><img class="sp" src="media/yeye-de-cadiz-el-apodo-poster.jpg" alt="Comparsa del Carnaval de Cádiz cantando en la calle y un joven cantaor con micrófono ante el público" decoding="async"><video class="sv" muted playsinline preload="none" poster="media/yeye-de-cadiz-el-apodo-poster.jpg" aria-label="Vídeo: el Carnaval de Cádiz y la comparsa de los Yeyés, con cante de Yeyé de Cádiz" data-src1080="https://soniqueteflamenco.jigretera.com/videos/yeye-de-cadiz-el-apodo-1080.mp4" data-src720="https://soniqueteflamenco.jigretera.com/videos/yeye-de-cadiz-el-apodo-720.mp4"></video><button class="sound svsnd" type="button" aria-pressed="false">♪ Toca para escuchar</button></div></div><div class="st"><p class="kicker">01 · Orígenes</p><h2>El <i>apodo</i></h2><p>El nombre se lo puso el Carnaval. De joven salió en una comparsa de aire <em>ye-yé</em> —él la recuerda como <strong>Los Yeyés Gaditanos</strong>; otras crónicas la llaman Los Beatles de Cádiz— y, cuando se hizo cantaor, el mote se quedó para siempre.</p></div></div></section>
 <section class="slide split" data-sec="origenes" data-tsec="Orígenes" aria-label="Orígenes" aria-hidden="true"><div class="in"><div class="sm"><div class="frame sfilm"><img class="sp" src="media/yeye-de-cadiz-madrid-1965-poster.jpg" alt="La sala Pasapoga en la Gran Vía de Madrid y los tablaos Arco de Cuchilleros y Torres Bermejas, en 1965" decoding="async"><video class="sv" muted playsinline preload="none" poster="media/yeye-de-cadiz-madrid-1965-poster.jpg" aria-label="Vídeo: Madrid en 1965, de la sala Pasapoga a los tablaos Arco de Cuchilleros y Torres Bermejas, con cante de Yeyé de Cádiz" data-src1080="https://soniqueteflamenco.jigretera.com/videos/yeye-de-cadiz-madrid-1965-1080.mp4" data-src720="https://soniqueteflamenco.jigretera.com/videos/yeye-de-cadiz-madrid-1965-720.mp4"></video><button class="sound svsnd" type="button" aria-pressed="false">♪ Toca para escuchar</button></div></div><div class="st"><p class="kicker">01 · Orígenes</p><h2>Madrid, <i>1965</i></h2><p>Con dieciséis años se marchó a Madrid. Empezó en la sala Pasapoga de la Gran Vía y pasó al tablao Arco de Cuchilleros, donde compartió cuatro o cinco años con su paisano <strong>Chano Lobato</strong> y aprendió el oficio de cantar para el baile.</p><p>También pasó por <strong>Torres Bermejas</strong>, la casa de los grandes de aquellos años.</p></div></div></section>
-<section class="slide split" data-sec="origenes" data-tsec="Orígenes" aria-label="Orígenes" aria-hidden="true"><div class="in"><div class="sm"><picture><source type="image/webp" srcset="img/yeye-de-cadiz-entrevista-11-640.webp 640w, img/yeye-de-cadiz-entrevista-11-1280.webp 1280w" sizes="(orientation:portrait) 100vw, 60vw"><img src="img/yeye-de-cadiz-entrevista-11-1280.jpg" srcset="img/yeye-de-cadiz-entrevista-11-640.jpg 640w, img/yeye-de-cadiz-entrevista-11-1280.jpg 1280w" sizes="(orientation:portrait) 100vw, 60vw" alt="Primer plano de Yeyé de Cádiz hablando" style="object-position:50% 30%" loading="lazy" decoding="async"></picture></div><div class="st"><blockquote class="pull"><p>«Matábamos el hambre con el cante, el baile y la guitarra.»</p><footer>Yeyé de Cádiz, en la entrevista</footer></blockquote><a class="btn" href="#entrevista-video" data-seek="98.9">▶ Escúchalo (1:39)</a></div></div></section>
+<section class="slide split" data-sec="origenes" data-tsec="Orígenes" aria-label="Orígenes" aria-hidden="true"><div class="in"><div class="sm"><div class="frame lfilm"><img class="sp" src="media/yeye-de-cadiz-matabamos-el-hambre-poster.jpg" alt="Del hambre de la posguerra al color del flamenco: una mujer ante un plato vacío, las manos de un guitarrista, un cantaor, una bailaora y una guitarra iluminada por el sol" decoding="async"><video class="lv" muted loop playsinline disablepictureinpicture preload="none" poster="media/yeye-de-cadiz-matabamos-el-hambre-poster.jpg" aria-label="Vídeo: recreación del hambre de la posguerra y de cómo el cante, el baile y la guitarra la hacían llevadera, del blanco y negro al color" data-src1080="https://soniqueteflamenco.jigretera.com/videos/yeye-de-cadiz-matabamos-el-hambre-1080.mp4" data-src720="https://soniqueteflamenco.jigretera.com/videos/yeye-de-cadiz-matabamos-el-hambre-720.mp4"></video><span class="era">Recreación audiovisual de la época</span></div></div><div class="st"><blockquote class="pull"><p>«Matábamos el hambre con el cante, el baile y la guitarra.»</p><footer>Yeyé de Cádiz, en la entrevista</footer></blockquote><button class="btn audio" type="button" data-src="media/matabamos_el_hambre.mp3" aria-label="Escuchar la voz del Yeyé de Cádiz: Matábamos el hambre con el cante, el baile y la guitarra" aria-pressed="false"><span class="ai" aria-hidden="true">▶</span><span class="al">Escúchalo</span><span class="ad">(0:17)</span><span class="ap" aria-hidden="true"><i></i></span></button></div></div></section>
 <section class="slide split" id="trayectoria" data-sec="trayectoria" data-tsec="Por el mundo" aria-label="Por el mundo" aria-hidden="true"><div class="in"><div class="sm"><picture><source type="image/webp" srcset="img/yeye-de-cadiz-cuadro-flamenco-japon-800.webp 800w, img/yeye-de-cadiz-cuadro-flamenco-japon-1300.webp 1300w" sizes="(orientation:portrait) 100vw, 60vw"><img src="img/yeye-de-cadiz-cuadro-flamenco-japon-1300.jpg" srcset="img/yeye-de-cadiz-cuadro-flamenco-japon-800.jpg 800w, img/yeye-de-cadiz-cuadro-flamenco-japon-1300.jpg 1300w" sizes="(orientation:portrait) 100vw, 60vw" alt="Yeyé de Cádiz con un cuadro flamenco y una bailaora japonesa" style="object-position:50% 40%" loading="lazy" decoding="async"></picture><p class="cap">Con un cuadro flamenco en Japón. Foto: Archivo Yeyé de Cádiz</p></div><div class="st"><p class="kicker">02 · Por el mundo</p><h2>Japón, <i>tablao propio</i></h2><p>La siguiente parada fue Japón, donde pasó un largo periodo de su vida. Allí llegó a tener <strong>su propio tablao</strong> y fue la referencia de los artistas españoles que viajaban al país: todos acababan pasando por su casa.</p></div></div></section>
 <section class="slide split map" data-sec="trayectoria" data-tsec="Por el mundo" aria-label="Por el mundo" aria-hidden="true"><div class="in"><div class="sm"><figure class="voyage" id="voyage"><svg viewBox="0 0 1000 420" role="img" aria-labelledby="maptitle"><title id="maptitle">De Cádiz a Madrid, de Madrid a Japón, y de gira por el mundo</title>
 <line class="grat" x1="53.6" y1="0" x2="53.6" y2="420"/>
@@ -620,6 +632,37 @@ const FILMS=[...document.querySelectorAll('.sfilm')].map(fr=>{
   sv.addEventListener('error',()=>{svs.hidden=true});
   return F;
 });
+/* Pantalla de la frase: vídeo en bucle y sin sonido (class lfilm) y, aparte, la voz original del Yeyé en MP3 (button.audio) */
+const LOOPS=[...document.querySelectorAll('.lfilm')].map(fr=>{
+  const v=fr.querySelector('.lv');
+  const sm=matchMedia('(max-width: 900px)').matches||(navigator.connection&&navigator.connection.saveData);
+  const ld=()=>{if(!v.getAttribute('src')){v.src=sm?v.dataset.src720:v.dataset.src1080;v.preload='auto'}};
+  v.addEventListener('playing',()=>fr.classList.add('pl'));
+  v.addEventListener('error',()=>{});
+  return {slide:()=>fr.closest('.slide'),inn(){ld();v.muted=true;v.play().catch(()=>{})},out(){v.pause()}};
+});
+const AUDS=[...document.querySelectorAll('.btn.audio')].map(b=>{
+  const au=new Audio();au.preload='metadata';au.src=b.dataset.src;
+  const ic=b.querySelector('.ai'),al=b.querySelector('.al'),ad=b.querySelector('.ad'),bar=b.querySelector('.ap i');
+  const mm=s=>{s=Math.max(0,Math.round(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+  const dur=()=>isFinite(au.duration)&&au.duration>0?au.duration:0;
+  const paint=()=>{
+    const d=dur(),t=au.currentTime,playing=!au.paused&&!au.ended;
+    bar.style.width=d?Math.min(100,t/d*100)+'%':'0';
+    b.classList.toggle('on',playing);b.setAttribute('aria-pressed',String(playing));
+    ic.textContent=playing?'❚❚':'▶';
+    if(playing){al.textContent='Pausa';ad.textContent=mm(t)+' / '+mm(d)}
+    else if(t>0.2&&!au.ended){al.textContent='Continuar';ad.textContent=mm(t)+' / '+mm(d)}
+    else{al.textContent='Escúchalo';ad.textContent=d?'('+mm(d)+')':'(0:17)'}
+  };
+  ['loadedmetadata','durationchange','timeupdate','play','pause','ended','seeked'].forEach(e=>au.addEventListener(e,paint));
+  au.addEventListener('ended',()=>{au.currentTime=0;paint()});
+  b.addEventListener('click',()=>{if(au.paused||au.ended){au.play().catch(()=>{})}else au.pause()});
+  const stop=()=>{au.pause();if(au.currentTime)au.currentTime=0;paint()};
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)au.pause()});
+  addEventListener('pagehide',()=>au.pause());
+  return {slide:()=>b.closest('.slide'),stop};
+});
 function fitAll(){SL.forEach(fit)}
 function label(i){const s=SL[i],g=SECS[+s.dataset.si];return g.n>1?g.t+' '+(+s.dataset.sub+1)+'/'+g.n:g.t}
 function show(i,dir){
@@ -632,6 +675,8 @@ function show(i,dir){
     old.querySelectorAll('iframe').forEach(f=>{if(!f.closest('.yt'))f.src=f.src})}
   if(hv){if(i===0&&!reduce)hv.play().catch(()=>{});else hv.pause()}
   FILMS.forEach(F=>{if(F.slide()===SL[i]){if(reduce)F.still();else F.inn()}});
+  LOOPS.forEach(F=>{if(F.slide()===SL[i]){if(!reduce)F.inn()}else F.out()});
+  AUDS.forEach(A=>{if(A.slide()!==SL[i])A.stop()});
   cur=i;const s=SL[i],g=SECS[+s.dataset.si];
   nm.textContent=g.t;ct.textContent=g.n>1?(+s.dataset.sub+1)+'/'+g.n:'';
   ds.forEach((d,k)=>d.classList.toggle('on',k===+s.dataset.si));
@@ -655,6 +700,7 @@ addEventListener('keydown',e=>{
   if(e.key==='Escape'){closeSheet();$('#txpanel').hidden=true}
   if(document.querySelector('dialog[open]')||!$('#txpanel').hidden&&e.target.closest('#txpanel'))return;
   if(e.target.closest('input,textarea,video,iframe,[contenteditable]'))return;
+  if(e.key===' '&&e.target.closest&&e.target.closest('.btn.audio'))return;
   if(['ArrowRight','ArrowDown','PageDown',' '].includes(e.key)){e.preventDefault();show(cur+1)}
   if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){e.preventDefault();if(cur>0)show(cur-1)}
   if(e.key==='Home'){e.preventDefault();show(0)}if(e.key==='End'){e.preventDefault();show(N-1)}
