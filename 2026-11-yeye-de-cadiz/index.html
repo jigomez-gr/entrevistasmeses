@@ -639,6 +639,10 @@ const LOOPS=[...document.querySelectorAll('.lfilm')].map(fr=>{
   const ld=()=>{if(!v.getAttribute('src')){v.src=sm?v.dataset.src720:v.dataset.src1080;v.preload='auto'}};
   v.addEventListener('playing',()=>fr.classList.add('pl'));
   v.addEventListener('error',()=>{});
+  const act=()=>fr.closest('.slide').classList.contains('on');
+  const go=()=>{if(act()&&v.paused)v.play().catch(()=>{})};
+  v.addEventListener('canplay',go);
+  ['pointerdown','keydown','touchstart'].forEach(ev=>addEventListener(ev,go,{passive:true}));
   return {slide:()=>fr.closest('.slide'),inn(){ld();v.muted=true;v.play().catch(()=>{})},out(){v.pause()}};
 });
 const AUDS=[...document.querySelectorAll('.btn.audio')].map(b=>{
@@ -675,7 +679,7 @@ function show(i,dir){
     old.querySelectorAll('iframe').forEach(f=>{if(!f.closest('.yt'))f.src=f.src})}
   if(hv){if(i===0&&!reduce)hv.play().catch(()=>{});else hv.pause()}
   FILMS.forEach(F=>{if(F.slide()===SL[i]){if(reduce)F.still();else F.inn()}});
-  LOOPS.forEach(F=>{if(F.slide()===SL[i]){if(!reduce)F.inn()}else F.out()});
+  LOOPS.forEach(F=>{if(F.slide()===SL[i])F.inn();else F.out()});
   AUDS.forEach(A=>{if(A.slide()!==SL[i])A.stop()});
   cur=i;const s=SL[i],g=SECS[+s.dataset.si];
   nm.textContent=g.t;ct.textContent=g.n>1?(+s.dataset.sub+1)+'/'+g.n:'';
