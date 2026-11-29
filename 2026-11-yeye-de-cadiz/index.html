@@ -390,6 +390,10 @@ dialog.lb .nav{display:flex;gap:8px}
 .btn.audio.attn{animation:svp 1.8s ease-in-out infinite;background:var(--oro,#e3b04b);color:#1a0a0c;-webkit-text-fill-color:#1a0a0c;border-color:var(--oro,#e3b04b)}
 .btn.audio.attn .ap{display:none}
 
+.lfilm .rep{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;font:600 clamp(16px,1.6vw,22px)/1 var(--sans);padding:15px 26px;border:2px solid var(--oro,#e3b04b);background:var(--oro,#e3b04b);color:#1a0a0c;-webkit-text-fill-color:#1a0a0c;border-radius:2px;cursor:pointer;box-shadow:0 6px 24px rgba(0,0,0,.5);-webkit-tap-highlight-color:transparent;touch-action:manipulation;white-space:nowrap}
+.lfilm .rep[hidden]{display:none}
+@media (hover:hover){.lfilm .rep:hover{background:#f0c565}}
+
 </style>
 </head>
 <body>
@@ -642,13 +646,16 @@ const LOOPS=[...document.querySelectorAll('.lfilm')].map(fr=>{
   const ld=()=>{if(!v.getAttribute('src')){v.src=sm?v.dataset.src720:v.dataset.src1080;v.preload='auto'}};
   v.loop=false;v.removeAttribute('loop');
   v.addEventListener('playing',()=>fr.classList.add('pl'));
-  v.addEventListener('ended',()=>{fr.classList.remove('pl')});
+  const rep=document.createElement('button');rep.type='button';rep.className='rep';rep.hidden=true;rep.textContent='↻ Ver de nuevo';rep.setAttribute('aria-label','Ver de nuevo el vídeo y escuchar la voz del Yeyé');fr.appendChild(rep);
+  v.addEventListener('ended',()=>{fr.classList.remove('pl');rep.hidden=false});
+  rep.addEventListener('click',()=>{const A=AUDS.find(a=>a.slide()===fr.closest('.slide'));rep.hidden=true;L.inn();if(A)A.start()});
   v.addEventListener('error',()=>{});
   const act=()=>fr.closest('.slide').classList.contains('on');
   const go=()=>{if(act()&&v.paused&&!v.ended)v.play().catch(()=>{})};
   v.addEventListener('canplay',go);
   ['pointerdown','keydown','touchstart'].forEach(ev=>addEventListener(ev,go,{passive:true}));
-  return {slide:()=>fr.closest('.slide'),inn(){ld();v.muted=true;fr.classList.remove('pl');try{v.currentTime=0}catch(e){}v.play().catch(()=>{})},out(){v.pause();fr.classList.remove('pl')}};
+  const L={slide:()=>fr.closest('.slide'),inn(){rep.hidden=true;ld();v.muted=true;fr.classList.remove('pl');try{v.currentTime=0}catch(e){}v.play().catch(()=>{})},out(){v.pause();fr.classList.remove('pl');rep.hidden=true}};
+  return L;
 });
 const AUDS=[...document.querySelectorAll('.btn.audio')].map(b=>{
   const au=new Audio();au.preload='metadata';au.src=b.dataset.src;
