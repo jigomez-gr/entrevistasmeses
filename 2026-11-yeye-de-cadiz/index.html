@@ -387,6 +387,9 @@ dialog.lb .nav{display:flex;gap:8px}
 .btn.audio .ap i{display:block;height:100%;width:0;background:var(--oro)}
 .btn.audio.on{background:rgba(227,176,75,.14)}
 
+.btn.audio.attn{animation:svp 1.8s ease-in-out infinite;background:var(--oro,#e3b04b);color:#1a0a0c;-webkit-text-fill-color:#1a0a0c;border-color:var(--oro,#e3b04b)}
+.btn.audio.attn .ap{display:none}
+
 </style>
 </head>
 <body>
@@ -637,13 +640,15 @@ const LOOPS=[...document.querySelectorAll('.lfilm')].map(fr=>{
   const v=fr.querySelector('.lv');
   const sm=matchMedia('(max-width: 900px)').matches||(navigator.connection&&navigator.connection.saveData);
   const ld=()=>{if(!v.getAttribute('src')){v.src=sm?v.dataset.src720:v.dataset.src1080;v.preload='auto'}};
+  v.loop=false;v.removeAttribute('loop');
   v.addEventListener('playing',()=>fr.classList.add('pl'));
+  v.addEventListener('ended',()=>{fr.classList.remove('pl')});
   v.addEventListener('error',()=>{});
   const act=()=>fr.closest('.slide').classList.contains('on');
-  const go=()=>{if(act()&&v.paused)v.play().catch(()=>{})};
+  const go=()=>{if(act()&&v.paused&&!v.ended)v.play().catch(()=>{})};
   v.addEventListener('canplay',go);
   ['pointerdown','keydown','touchstart'].forEach(ev=>addEventListener(ev,go,{passive:true}));
-  return {slide:()=>fr.closest('.slide'),inn(){ld();v.muted=true;v.play().catch(()=>{})},out(){v.pause()}};
+  return {slide:()=>fr.closest('.slide'),inn(){ld();v.muted=true;fr.classList.remove('pl');try{v.currentTime=0}catch(e){}v.play().catch(()=>{})},out(){v.pause();fr.classList.remove('pl')}};
 });
 const AUDS=[...document.querySelectorAll('.btn.audio')].map(b=>{
   const au=new Audio();au.preload='metadata';au.src=b.dataset.src;
@@ -661,11 +666,16 @@ const AUDS=[...document.querySelectorAll('.btn.audio')].map(b=>{
   };
   ['loadedmetadata','durationchange','timeupdate','play','pause','ended','seeked'].forEach(e=>au.addEventListener(e,paint));
   au.addEventListener('ended',()=>{au.currentTime=0;paint()});
-  b.addEventListener('click',()=>{if(au.paused||au.ended){au.play().catch(()=>{})}else au.pause()});
+  b.addEventListener('click',()=>{if(au.paused||au.ended){const L=LOOPS.find(F=>F.slide()===b.closest('.slide')),lv=L&&L.slide().querySelector('.lv');if(lv&&lv.ended)L.inn();au.play().catch(()=>{})}else au.pause()});
   const stop=()=>{au.pause();if(au.currentTime)au.currentTime=0;paint()};
   document.addEventListener('visibilitychange',()=>{if(document.hidden)au.pause()});
   addEventListener('pagehide',()=>au.pause());
-  return {slide:()=>b.closest('.slide'),stop};
+  const arm=e=>{if(e.target.closest&&e.target.closest('.btn.audio'))return;if(!b.closest('.slide').classList.contains('on'))return;b.classList.remove('attn');rm();if(au.paused&&!au.ended&&au.currentTime<0.2)au.play().catch(()=>{})};
+  const rm=()=>['pointerdown','keydown','touchstart'].forEach(ev=>removeEventListener(ev,arm,true));
+  const start=()=>{rm();au.currentTime=0;const pr=au.play();if(pr&&pr.catch)pr.catch(()=>{b.classList.add('attn');['pointerdown','keydown','touchstart'].forEach(ev=>addEventListener(ev,arm,{capture:true,passive:true}))})};
+  au.addEventListener('playing',()=>{b.classList.remove('attn');rm()});
+  const stop0=stop;
+  return {slide:()=>b.closest('.slide'),stop:()=>{b.classList.remove('attn');rm();stop0()},start};
 });
 function fitAll(){SL.forEach(fit)}
 function label(i){const s=SL[i],g=SECS[+s.dataset.si];return g.n>1?g.t+' '+(+s.dataset.sub+1)+'/'+g.n:g.t}
@@ -680,7 +690,7 @@ function show(i,dir){
   if(hv){if(i===0&&!reduce)hv.play().catch(()=>{});else hv.pause()}
   FILMS.forEach(F=>{if(F.slide()===SL[i]){if(reduce)F.still();else F.inn()}});
   LOOPS.forEach(F=>{if(F.slide()===SL[i])F.inn();else F.out()});
-  AUDS.forEach(A=>{if(A.slide()!==SL[i])A.stop()});
+  AUDS.forEach(A=>{if(A.slide()!==SL[i])A.stop();else A.start()});
   cur=i;const s=SL[i],g=SECS[+s.dataset.si];
   nm.textContent=g.t;ct.textContent=g.n>1?(+s.dataset.sub+1)+'/'+g.n:'';
   ds.forEach((d,k)=>d.classList.toggle('on',k===+s.dataset.si));
