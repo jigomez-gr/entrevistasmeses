@@ -2,7 +2,11 @@
 
 Carpeta: `2026-11-yeye-de-cadiz-v2/` (sin mp4). URL tras desplegar: `https://entrevistasmeses.jigretera.com/2026-11-yeye-de-cadiz-v2/`
 
-## Qué es
+## Qué es (v3, rehecha tras la crítica de «simple, no responsive»)
+Todo en rem con raíz fluida (15 px en móvil, 18 px a 1440, 30 px a 2560) y 3 diseños: escritorio, tablet/móvil vertical (vídeo arriba, texto debajo) y pantallas enormes. Probado sin desbordes horizontales en 2560, 1440, 768, 390 y 360 px.
+Novedades: escenario fijo de Orígenes (el scroll cambia de vídeo y texto), titulares que se revelan palabra a palabra, grano de película, barras de cine, paralaje y números gigantes de fondo, cinta de datos con contadores, cinta de repertorio en movimiento, carnet con inclinación 3D, discos 3D, galería horizontal arrastrable, botón grande «Escúchale cantar».
+
+## Detalle
 Una sola página de scroll (scrollytelling): 12 escenas con vídeo a pantalla completa que arrancan solas al entrar
 (con sonido si el navegador lo permite; si no, mudo y con sonido al primer toque; se ignora «reducir movimiento»),
 mapa animado, carnet de 1966, premios, discos, entrevista con capítulos y transcripción sincronizada, YouTube,
