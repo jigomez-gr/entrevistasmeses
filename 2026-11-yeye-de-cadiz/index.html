@@ -730,6 +730,15 @@ function show(i,dir){
   if(hv){if(i===0&&!reduce)hv.play().catch(()=>{});else hv.pause()}
   FILMS.forEach(F=>{if(F.slide()===SL[i]){if(reduce)F.still();else F.inn()}});
   LOOPS.forEach(F=>{if(F.slide()===SL[i])F.inn();else F.out()});
+  const iv=SL[i].querySelector('#vid');
+  if(iv&&!reduce){
+    if(iv.ended)try{iv.currentTime=0}catch(e){}
+    iv.muted=false;
+    const pr=iv.play();
+    if(pr&&pr.catch)pr.catch(()=>{iv.muted=true;iv.play().catch(()=>{});
+      const un=()=>{['pointerdown','keydown','touchstart'].forEach(e=>removeEventListener(e,un,true));if(!iv.paused)iv.muted=false};
+      ['pointerdown','keydown','touchstart'].forEach(e=>addEventListener(e,un,{capture:true,passive:true}))});
+  }
   AUDS.forEach(A=>{if(A.slide()!==SL[i])A.stop();else A.start()});
   YTS.forEach(Y=>{if(Y.slide()!==SL[i])Y.reset()});
   cur=i;const s=SL[i],g=SECS[+s.dataset.si];
