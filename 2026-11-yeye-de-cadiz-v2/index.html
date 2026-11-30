@@ -91,13 +91,14 @@ section.sc{position:relative;min-height:100svh;display:grid;align-items:end;over
 /* vídeos que NO son 16:9 (cuadrados, 4:3, verticales): se ven ENTEROS, sin recortar, sobre su propio fondo desenfocado */
 .film.fit::before{content:"";position:absolute;inset:-6%;background:var(--bg) center/cover;filter:blur(30px) brightness(.4) saturate(1.25);z-index:0}
 /* PC: el vídeo entero, en una caja a un lado, sin cabecera ni degradado encima; el texto al otro lado */
-.film.fit video,.film.fit .poster{object-fit:contain;object-position:center;z-index:1;inset:auto;top:5.2rem;right:2.5%;left:auto;width:58%;height:calc(100% - 7rem);border-radius:.5rem;box-shadow:0 1.5rem 4rem #000a}
+.film.fit video,.film.fit .poster{object-fit:contain;object-position:center;z-index:1;inset:auto;top:5.2rem;right:2.5%;left:auto;width:52%;height:calc(100% - 7rem);border-radius:.5rem;box-shadow:0 1.5rem 4rem #000a}
 .film.fit.right video,.film.fit.right .poster{left:2.5%;right:auto}
 .film.fit::after{z-index:2;background:linear-gradient(90deg,rgba(7,2,3,.92) 0,rgba(7,2,3,.55) 28%,transparent 40%)}
 .film.fit.right::after{background:linear-gradient(270deg,rgba(7,2,3,.92) 0,rgba(7,2,3,.55) 28%,transparent 40%)}
 .film.full video,.film.full .poster{inset:0;top:0;left:0;right:0;width:100%;height:100%;border-radius:0;box-shadow:none}
 .film.full::after{background:linear-gradient(90deg,rgba(7,2,3,.9) 0%,rgba(7,2,3,.5) 36%,rgba(7,2,3,.1) 72%)}
-.sc.side .cp,#origenes .steps{max-width:min(40vw,40rem)}
+.sc.side .cp{max-width:min(40vw,40rem)}
+#origenes .steps{max-width:none;width:100%}#origenes .step{max-width:min(40vw,40rem)}
 .sc.side .big{display:none}
 .film video{opacity:0;transition:opacity .9s}
 .film.live video{opacity:1}
@@ -146,8 +147,8 @@ section.sc::before{top:0}section.sc::after{bottom:0}
 #origenes .stick{position:sticky;top:0;height:100svh;overflow:hidden;isolation:isolate;display:grid;align-items:end}
 #origenes .film{position:absolute;inset:0;opacity:0;transition:opacity 1.2s}
 #origenes .film.act{opacity:1}
-#origenes .steps{display:grid;padding:0 var(--gut) clamp(4.5rem,13svh,9rem);max-width:calc(var(--gut) + 50rem);position:relative;z-index:3}
-#origenes .step{grid-area:1/1;opacity:0;transform:translateY(2.4rem);transition:opacity .8s,transform .9s var(--ease);pointer-events:none;align-self:end}
+#origenes .steps{display:grid;padding:0 var(--gut) clamp(4.5rem,13svh,9rem);max-width:none;width:100%;box-sizing:border-box;position:relative;z-index:3}
+#origenes .step{max-width:min(40vw,40rem);grid-area:1/1;opacity:0;transform:translateY(2.4rem);transition:opacity .8s,transform .9s var(--ease);pointer-events:none;align-self:end}
 #origenes .step.act{opacity:1;transform:none;pointer-events:auto}
 #origenes .step.r{justify-self:end}
 #origenes .step p{margin-top:1.3rem;color:rgba(241,231,214,.92);font-size:clamp(1.02rem,1.3vw,1.45rem)}
@@ -276,7 +277,7 @@ footer{padding:1.6rem var(--gut);border-top:1px solid var(--rule);font-size:.85r
  .film{position:relative;inset:auto;z-index:auto;flex:1 1 auto;min-height:34svh}
  .film.fit video,.film.fit .poster,.film.full video,.film.full .poster{top:3.6rem;left:0;right:0;width:100%;height:calc(100% - 3.6rem);border-radius:0;box-shadow:none}
  .film.fit::after,.film.full::after,.film.fit.right::after{background:linear-gradient(0deg,#070203,transparent 30%)}
- .sc.side .cp,#origenes .steps{max-width:none}
+ .sc.side .cp,#origenes .step{max-width:none}
  .playbig,#hero .meta,#hero .scroll{display:none}
  #sndgate{bottom:auto;top:4.4rem;font-size:.85rem;padding:.6rem 1.2rem}
  .film::after,.film.right::after{background:linear-gradient(0deg,#070203,transparent 38%)}
