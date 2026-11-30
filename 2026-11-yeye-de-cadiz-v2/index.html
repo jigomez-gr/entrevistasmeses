@@ -614,8 +614,9 @@ let lastI=-1;
 iv.addEventListener('play',()=>{films.forEach(stop)});iv.addEventListener('timeupdate',()=>{const t=iv.currentTime;let k=-1;for(let i=0;i<C.length;i++){if(t>=C[i][0]&&t<C[i][1]){k=i;break}}
  if(k!==lastI){lastI=k;$$('#tx p').forEach((p,i)=>p.classList.toggle('on',i===k));if(k>=0){now.innerHTML='<b>'+(C[k][2]==='E'?'Entrevistador':'Yeyé de Cádiz')+'</b>'+C[k][3].replace(/</g,'&lt;');if(tx.classList.contains('open'))$$('#tx p')[k].scrollIntoView({block:'nearest',behavior:'smooth'})}}
  let ci=0;CAPS.forEach((c,i)=>{if(t>=c[0])ci=i});$$('#chapters button').forEach((b,i)=>b.classList.toggle('on',i===ci))});
+function playIv(){films.forEach(stop);iv.muted=!soundOK;iv.play().catch(()=>{iv.muted=true;iv.play().catch(()=>{});arm2()})}
 function arm2(){const evs=['pointerdown','keydown','touchstart'];const fn=()=>{iv.muted=false;evs.forEach(x=>removeEventListener(x,fn))};evs.forEach(x=>addEventListener(x,fn,{passive:true}))}
-new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>=.55){films.forEach(stop);if(autoOn&&iv.paused&&iv.currentTime<1){iv.muted=false;iv.play().catch(()=>{iv.muted=true;iv.play().catch(()=>{});arm2()})}}else if(!e.isIntersecting){iv.pause()}}),{threshold:[0,.55]}).observe(iv.parentElement);
+new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>=.3){films.forEach(stop);if(autoOn&&iv.paused&&!iv.ended&&iv.currentTime<1)playIv()}else if(!e.isIntersecting){iv.pause()}}),{threshold:[0,.3]}).observe(iv.parentElement);
 
 /* YouTube (carga al pulsar) */
 $$('.yt').forEach(y=>{const im=$('img',y);im.addEventListener('error',()=>{im.src=im.dataset.fb},{once:true});$('button',y).addEventListener('click',()=>{iv.pause();films.forEach(stop);const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+y.dataset.yt+'?autoplay=1&rel=0';f.allow='autoplay; encrypted-media; picture-in-picture';f.allowFullscreen=true;f.title=y.dataset.title;y.innerHTML='';y.appendChild(f)})});
@@ -645,11 +646,11 @@ optA.addEventListener('change',()=>{autoOn=optA.checked;if(!autoOn){films.forEac
 /* avance automático: pasa solo de pantalla en pantalla cuando acaba el vídeo (o tras unos segundos si no hay) */
 const STEPS=[];secs.forEach(s=>{if(s.id==='origenes')sf.forEach((F,k)=>STEPS.push({el:s,k,F}));else if(s.id!=='ultimo-texto')STEPS.push({el:s,F:free.find(x=>s.contains(x.f))})});STEPS.push({el:$('#contratacion')});
 let ti=0,tTimer=null,tArr=0;
-function goStep(i){ti=i;tArr=performance.now();const S=STEPS[i];let y;if(S.k!==undefined){const h=S.el.offsetHeight-innerHeight;y=S.el.offsetTop+h*(S.k+.5)/sf.length}else y=S.el.getBoundingClientRect().top+scrollY-(S.el.id==='contratacion'?0:0);scrollTo({top:y,behavior:'smooth'})}
+function goStep(i){ti=i;tArr=performance.now();const S=STEPS[i];let y;if(S.k!==undefined){const h=S.el.offsetHeight-innerHeight;y=S.el.offsetTop+h*(S.k+.5)/sf.length}else if(S.el.id==='entrevista')y=iv.parentElement.getBoundingClientRect().top+scrollY-innerHeight*.12;else y=S.el.getBoundingClientRect().top+scrollY;scrollTo({top:y,behavior:'smooth'})}
 function curStep(){const mid=innerHeight/2+scrollY;let b=0;STEPS.forEach((S,i)=>{if(S.k!==undefined){const h=S.el.offsetHeight-innerHeight,y=S.el.offsetTop+h*(S.k+.5)/sf.length;if(Math.abs(y-scrollY)<innerHeight*.35)b=i}else if(S.el.offsetTop<=scrollY+innerHeight*.5)b=i});return b}
 function tourTick(){if(!optT.checked)return;const S=STEPS[ti],el=performance.now()-tArr;const ivOn=!iv.paused&&!iv.ended;
  let done=false;if(S.el.id==='entrevista'||S.el.id==='noches'&&false){done=iv.ended||el>60000&&!ivOn}
- if(S.el.id==='entrevista'){done=iv.ended||(!ivOn&&el>9000)}else if(S.F){const f=S.F;done=(f.f.classList.contains('ended')&&el>2500)||el>26000||(!f.want&&el>9000)}else if(S.el.id==='contratacion'){return}else done=el>9000;
+ if(S.el.id==='entrevista'){if(!ivOn&&!iv.ended&&el>2800&&el<4000||(!ivOn&&!iv.ended&&Math.round(el/1000)%6===0&&el>2800))playIv();done=iv.ended||el>900000}else if(S.F){const f=S.F;done=(f.f.classList.contains('ended')&&el>2500)||el>26000||(!f.want&&el>9000)}else if(S.el.id==='contratacion'){return}else done=el>9000;
  if(el<3000)done=false;
  if(done&&ti<STEPS.length-1)goStep(ti+1)}
 function tour(on){clearInterval(tTimer);if(on){if(!optA.checked){optA.checked=true;autoOn=true}ti=curStep();goStep(ti);tTimer=setInterval(tourTick,700)}}
