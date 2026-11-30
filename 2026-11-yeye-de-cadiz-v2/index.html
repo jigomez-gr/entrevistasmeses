@@ -41,6 +41,9 @@ header.top nav a{text-decoration:none;color:var(--dim)}header.top nav a:hover{co
 .btn{display:inline-flex;align-items:center;gap:.5rem;padding:.8rem 1.5rem;border:1px solid var(--rule);border-radius:100px;text-decoration:none;font-weight:500;cursor:pointer;background:rgba(7,2,3,.55);color:var(--paper);font-family:var(--sans);font-size:.95rem;backdrop-filter:blur(8px);transition:.3s}
 .btn:hover{border-color:var(--oro);transform:translateY(-2px)}
 .btn.solid{background:var(--oro);border-color:var(--oro);color:#1a0f05}
+#sndgate{position:fixed;left:50%;bottom:1.4rem;translate:-50% 0;z-index:85;all:unset;cursor:pointer;position:fixed;left:50%;bottom:1.4rem;translate:-50% 0;z-index:85;background:var(--oro);color:#1a0f05;padding:.85rem 1.7rem;border-radius:100px;font:500 1rem var(--sans);box-shadow:0 .8rem 2.4rem #000a;animation:pulse 1.8s ease-in-out infinite}
+#sndgate[hidden]{display:none}
+@keyframes pulse{50%{transform:scale(1.06)}}
 nav.dots{position:fixed;right:1.1rem;top:50%;transform:translateY(-50%);z-index:70;display:flex;flex-direction:column;gap:.7rem}
 nav.dots a{display:block;width:.55rem;height:.55rem;border-radius:50%;background:rgba(241,231,214,.3);position:relative;transition:.3s}
 nav.dots a.on{background:var(--oro);transform:scale(1.5)}
@@ -66,10 +69,15 @@ p{max-width:58ch}
 /* ESCENAS (vídeo a sangre) */
 section.sc{position:relative;min-height:100svh;display:grid;align-items:end;overflow:hidden;isolation:isolate;clip-path:inset(0)}
 .film{position:absolute;inset:0;z-index:-1;background:#000;overflow:hidden}
-.film video,.film .poster{position:absolute;inset:-3%;width:106%;height:106%;object-fit:cover;object-position:var(--pos,50% 40%);transform:scale(calc(1 + var(--p,0)*.12)) translateY(calc(var(--p,0)*-3%));will-change:transform}
+.film video,.film .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 40%)}
+/* vídeos que NO son 16:9 (cuadrados, 4:3, verticales): se ven ENTEROS, sin recortar, sobre su propio fondo desenfocado */
+.film.fit::before{content:"";position:absolute;inset:-6%;background:var(--bg) center/cover;filter:blur(30px) brightness(.42) saturate(1.25);z-index:0}
+.film.fit video,.film.fit .poster{object-fit:contain;object-position:94% 50%;z-index:1}
+.film.fit.right video,.film.fit.right .poster{object-position:6% 50%}
+.film.fit::after{z-index:2}
 .film video{opacity:0;transition:opacity .9s}
 .film.live video{opacity:1}
-.film::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,2,3,.9) 0%,rgba(7,2,3,.55) 36%,rgba(7,2,3,0) 72%),linear-gradient(0deg,rgba(7,2,3,.78),transparent 45%),radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.55))}
+.film::after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(90deg,rgba(7,2,3,.9) 0%,rgba(7,2,3,.55) 36%,rgba(7,2,3,0) 72%),linear-gradient(0deg,rgba(7,2,3,.78),transparent 45%),radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.55))}
 .film.right::after{background:linear-gradient(270deg,rgba(7,2,3,.9) 0%,rgba(7,2,3,.55) 36%,rgba(7,2,3,0) 72%),linear-gradient(0deg,rgba(7,2,3,.78),transparent 45%),radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.55))}
 .film .ctl{position:absolute;right:var(--gut);bottom:1.6rem;display:flex;gap:.5rem;z-index:3}
 .film .ctl button{all:unset;cursor:pointer;padding:.6rem 1.1rem;border:1px solid rgba(241,231,214,.4);border-radius:100px;background:rgba(7,2,3,.62);font:500 .82rem var(--sans);backdrop-filter:blur(8px);transition:.25s}
@@ -179,7 +187,7 @@ section.bl.vino{background:radial-gradient(ellipse at 85% 0,var(--vino),var(--vo
 .card:hover{border-color:var(--oro);transform:translateY(-.4rem)}
 .card .yr{font:400 clamp(3.6rem,6vw,7rem)/1 var(--serif);color:var(--oro)}
 .card h3{font:400 1.7rem/1.1 var(--serif);margin-top:.6rem}.card p{font-size:.95rem;color:var(--dim);margin-top:.7rem}
-.discs{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.6rem,1fr));gap:1.4rem;margin-top:2.6rem;list-style:none}
+.discs{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:1.6rem;margin-top:2.6rem;list-style:none}
 .disc{perspective:50rem}
 .disc .sleeve{aspect-ratio:1;background:var(--c);display:grid;place-items:end start;padding:1.2rem;font:400 clamp(1.6rem,2.6vw,2.8rem)/1 var(--serif);color:#fff;box-shadow:0 1.6rem 3.6rem -1.2rem #000;position:relative;overflow:hidden;transition:transform .5s var(--ease)}
 .disc:hover .sleeve{transform:rotateY(-14deg) rotateX(6deg) scale(1.03)}
@@ -241,6 +249,8 @@ footer{padding:1.6rem var(--gut);border-top:1px solid var(--rule);font-size:.85r
  section.sc{min-height:auto;display:flex;flex-direction:column;align-items:stretch;overflow:visible;clip-path:none}
  section.sc::before,section.sc::after{display:none}
  .film{position:relative;inset:auto;z-index:auto;height:max(46svh,60vw);flex:none}
+ .film.wide{height:56.25vw}
+ .film.fit video,.film.fit .poster{object-position:50% 50%!important}
  .film::after,.film.right::after{background:linear-gradient(0deg,#070203,transparent 38%)}
  .film .rec{top:4.6rem}
  .cp{padding-top:1.4rem;padding-bottom:3.6rem;transform:none}.cp.r{justify-self:auto}
@@ -251,6 +261,7 @@ footer{padding:1.6rem var(--gut);border-top:1px solid var(--rule);font-size:.85r
  #cita{align-items:stretch}
  #origenes .stick{display:flex;flex-direction:column;align-items:stretch}
  #origenes .film{position:relative;inset:auto;height:50svh;flex:none;display:none}
+ #origenes .film.wide{height:56.25vw}
  #origenes .film.act{display:block;opacity:1}
  #origenes .steps{padding:1.2rem var(--gut) 2rem;flex:1;max-width:none}
  #origenes .step.r{justify-self:auto}
@@ -263,6 +274,7 @@ footer{padding:1.6rem var(--gut);border-top:1px solid var(--rule);font-size:.85r
 </head>
 <body>
 <div id="bar" aria-hidden="true"></div>
+<button id="sndgate" type="button" hidden>🔊 Toca para activar el sonido</button>
 <header class="top" id="top">
   <a href="https://soniqueteflamenco.com" aria-label="Soniquete Flamenco"><img src="img/logo-oscuro-600.png" alt="soniqueteflamenco.com" height="34"></a>
   <nav aria-label="Principal"><a class="hide-s" href="#origenes">Historia</a><a class="hide-s" href="#entrevista">Entrevista</a><a class="hide-s" href="../#2026-11-yeye-de-cadiz">Más artistas del mes</a><a class="btn solid" href="#contratacion" style="padding:.6rem 1.2rem">Contratar</a></nav>
@@ -531,15 +543,27 @@ addEventListener('scroll',()=>requestAnimationFrame(onScroll),{passive:true});ad
 
 /* ===== VÍDEOS: autoarranque al entrar (con sonido si se puede; si no, mudo + sonido al primer toque).
    Se ignora prefers-reduced-motion por decisión de la propiedad. ===== */
-const films=$$('.film[data-v]').map(f=>({f,v:$('video',f),t:f.dataset.v,snd:$('.snd',f),rep:$('.rep',f),ready:false,stage:f.dataset.stage!==undefined}));
+const WIDE=['hero','el-apodo','madrid-1965','matabamos-el-hambre'];
+$$('.film[data-v]').forEach(f=>{if(WIDE.includes(f.dataset.v))f.classList.add('wide');else{f.classList.add('fit');f.style.setProperty('--bg','url('+$('.poster',f).getAttribute('src')+')')}});
+const films=$$('.film[data-v]').map(f=>({f,v:$('video',f),t:f.dataset.v,snd:$('.snd',f),rep:$('.rep',f),ready:false,want:false,stage:f.dataset.stage!==undefined}));
+let soundOK=false;const sb=$('#sndgate');
 let armed=false,current=null;
-function arm(){if(armed)return;armed=true;const evs=['pointerdown','keydown','touchstart','wheel'];const fn=()=>{armed=false;if(current&&current.v.muted){current.v.muted=false;upd(current)}evs.forEach(x=>removeEventListener(x,fn))};evs.forEach(x=>addEventListener(x,fn,{passive:true}))}
+function arm(){if(armed)return;armed=true;const evs=['pointerdown','keydown','touchstart'];const fn=e=>{if(e.type==='wheel'||e.type==='touchmove')return;armed=false;soundOK=true;if(current&&current.v.muted){current.v.muted=false;upd(current)}gate();evs.forEach(x=>removeEventListener(x,fn))};evs.forEach(x=>addEventListener(x,fn,{passive:true}))}
 function upd(F){F.snd.setAttribute('aria-pressed',String(!F.v.muted));F.snd.textContent=F.v.muted?('♪ '+(F.snd.dataset.on||'Escuchar')):'■ Silenciar'}
 async function ensure(F){await loadVid;if(F.ready)return;F.snd.dataset.on=F.snd.textContent.replace(/^♪\s*/,'');F.v.src=vsrc(F.t);F.ready=true}
-async function play(F){await ensure(F);current=F;F.f.classList.remove('ended');if(F.v.ended)F.v.currentTime=0;F.v.muted=false;try{await F.v.play()}catch(_){F.v.muted=true;try{await F.v.play()}catch(__){}arm()}upd(F)}
-function stop(F){if(!F.ready)return;F.v.pause();if(current===F)current=null}
+async function play(F){
+  F.want=true;films.forEach(o=>{if(o!==F)stop(o)});iv.pause();
+  await ensure(F);if(!F.want)return;current=F;F.f.classList.remove('ended');if(F.v.ended)F.v.currentTime=0;
+  F.v.muted=false;
+  try{await F.v.play()}catch(_){F.v.muted=true;try{await F.v.play()}catch(__){}arm()}
+  if(!F.want){F.v.pause();return}
+  upd(F);gate()}
+function stop(F){F.want=false;if(!F.ready)return;F.v.pause();if(current===F){current=null;gate()}}
+/* aviso fijo: el navegador no deja sonar hasta que el usuario toca; un toque y suena TODO lo demás */
+function gate(){sb.hidden=!(current&&current.v.muted&&!current.v.paused)}
+sb.addEventListener('click',()=>{soundOK=true;if(current){current.v.muted=false;upd(current)}gate()});
 films.forEach(F=>{
-  F.v.addEventListener('playing',()=>F.f.classList.add('live'));
+  F.v.addEventListener('playing',()=>{F.f.classList.add('live');gate()});F.v.addEventListener('pause',()=>{gate()});F.v.addEventListener('volumechange',()=>{upd(F);gate()});
   F.v.addEventListener('ended',()=>{F.f.classList.add('ended');F.f.classList.remove('live');if(F.t==='rugido')setTimeout(()=>{const r=$('#ultimo').getBoundingClientRect();if(r.top<innerHeight*.5&&r.bottom>innerHeight*.3&&F.v.ended)$('#ultimo-texto').scrollIntoView({behavior:'smooth',block:'start'})},1200)});
   F.snd.addEventListener('click',()=>{if(!F.ready){play(F);return}if(F.v.paused){F.v.muted=false;F.v.play().catch(()=>{})}else F.v.muted=!F.v.muted;upd(F)});
   F.rep.addEventListener('click',()=>{F.v.currentTime=0;play(F)});
@@ -555,7 +579,7 @@ hero.v.addEventListener('volumechange',()=>{if(!hero.v.muted)pb.classList.add('h
 /* ===== ESCENARIO DE ORÍGENES: el scroll cambia de vídeo y de texto ===== */
 const stg=$('#origenes'),sf=films.filter(F=>F.stage),steps=$$('.step',stg),ticks=$$('.ticks i',stg),bigEl=$('.big',stg);let si=-1;
 function setStage(i){if(i===si)return;si=i;sf.forEach((F,k)=>{F.f.classList.toggle('act',k===i);if(k!==i)stop(F)});steps.forEach((s,k)=>s.classList.toggle('act',k===i));ticks.forEach((t,k)=>t.classList.toggle('done',k<=i));bigEl.textContent=steps[i].dataset.big;play(sf[i])}
-function stageTick(){const r=stg.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight){if(si!==-1&&(r.bottom<0||r.top>innerHeight)){sf.forEach(stop);si=-1}return}
+function stageTick(){const r=stg.getBoundingClientRect();if(r.bottom<80||r.top>innerHeight-80){if(si!==-1){sf.forEach(stop);si=-1}return}
   const p=Math.min(.999,Math.max(0,-r.top/(r.height-innerHeight)));setStage(Math.min(sf.length-1,Math.floor(p*sf.length)))}
 
 /* ===== ENTREVISTA: arranque automático, capítulos, transcripción sincronizada ===== */
@@ -566,7 +590,7 @@ CAPS.forEach(c=>{const b=document.createElement('button');b.type='button';b.inne
 $('#txopen').addEventListener('click',e=>{tx.classList.toggle('open');e.target.textContent=tx.classList.contains('open')?'Ocultar la transcripción':'Leer la transcripción'});
 loadVid.then(()=>{iv.src=(VID.entrevista&&VID.entrevista['1080'])||BASE+'yeye-de-cadiz-entrevista.mp4'});
 let lastI=-1;
-iv.addEventListener('timeupdate',()=>{const t=iv.currentTime;let k=-1;for(let i=0;i<C.length;i++){if(t>=C[i][0]&&t<C[i][1]){k=i;break}}
+iv.addEventListener('play',()=>{films.forEach(stop)});iv.addEventListener('timeupdate',()=>{const t=iv.currentTime;let k=-1;for(let i=0;i<C.length;i++){if(t>=C[i][0]&&t<C[i][1]){k=i;break}}
  if(k!==lastI){lastI=k;$$('#tx p').forEach((p,i)=>p.classList.toggle('on',i===k));if(k>=0){now.innerHTML='<b>'+(C[k][2]==='E'?'Entrevistador':'Yeyé de Cádiz')+'</b>'+C[k][3].replace(/</g,'&lt;');if(tx.classList.contains('open'))$$('#tx p')[k].scrollIntoView({block:'nearest',behavior:'smooth'})}}
  let ci=0;CAPS.forEach((c,i)=>{if(t>=c[0])ci=i});$$('#chapters button').forEach((b,i)=>b.classList.toggle('on',i===ci))});
 function arm2(){const evs=['pointerdown','keydown','touchstart'];const fn=()=>{iv.muted=false;evs.forEach(x=>removeEventListener(x,fn))};evs.forEach(x=>addEventListener(x,fn,{passive:true}))}
