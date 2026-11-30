@@ -590,8 +590,8 @@ async function play(F){
   upd(F);gate()}
 function stop(F){F.want=false;if(!F.ready)return;F.v.pause();if(current===F){current=null;gate()}}
 /* aviso fijo: el navegador no deja sonar hasta que el usuario toca; un toque y suena TODO lo demás */
-function gate(){sb.hidden=!(current&&current.v.muted&&!current.v.paused)}
-sb.addEventListener('click',()=>{soundOK=true;if(current){current.v.muted=false;upd(current)}gate()});
+function gate(){sb.hidden=!((current&&current.v.muted&&!current.v.paused)||(!iv.paused&&iv.muted))}
+sb.addEventListener('click',()=>{soundOK=true;if(current){current.v.muted=false;upd(current)}iv.muted=false;gate()});
 films.forEach(F=>{
   F.v.addEventListener('playing',()=>{F.f.classList.add('live');gate()});F.v.addEventListener('pause',()=>{gate()});F.v.addEventListener('volumechange',()=>{upd(F);gate()});
   F.v.addEventListener('ended',()=>{F.f.classList.add('ended');F.f.classList.remove('live');if(F.t==='rugido')setTimeout(()=>{const r=$('#ultimo').getBoundingClientRect();if(r.top<innerHeight*.5&&r.bottom>innerHeight*.3&&F.v.ended)$('#ultimo-texto').scrollIntoView({behavior:'smooth',block:'start'})},1200)});
@@ -620,11 +620,11 @@ CAPS.forEach(c=>{const b=document.createElement('button');b.type='button';b.inne
 $('#txopen').addEventListener('click',e=>{tx.classList.toggle('open');e.target.textContent=tx.classList.contains('open')?'Ocultar la transcripción':'Leer la transcripción'});
 loadVid.then(()=>{iv.src=(VID.entrevista&&VID.entrevista['1080'])||BASE+'yeye-de-cadiz-entrevista.mp4'});
 let lastI=-1;
-iv.addEventListener('play',()=>{films.forEach(stop)});iv.addEventListener('timeupdate',()=>{const t=iv.currentTime;let k=-1;for(let i=0;i<C.length;i++){if(t>=C[i][0]&&t<C[i][1]){k=i;break}}
+iv.addEventListener('play',()=>{films.forEach(stop);gate()});iv.addEventListener('pause',gate);iv.addEventListener('volumechange',gate);iv.addEventListener('timeupdate',()=>{const t=iv.currentTime;let k=-1;for(let i=0;i<C.length;i++){if(t>=C[i][0]&&t<C[i][1]){k=i;break}}
  if(k!==lastI){lastI=k;$$('#tx p').forEach((p,i)=>p.classList.toggle('on',i===k));if(k>=0){now.innerHTML='<b>'+(C[k][2]==='E'?'Entrevistador':'Yeyé de Cádiz')+'</b>'+C[k][3].replace(/</g,'&lt;');if(tx.classList.contains('open'))$$('#tx p')[k].scrollIntoView({block:'nearest',behavior:'smooth'})}}
  let ci=0;CAPS.forEach((c,i)=>{if(t>=c[0])ci=i});$$('#chapters button').forEach((b,i)=>b.classList.toggle('on',i===ci))});
-function playIv(){films.forEach(stop);iv.muted=!soundOK;iv.play().catch(()=>{iv.muted=true;iv.play().catch(()=>{});arm2()})}
-function arm2(){const evs=['pointerdown','keydown','touchstart'];const fn=()=>{iv.muted=false;evs.forEach(x=>removeEventListener(x,fn))};evs.forEach(x=>addEventListener(x,fn,{passive:true}))}
+function playIv(){films.forEach(stop);iv.muted=false;iv.play().catch(()=>{iv.muted=true;iv.play().catch(()=>{});arm2();gate()})}
+function arm2(){const evs=['pointerdown','keydown','touchstart'];const fn=()=>{soundOK=true;iv.muted=false;gate();evs.forEach(x=>removeEventListener(x,fn))};evs.forEach(x=>addEventListener(x,fn,{passive:true}))}
 new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>=.3){films.forEach(stop);if(autoOn&&iv.paused&&!iv.ended&&iv.currentTime<1)playIv()}else if(!e.isIntersecting){iv.pause()}}),{threshold:[0,.3]}).observe(iv.parentElement);
 
 /* YouTube (carga al pulsar) */
@@ -650,7 +650,7 @@ burger.addEventListener('click',()=>{const o=top_.classList.toggle('menu');burge
 $$('.mega .dd>button').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();const d=b.parentNode,o=!d.classList.contains('open');$$('.mega .dd').forEach(x=>{x.classList.remove('open');$('button',x).setAttribute('aria-expanded',false)});if(o){d.classList.add('open');b.setAttribute('aria-expanded',true)}}));
 document.addEventListener('click',e=>{if(!e.target.closest('.mega'))$$('.mega .dd').forEach(x=>x.classList.remove('open'))});
 $$('.mega a').forEach(a=>a.addEventListener('click',()=>{top_.classList.remove('menu');$$('.mega .dd').forEach(x=>x.classList.remove('open'));if(document.activeElement)document.activeElement.blur()}));
-function resync(){const mid=innerHeight/2;if(si!==-1)si=-1;stageTick();const F=free.find(x=>{const r=x.f.getBoundingClientRect();return r.top<mid&&r.bottom>mid});if(F)play(F);else{const r=iv.parentElement.getBoundingClientRect();if(r.top<mid&&r.bottom>mid){iv.muted=!soundOK;iv.play().catch(()=>{})}}}
+function resync(){const mid=innerHeight/2;if(si!==-1)si=-1;stageTick();const F=free.find(x=>{const r=x.f.getBoundingClientRect();return r.top<mid&&r.bottom>mid});if(F)play(F);else{const r=iv.parentElement.getBoundingClientRect();if(r.top<mid&&r.bottom>mid){playIv()}}}
 optA.addEventListener('change',()=>{autoOn=optA.checked;if(!autoOn){films.forEach(stop);iv.pause();if(optT.checked){optT.checked=false;tour(false)}}else resync()});
 /* avance automático: pasa solo de pantalla en pantalla cuando acaba el vídeo (o tras unos segundos si no hay) */
 const STEPS=[];secs.forEach(s=>{if(s.id==='origenes')sf.forEach((F,k)=>STEPS.push({el:s,k,F}));else if(s.id!=='ultimo-texto')STEPS.push({el:s,F:free.find(x=>s.contains(x.f))})});STEPS.push({el:$('#contratacion')});
