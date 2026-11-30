@@ -186,8 +186,8 @@ section.bl.vino{background:radial-gradient(ellipse at 85% 0,var(--vino),var(--vo
 .voyage .city{opacity:0;transition:opacity .8s var(--d,0s)}.voyage.in .city{opacity:1}
 .voyage .city circle{fill:var(--paper)}.voyage .city.key circle{fill:var(--oro)}.voyage .city .halo{fill:none;stroke:var(--oro);opacity:.6;animation:halo 2.8s ease-out infinite;transform-box:fill-box;transform-origin:center}
 @keyframes halo{0%{transform:scale(1);opacity:.8}100%{transform:scale(5);opacity:0}}
-.voyage .city text{font:500 15px var(--sans);fill:var(--dim)}.voyage .city.key text{fill:var(--paper);font-size:26px}.voyage .city text.yr{fill:var(--oro);font-size:20px}
-@media(max-width:700px){.voyage .city:not(.key) text{display:none}.voyage .city.key text{font-size:38px}.voyage .city text.yr{font-size:30px}}
+.voyage .city text{font:500 15px var(--sans);fill:var(--dim);paint-order:stroke;stroke:#0b0405;stroke-width:7px;stroke-linejoin:round}.voyage .city.key text{fill:var(--paper);font-size:26px}.voyage .city text.yr{fill:var(--oro);font-size:20px}
+@media(max-width:700px){.voyage .city:not(.key) text{display:none}.voyage .city.key text{font-size:34px}.voyage .city text.yr{font-size:26px;transform:translateY(-2px)}.voyage .city text[text-anchor=end]:not(.yr){transform:translateY(14px)}.voyage .city text.yr[text-anchor=end]{transform:translateY(22px)}}
 .route-l{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;margin-top:2.4rem}
 .route-l div{border-top:1px solid var(--oro);padding-top:.9rem}.route-l b{display:block;font:400 clamp(1.6rem,2.4vw,2.6rem) var(--serif)}.route-l span{font-size:.9rem;color:var(--dim)}
 @media(max-width:900px){.route-l{grid-template-columns:1fr 1fr}}
@@ -400,10 +400,10 @@ footer{padding:1.6rem var(--gut);border-top:1px solid var(--rule);font-size:.85r
 <path class="route tour" d="M326.1,82.4 Q327.2,59.8 347.7,50.2" style="--len:41;--d:3.48s"/>
 <path class="route tour" d="M326.1,82.4 Q200.7,51.7 75.0,81.3" style="--len:253;--d:3.66s"/>
 <path class="route tour" d="M75.0,81.3 Q117.2,222.3 130.7,368.8" style="--len:293;--d:3.84s"/>
-<g class="city key" style="--d:0s"><circle cx="316.8" cy="97.2" r="4"/><circle class="halo" cx="316.8" cy="97.2" r="4"/><text x="306.8" y="119.2" text-anchor="end">Cádiz</text><text class="yr" x="306.8" y="132.2" text-anchor="end">1948</text></g>
-<g class="city key" style="--d:0.6s"><circle cx="326.1" cy="82.4" r="4"/><circle class="halo" cx="326.1" cy="82.4" r="4"/><text x="336.1" y="70.4" text-anchor="start">Madrid</text><text class="yr" x="336.1" y="83.4" text-anchor="start">1965</text></g>
-<g class="city key" style="--d:2.6s"><circle cx="838.2" cy="100.5" r="4"/><circle class="halo" cx="838.2" cy="100.5" r="4"/><text x="848.2" y="88.5" text-anchor="start">Tokio</text><text class="yr" x="848.2" y="101.5" text-anchor="start">Japón</text></g>
-<g class="city" style="--d:2.41s"><circle cx="347.7" cy="50.2" r="2.6"/><text x="355.7" y="40.2" text-anchor="start">Europa</text></g>
+<g class="city key" style="--d:0s"><circle cx="316.8" cy="97.2" r="4"/><circle class="halo" cx="316.8" cy="97.2" r="4"/><text x="306.8" y="119.2" text-anchor="end">Cádiz</text><text class="yr" x="306.8" y="144.2" text-anchor="end">1948</text></g>
+<g class="city key" style="--d:0.6s"><circle cx="326.1" cy="82.4" r="4"/><circle class="halo" cx="326.1" cy="82.4" r="4"/><text x="314" y="44" text-anchor="end">Madrid</text><text class="yr" x="314" y="68" text-anchor="end">1965</text></g>
+<g class="city key" style="--d:2.6s"><circle cx="838.2" cy="100.5" r="4"/><circle class="halo" cx="838.2" cy="100.5" r="4"/><text x="848.2" y="82.5" text-anchor="start">Tokio</text><text class="yr" x="848.2" y="107.5" text-anchor="start">Japón</text></g>
+<g class="city" style="--d:2.41s"><circle cx="347.7" cy="50.2" r="2.6"/><text x="358" y="46" text-anchor="start">Europa</text></g>
 <g class="city" style="--d:2.4800000000000004s"><circle cx="75.0" cy="81.3" r="2.6"/><text x="75.0" y="69.3" text-anchor="middle">Nueva York</text></g>
 <g class="city" style="--d:2.5500000000000003s"><circle cx="130.7" cy="368.8" r="2.6"/><text x="130.7" y="388.8" text-anchor="middle">Sudamérica</text></g>
 <g class="city" style="--d:2.62s"><circle cx="615.0" cy="127.5" r="2.6"/><text x="615.0" y="115.5" text-anchor="middle">India</text></g>
