@@ -62,6 +62,15 @@ header.top{gap:1em;font-size:clamp(14px,.4vw + 8px,19px)}header.top>a:first-chil
  header.top .mega{display:none;position:fixed;top:4.2em;left:0;right:0;max-height:calc(100svh - 4.2em);overflow:auto;flex-direction:column;align-items:stretch;gap:0;background:#0b0405f7;padding:.6em var(--gut) 1.4em}
  header.top.menu .mega{display:flex}.mega ul{flex-direction:column}.mega .dd>ul{position:static;opacity:1;visibility:visible;transform:none;display:none;border:0;box-shadow:none;background:none;padding:0 0 .4em 1em}
  .mega .dd:hover>ul{display:none}.mega .dd.open>ul{display:flex}.mega .m1{padding:.8em .4em;font-size:1em}.mega .opts{border:0;padding:.8em .4em 0;flex-direction:column}.mega .opts label{font-size:.95em}.mega .opts span{max-width:none}}
+@media(min-width:1000px) and (orientation:landscape){
+#mundo{min-height:100svh;display:flex;align-items:center;padding-top:5rem;padding-bottom:2rem}
+#mundo .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.4fr);column-gap:3.5vw;align-content:center;width:100%}
+#mundo .wrap>*{grid-column:1}
+#mundo .wrap>.voyage{grid-column:2;grid-row:1/span 8;align-self:center;margin-top:0}
+#mundo h2{font-size:clamp(2.4rem,4.4vw,5rem)}
+#mundo .lead{font-size:clamp(1.15rem,1.5vw,1.7rem)}
+}
+@media(max-width:700px){#mundo{padding-top:4.5rem;padding-bottom:1.5rem}#mundo .lead{font-size:1.05rem}#mundo .voyage{margin-top:1rem}}
 nav.dots{position:fixed;right:1.1rem;top:50%;transform:translateY(-50%);z-index:70;display:flex;flex-direction:column;gap:.7rem}
 nav.dots a{display:block;width:.55rem;height:.55rem;border-radius:50%;background:rgba(241,231,214,.3);position:relative;transition:.3s}
 nav.dots a.on{background:var(--oro);transform:scale(1.5)}
