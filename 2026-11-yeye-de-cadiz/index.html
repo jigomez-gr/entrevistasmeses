@@ -721,6 +721,18 @@ const AUDS=[...document.querySelectorAll('.btn.audio')].map(b=>{
 });
 function fitAll(){SL.forEach(fit)}
 function label(i){const s=SL[i],g=SECS[+s.dataset.si];return g.n>1?g.t+' '+(+s.dataset.sub+1)+'/'+g.n:g.t}
+/* Entrevista: arranca sola al entrar en la pantalla (con sonido si el navegador deja; si no, muda y con sonido al primer toque) */
+function autoVid(iv){
+  if(iv.ended)try{iv.currentTime=0}catch(e){}
+  iv.muted=false;
+  const act=()=>iv.closest('.slide').classList.contains('on');
+  const un=()=>{['pointerdown','keydown','touchstart'].forEach(e=>removeEventListener(e,un,true));if(!act())return;iv.muted=false;if(iv.paused&&iv.currentTime<.5)iv.play().catch(()=>{})};
+  const arm=()=>['pointerdown','keydown','touchstart'].forEach(e=>addEventListener(e,un,{capture:true,passive:true}));
+  const go=()=>{if(!act()||!iv.paused)return;const pr=iv.play();if(pr&&pr.catch)pr.catch(()=>{iv.muted=true;iv.play().catch(()=>{});arm()})};
+  go();
+  if(!iv._ac){iv._ac=1;iv.addEventListener('canplay',()=>{if(act()&&iv.paused&&iv.currentTime<.5&&!iv.ended)go()})}
+  setTimeout(()=>{if(act()&&iv.paused&&iv.currentTime<.5)arm()},1500);
+}
 function show(i,dir){
   i=Math.max(0,Math.min(N-1,i));if(i===cur)return;
   const old=SL[cur];
@@ -733,14 +745,7 @@ function show(i,dir){
   FILMS.forEach(F=>{if(F.slide()===SL[i]){if(reduce)F.still();else F.inn()}});
   LOOPS.forEach(F=>{if(F.slide()===SL[i])F.inn();else F.out()});
   const iv=SL[i].querySelector('#vid');
-  if(iv&&!reduce){
-    if(iv.ended)try{iv.currentTime=0}catch(e){}
-    iv.muted=false;
-    const pr=iv.play();
-    if(pr&&pr.catch)pr.catch(()=>{iv.muted=true;iv.play().catch(()=>{});
-      const un=()=>{['pointerdown','keydown','touchstart'].forEach(e=>removeEventListener(e,un,true));if(!iv.paused)iv.muted=false};
-      ['pointerdown','keydown','touchstart'].forEach(e=>addEventListener(e,un,{capture:true,passive:true}))});
-  }
+  if(iv&&!reduce)autoVid(iv);
   AUDS.forEach(A=>{if(A.slide()!==SL[i])A.stop();else A.start()});
   YTS.forEach(Y=>{if(Y.slide()!==SL[i])Y.reset()});
   cur=i;const s=SL[i],g=SECS[+s.dataset.si];
