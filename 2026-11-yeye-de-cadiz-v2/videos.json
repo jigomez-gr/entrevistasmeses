@@ -1,0 +1,67 @@
+{
+ "hero": {
+  "1080": "https://soniqueteflamenco.jigretera.com/videos/yeye-de-cadiz-hero-1080.mp4",
+  "720": "https://soniqueteflamenco.jigretera.com/videos/yeye-de-cadiz-hero-720.mp4",
+  "poster": "media/yeye-de-cadiz-hero-poster.jpg"
+ },
+ "santa-maria": {
+  "1080": "https://soniqueteflamenco.jigretera.com/videos/yeye-de-cadiz-santa-maria-1080.mp4",
+  "720": "https://soniqueteflamenco.jigretera.com/videos/yeye-de-cadiz-santa-maria-720.mp4",
+  "poster": "media/yeye-de-cadiz-santa-maria-poster.jpg"
+ },
+ "el-barrio": {
+  "1080": "https://soniqueteflamenco.jigretera.com/videos/yeye-de-cadiz-el-barrio-1080.mp4",
+  "720": "https://soniqueteflamenco.jigretera.com/videos/yeye-de-cadiz-el-barrio-720.mp4",
+  "poster": "media/yeye-de-cadiz-el-barrio-poster.jpg"
+ },
+ "el-apodo": {
+  "1080": "https://soniqueteflamenco.jigretera.com/videos/yeye-de-cadiz-el-apodo-1080.mp4",
+  "720": "https://soniqueteflamenco.jigretera.com/videos/yeye-de-cadiz-el-apodo-720.mp4",
+  "poster": "media/yeye-de-cadiz-el-apodo-poster.jpg"
+ },
+ "madrid-1965": {
+  "1080": "https://soniqueteflamenco.jigretera.com/videos/yeye-de-cadiz-madrid-1965-1080.mp4",
+  "720": "https://soniqueteflamenco.jigretera.com/videos/yeye-de-cadiz-madrid-1965-720.mp4",
+  "poster": "media/yeye-de-cadiz-madrid-1965-poster.jpg"
+ },
+ "matabamos-el-hambre": {
+  "1080": "https://soniqueteflamenco.jigretera.com/videos/yeye-de-cadiz-matabamos-el-hambre-1080.mp4",
+  "720": "https://soniqueteflamenco.jigretera.com/videos/yeye-de-cadiz-matabamos-el-hambre-720.mp4",
+  "poster": "media/yeye-de-cadiz-matabamos-el-hambre-poster.jpg"
+ },
+ "tablao-japon": {
+  "1080": "https://soniqueteflamenco.jigretera.com/videos/yeye-de-cadiz-tablao-japon-1080.mp4",
+  "720": "https://soniqueteflamenco.jigretera.com/videos/yeye-de-cadiz-tablao-japon-720.mp4",
+  "poster": "media/yeye-de-cadiz-tablao-japon-poster.jpg"
+ },
+ "despedida-concierto": {
+  "1080": "https://soniqueteflamenco.jigretera.com/videos/yeye-de-cadiz-despedida-concierto-1080.mp4",
+  "720": "https://soniqueteflamenco.jigretera.com/videos/yeye-de-cadiz-despedida-concierto-720.mp4",
+  "poster": "media/yeye-de-cadiz-despedida-concierto-poster.jpg"
+ },
+ "sello-propio": {
+  "1080": "https://soniqueteflamenco.jigretera.com/videos/yeye-de-cadiz-sello-propio-1080.mp4",
+  "720": "https://soniqueteflamenco.jigretera.com/videos/yeye-de-cadiz-sello-propio-720.mp4",
+  "poster": "media/yeye-de-cadiz-sello-propio-poster.jpg"
+ },
+ "molero": {
+  "1080": "https://soniqueteflamenco.jigretera.com/videos/yeye-de-cadiz-molero-1080.mp4",
+  "720": "https://soniqueteflamenco.jigretera.com/videos/yeye-de-cadiz-molero-720.mp4",
+  "poster": "media/yeye-de-cadiz-molero-poster.jpg"
+ },
+ "noches-ventas": {
+  "1080": "https://soniqueteflamenco.jigretera.com/videos/yeye-de-cadiz-noches-ventas-1080.mp4",
+  "720": "https://soniqueteflamenco.jigretera.com/videos/yeye-de-cadiz-noches-ventas-720.mp4",
+  "poster": "media/yeye-de-cadiz-noches-ventas-poster.jpg"
+ },
+ "rugido": {
+  "1080": "https://soniqueteflamenco.jigretera.com/videos/yeye-de-cadiz-rugido-1080.mp4",
+  "720": "https://soniqueteflamenco.jigretera.com/videos/yeye-de-cadiz-rugido-720.mp4",
+  "poster": "media/yeye-de-cadiz-rugido-poster.jpg"
+ },
+ "entrevista": {
+  "1080": "https://soniqueteflamenco.jigretera.com/videos/yeye-de-cadiz-entrevista.mp4",
+  "720": "https://soniqueteflamenco.jigretera.com/videos/yeye-de-cadiz-entrevista.mp4",
+  "poster": "media/poster.jpg"
+ }
+}
