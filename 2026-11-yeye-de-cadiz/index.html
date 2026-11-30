@@ -663,7 +663,7 @@ const LOOPS=[...document.querySelectorAll('.lfilm')].map(fr=>{
   const v=fr.querySelector('.lv');
   const sm=matchMedia('(max-width: 900px)').matches||(navigator.connection&&navigator.connection.saveData);
   const ld=()=>{if(!v.getAttribute('src')){v.src=sm?v.dataset.src720:v.dataset.src1080;v.preload='auto'}};
-  v.loop=false;v.removeAttribute('loop');
+  v.loop=true;
   v.addEventListener('playing',()=>fr.classList.add('pl'));
   const rep=document.createElement('button');rep.type='button';rep.className='rep';rep.hidden=true;rep.textContent='↻ Ver de nuevo';rep.setAttribute('aria-label','Ver de nuevo el vídeo y escuchar la voz del Yeyé');fr.appendChild(rep);
   v.addEventListener('ended',()=>{fr.classList.remove('pl');rep.hidden=false});
@@ -673,7 +673,7 @@ const LOOPS=[...document.querySelectorAll('.lfilm')].map(fr=>{
   const go=()=>{if(act()&&v.paused&&!v.ended)v.play().catch(()=>{})};
   v.addEventListener('canplay',go);
   ['pointerdown','keydown','touchstart'].forEach(ev=>addEventListener(ev,go,{passive:true}));
-  const L={slide:()=>fr.closest('.slide'),inn(){rep.hidden=true;ld();v.muted=true;fr.classList.remove('pl');try{v.currentTime=0}catch(e){}v.play().catch(()=>{})},out(){v.pause();fr.classList.remove('pl');rep.hidden=true}};
+  const L={slide:()=>fr.closest('.slide'),done:false,finish(){L.done=true;v.pause();fr.classList.remove('pl');rep.hidden=false},inn(){L.done=false;rep.hidden=true;ld();v.muted=true;fr.classList.remove('pl');try{v.currentTime=0}catch(e){}v.play().catch(()=>{})},out(){L.done=false;v.pause();fr.classList.remove('pl');rep.hidden=true}};
   return L;
 });
 const YTS=[...document.querySelectorAll('.ytf')].map(fr=>{
@@ -703,17 +703,19 @@ const AUDS=[...document.querySelectorAll('.btn.audio')].map(b=>{
     else{al.textContent='Escúchalo';ad.textContent=d?'('+mm(d)+')':'(0:17)'}
   };
   ['loadedmetadata','durationchange','timeupdate','play','pause','ended','seeked'].forEach(e=>au.addEventListener(e,paint));
-  au.addEventListener('ended',()=>{au.currentTime=0;paint()});
-  b.addEventListener('click',()=>{if(au.paused||au.ended){const L=LOOPS.find(F=>F.slide()===b.closest('.slide')),lv=L&&L.slide().querySelector('.lv');if(lv&&lv.ended)L.inn();au.play().catch(()=>{})}else au.pause()});
+  let tS=0,tF=0;const GAP=3000;
+  au.addEventListener('ended',()=>{au.currentTime=0;paint();clearTimeout(tF);tF=setTimeout(()=>{const L=LOOPS.find(F=>F.slide()===b.closest('.slide'));if(L&&b.closest('.slide').classList.contains('on'))L.finish()},GAP)});
+  b.addEventListener('click',()=>{if(au.paused||au.ended){const L=LOOPS.find(F=>F.slide()===b.closest('.slide')),lv=L&&L.slide().querySelector('.lv');if(lv&&(lv.ended||L.done))L.inn();au.play().catch(()=>{})}else au.pause()});
   const stop=()=>{au.pause();if(au.currentTime)au.currentTime=0;paint()};
   document.addEventListener('visibilitychange',()=>{if(document.hidden)au.pause()});
   addEventListener('pagehide',()=>au.pause());
   const arm=e=>{if(e.target.closest&&e.target.closest('.btn.audio'))return;if(!b.closest('.slide').classList.contains('on'))return;b.classList.remove('attn');rm();if(au.paused&&!au.ended&&au.currentTime<0.2)au.play().catch(()=>{})};
   const rm=()=>['pointerdown','keydown','touchstart'].forEach(ev=>removeEventListener(ev,arm,true));
-  const start=()=>{rm();au.currentTime=0;const pr=au.play();if(pr&&pr.catch)pr.catch(()=>{b.classList.add('attn');['pointerdown','keydown','touchstart'].forEach(ev=>addEventListener(ev,arm,{capture:true,passive:true}))})};
+  const play0=()=>{rm();au.currentTime=0;const pr=au.play();if(pr&&pr.catch)pr.catch(()=>{b.classList.add('attn');['pointerdown','keydown','touchstart'].forEach(ev=>addEventListener(ev,arm,{capture:true,passive:true}))})};
+  const start=()=>{clearTimeout(tS);clearTimeout(tF);tS=setTimeout(play0,GAP)};
   au.addEventListener('playing',()=>{b.classList.remove('attn');rm()});
   const stop0=stop;
-  return {slide:()=>b.closest('.slide'),stop:()=>{b.classList.remove('attn');rm();stop0()},start};
+  return {slide:()=>b.closest('.slide'),stop:()=>{clearTimeout(tS);clearTimeout(tF);b.classList.remove('attn');rm();stop0()},start};
 });
 function fitAll(){SL.forEach(fit)}
 function label(i){const s=SL[i],g=SECS[+s.dataset.si];return g.n>1?g.t+' '+(+s.dataset.sub+1)+'/'+g.n:g.t}
