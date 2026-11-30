@@ -285,6 +285,12 @@ dialog.lb .nav{display:flex;gap:8px}
   .stations li:nth-child(n+3){border-top:1px solid var(--rule);margin-top:12px}
   .person .sm{margin:0;padding-top:clamp(12px,2.4svh,28px)}
   .player .sm{margin:0 calc(var(--gut) * -1)}
+  #despedida .sm{min-height:38svh}
+  #despedida .st{min-height:0}
+  #despedida .ult{max-height:calc(26svh * var(--k) * var(--z));overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+  #despedida .ult a{padding:calc(7px * var(--k) * var(--z)) 0}
+  #despedida .ult span{font-size:calc(15px * var(--k) * var(--z))}
+  #despedida .ult time{font-size:calc(22px * var(--k) * var(--z))}
   .video .sm{margin:0 calc(var(--gut) * -1);justify-content:flex-start;padding-top:0}
   .video .sm .yt{border-radius:0;width:100%}
   .chapters{max-height:calc(24svh * var(--k) * var(--z))}
