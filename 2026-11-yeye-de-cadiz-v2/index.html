@@ -94,7 +94,8 @@ html{scroll-padding-top:0}
 header.top{position:fixed;inset:0 0 auto 0;z-index:70;display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"logo nav cta";align-items:center;column-gap:1.2em;padding:.55em var(--gut);background:rgba(8,3,4,.93);backdrop-filter:blur(12px);border-bottom:1px solid #ffffff22;font-size:var(--hf)}
 header.top .logo{grid-area:logo;display:block;line-height:0}
 header.top .logo img{display:block;border-radius:.5em;background:#fff;box-shadow:0 0 0 1px #ffffff40}
-header.top>.btn{grid-area:cta;font-size:1em;padding:.6em 1.3em}
+header.top .hcta{grid-area:cta;display:flex;gap:.6em;align-items:center;justify-self:end}
+header.top .hcta .btn{font-size:1em;padding:.6em 1.3em;white-space:nowrap}
 .mega{grid-area:nav;display:flex;align-items:center;justify-content:center;gap:1.4em;min-width:0}
 .mega ul{display:flex;gap:.1em;list-style:none;margin:0;padding:0}
 .mega .m1{all:unset;cursor:pointer;display:block;padding:.55em .7em;font-size:1em;font-weight:500;color:#fff;text-shadow:0 1px 6px #000;border-radius:.4em;white-space:nowrap;letter-spacing:.01em}
@@ -107,10 +108,9 @@ header.top>.btn{grid-area:cta;font-size:1em;padding:.6em 1.3em}
 .mega .opts label{display:flex;align-items:center;gap:.4em;font-size:.9em;font-weight:500;color:#fff;cursor:pointer;white-space:nowrap}
 .mega .opts input{accent-color:#ffd978;width:1.05em;height:1.05em;margin:0;cursor:pointer}.mega .opts input:checked+span{color:#ffd978}
 /* móvil y tableta: logo + Contratar arriba, menú desplazable debajo */
-@media(max-width:1099px){
+@media(max-width:1249px){
  :root{--hf:14px}
  header.top{grid-template-columns:auto 1fr;grid-template-areas:"logo cta" "nav nav";row-gap:.35em;padding-top:.45em;padding-bottom:.3em}
- header.top>.btn{justify-self:end}
  .mega{justify-content:flex-start;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;gap:.6em;margin:0 calc(var(--gut)*-1);padding:0 var(--gut);-webkit-overflow-scrolling:touch}
  .mega .opts{order:-1;border-left:0;border-right:1px solid #ffffff40;padding:0 .8em 0 0}
  .mega::-webkit-scrollbar{display:none}.mega ul{flex:none}.mega .m1{padding:.5em .65em}
@@ -121,7 +121,7 @@ header.top>.btn{grid-area:cta;font-size:1em;padding:.6em 1.3em}
 .burger{display:none}
 @media(max-width:760px),(orientation:portrait) and (max-width:1100px){
  header.top{grid-template-columns:auto auto 1fr;grid-template-areas:"burger logo cta";row-gap:0;column-gap:.7em;padding:.4em var(--gut)}
- header.top>.btn{padding:.5em 1.1em}
+ header.top .hcta .btn{padding:.5em .9em;font-size:.95em}
  .burger{grid-area:burger;display:flex;flex-direction:column;justify-content:center;gap:5px;width:2.9em;height:2.9em;padding:0 .75em;box-sizing:border-box;background:#ffffff14;border:1px solid #ffffff55;border-radius:.6em;cursor:pointer}
  .burger span{display:block;height:2px;background:#fff;border-radius:2px;transition:.25s}
  header.top.open .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}
@@ -137,9 +137,11 @@ header.top>.btn{grid-area:cta;font-size:1em;padding:.6em 1.3em}
  .mega .dd.open>ul{display:flex}
  .mega .dd ul a{padding:.6em .6em;font-size:1.05em}
 }
+@media(min-width:1250px) and (max-width:1999px){.mega{gap:.7em}.mega .m1{padding:.5em .45em}.mega .opts{gap:.6em;padding-left:.7em}header.top{column-gap:.8em}header.top .hcta .btn{padding:.55em 1em}}
 @media(max-width:600px){:root{--hf:14px}}
-@media(min-width:601px) and (max-width:1099px){:root{--hf:16.5px}}
-@media(min-width:1100px) and (max-width:1599px){:root{--hf:14.5px}}
+@media(min-width:601px) and (max-width:1249px){:root{--hf:16.5px}}
+@media(min-width:1250px) and (max-width:1399px){:root{--hf:12.5px}}
+@media(min-width:1400px) and (max-width:1599px){:root{--hf:14px}}
 @media(min-width:1600px) and (max-width:1999px){:root{--hf:15px}}
 @media(min-width:2000px) and (max-width:2199px){:root{--hf:17.5px}}
 @media(min-width:2200px){:root{--hf:22px}}
@@ -416,6 +418,12 @@ footer{padding:1.6rem var(--gut);border-top:1px solid var(--rule);font-size:.85r
  #entrevista .player{margin-top:.8rem!important}
  #ultimo .lastline{max-height:28svh;overflow:auto}
 }
+
+.pg{position:fixed;top:50%;transform:translateY(-50%);z-index:65;width:3.4rem;height:3.4rem;border-radius:50%;border:1px solid #ffffff66;background:rgba(8,3,4,.6);backdrop-filter:blur(6px);color:#fff;font:300 2.4rem/1 var(--serif);padding:0 0 .25rem;cursor:pointer;transition:.2s}
+.pg:hover{background:var(--oro);color:#1a0f05;border-color:var(--oro)}
+.pg[hidden]{display:none}.pg.prev{left:.9rem}.pg.next{right:.9rem}
+body.manual nav.dots{right:5rem}
+@media(max-width:760px),(orientation:portrait) and (max-width:1100px){.pg{width:2.6rem;height:2.6rem;font-size:1.9rem;top:auto;bottom:1rem;transform:none}.pg.prev{left:.6rem}.pg.next{right:.6rem}body.manual nav.dots{right:1.1rem}}
 </style>
 </head>
 <body>
@@ -433,8 +441,9 @@ footer{padding:1.6rem var(--gut);border-top:1px solid var(--rule);font-size:.85r
    </picture></a>
   <nav class="mega" id="mega" aria-label="Principal"><ul><li class="dd"><button class="m1" type="button" aria-expanded="false">Orígenes <i>▾</i></button><ul><li><a href="#origenes">Orígenes</a></li><li><a href="#carnet">Carnet de 1966</a></li><li><a href="#cita">«Matábamos el hambre»</a></li></ul></li><li class="dd"><button class="m1" type="button" aria-expanded="false">Japón y gira <i>▾</i></button><ul><li><a href="#japon">Japón, tablao propio</a></li><li><a href="#mundo">De gira por el mundo</a></li></ul></li><li class="dd"><button class="m1" type="button" aria-expanded="false">Su cante <i>▾</i></button><ul><li><a href="#cante">Gaditano hasta la médula</a></li><li><a href="#todas">De Cádiz a todas partes</a></li><li><a href="#sello">Sello propio</a></li></ul></li><li class="dd"><button class="m1" type="button" aria-expanded="false">Palmarés <i>▾</i></button><ul><li><a href="#premios">Reconocimientos</a></li><li><a href="#discos">Discografía</a></li></ul></li><li><a class="m1" href="#molero">Molero</a></li><li class="dd"><button class="m1" type="button" aria-expanded="false">Entrevista <i>▾</i></button><ul><li><a href="#noches">La entrevista</a></li><li><a href="#entrevista">Entrevista completa</a></li></ul></li><li><a class="m1" href="#directo">En directo</a></li><li><a class="m1" href="#galeria">Galería</a></li><li class="dd"><button class="m1" type="button" aria-expanded="false">El último cante <i>▾</i></button><ul><li><a href="#ultimo">El último cante</a></li><li><a href="#ultimo-texto">Texto</a></li></ul></li></ul>
    <div class="opts"><label title="Los vídeos se reproducen solos al llegar a su pantalla"><input type="checkbox" id="optAuto" checked><span>Autoplay</span></label><label title="La página salta sola de pantalla en pantalla cuando acaba cada vídeo"><input type="checkbox" id="optTour"><span>Avance auto</span></label></div></nav>
-  <a class="btn solid" href="#contratacion">Contratar</a>
+  <div class="hcta"><button class="btn" id="goIv" type="button" title="Ir a la entrevista y reproducirla">▶ Entrevista</button><a class="btn solid" href="#contratacion">Contratar</a></div>
 </header>
+<button class="pg prev" id="pgPrev" type="button" aria-label="Pantalla anterior" hidden>‹</button><button class="pg next" id="pgNext" type="button" aria-label="Pantalla siguiente" hidden>›</button>
 <nav class="dots" id="dots" aria-label="Capítulos"></nav>
 <main>
 
@@ -812,6 +821,15 @@ const qb=n=>{for(const k of n)if(Q.has(k)){const v=(Q.get(k)||'1').trim().toLowe
 const qa=qb(['autoplay','auto']),qt=qb(['avance','avancesolo','avanceauto','tour']);
 if(qa!==null){optA.checked=qa;autoOn=qa;if(!qa){films.forEach(stop);iv.pause()}}
 if(qt){optT.checked=true;setTimeout(()=>tour(true),1200)}
+
+/* botón «Entrevista» + flechas anterior/siguiente cuando no hay avance automático */
+const goIv_=$('#goIv'),pgP=$('#pgPrev'),pgN=$('#pgNext');
+goIv_.addEventListener('click',()=>{const i=STEPS.findIndex(s=>s.el.id==='entrevista');if(i<0)return;setMenu(false);films.forEach(stop);goStep(i);playIv();setTimeout(()=>{if(iv.paused&&!iv.ended)playIv()},1100)});
+function pgUpd(){const man=!optT.checked;document.body.classList.toggle('manual',man);pgP.hidden=pgN.hidden=!man;if(!man)return;const i=curStep();pgP.hidden=i<=0;pgN.hidden=i>=STEPS.length-1}
+pgP.addEventListener('click',()=>{const i=curStep();if(i>0)goStep(i-1)});
+pgN.addEventListener('click',()=>{const i=curStep();if(i<STEPS.length-1)goStep(i+1)});
+let pgR=0;addEventListener('scroll',()=>{if(!pgR)pgR=requestAnimationFrame(()=>{pgR=0;pgUpd()})},{passive:true});
+optT.addEventListener('change',pgUpd);setTimeout(pgUpd,1300);pgUpd();
 })();
 
 </script>
