@@ -831,6 +831,13 @@ pgP.addEventListener('click',()=>{const i=curStep();if(i>0)navGo(i-1)});
 pgN.addEventListener('click',()=>{const i=curStep();if(i<STEPS.length-1)navGo(i+1)});
 let pgR=0;addEventListener('scroll',()=>{if(!pgR)pgR=requestAnimationFrame(()=>{pgR=0;pgUpd()})},{passive:true});
 optT.addEventListener('change',pgUpd);setTimeout(pgUpd,1300);pgUpd();
+
+/* pantalla encendida mientras va el avance automático (Screen Wake Lock) */
+let wl=null;
+async function wlSet(){try{if(!('wakeLock' in navigator))return;if(optT.checked&&document.visibilityState==='visible'){if(!wl||wl.released){wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>{})}}else if(wl&&!wl.released){await wl.release();wl=null}}catch(e){}}
+optT.addEventListener('change',wlSet);document.addEventListener('visibilitychange',wlSet);
+['touchstart','click','keydown'].forEach(ev=>addEventListener(ev,wlSet,{passive:true}));
+setTimeout(wlSet,900);setInterval(wlSet,20000);
 })();
 
 </script>
