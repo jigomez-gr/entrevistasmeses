@@ -116,6 +116,27 @@ header.top>.btn{grid-area:cta;font-size:1em;padding:.6em 1.3em}
  .mega::-webkit-scrollbar{display:none}.mega ul{flex:none}.mega .m1{padding:.5em .65em}
 }
 
+
+/* móvil: menú oculto tras el botón de arriba a la izquierda */
+.burger{display:none}
+@media(max-width:760px),(orientation:portrait) and (max-width:1100px){
+ header.top{grid-template-columns:auto auto 1fr;grid-template-areas:"burger logo cta";row-gap:0;column-gap:.7em;padding:.4em var(--gut)}
+ header.top>.btn{padding:.5em 1.1em}
+ .burger{grid-area:burger;display:flex;flex-direction:column;justify-content:center;gap:5px;width:2.9em;height:2.9em;padding:0 .75em;box-sizing:border-box;background:#ffffff14;border:1px solid #ffffff55;border-radius:.6em;cursor:pointer}
+ .burger span{display:block;height:2px;background:#fff;border-radius:2px;transition:.25s}
+ header.top.open .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+ header.top.open .burger span:nth-child(2){opacity:0}
+ header.top.open .burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+ .mega{position:fixed;left:0;right:0;top:var(--hh);margin:0;padding:.4em var(--gut) 1em;max-height:calc(100svh - var(--hh));overflow-y:auto;overflow-x:hidden;flex-direction:column;align-items:stretch;gap:.2em;background:rgba(8,3,4,.98);border-bottom:1px solid #ffffff30;transform:translateY(-8px);opacity:0;visibility:hidden;transition:.2s}
+ header.top.open .mega{opacity:1;visibility:visible;transform:none}
+ .mega ul{flex-direction:column;gap:0}
+ .mega .m1{padding:.75em .3em;font-size:1.15em}
+ .mega .opts{order:-1;border:0;border-bottom:1px solid #ffffff30;padding:.4em 0 .8em;gap:1.4em}
+ .mega .opts label{font-size:1.05em}
+ .mega .dd>ul{position:static!important;min-width:0;opacity:1;visibility:visible;transform:none;display:none;border:0;border-left:2px solid #ffd97880;border-radius:0;background:transparent;box-shadow:none;margin:0 0 .4em .4em;padding:0 0 0 .5em}
+ .mega .dd.open>ul{display:flex}
+ .mega .dd ul a{padding:.6em .6em;font-size:1.05em}
+}
 @media(max-width:600px){:root{--hf:14px}}
 @media(min-width:601px) and (max-width:1099px){:root{--hf:16.5px}}
 @media(min-width:1100px) and (max-width:1599px){:root{--hf:14.5px}}
@@ -378,12 +399,30 @@ footer{padding:1.6rem var(--gut);border-top:1px solid var(--rule);font-size:.85r
  #mundo .wrap>p.rv{display:none}
  #mundo .voyage{margin-top:.6rem}
 }
+
+@media(max-width:760px),(orientation:portrait) and (max-width:1100px){
+ html{scroll-snap-type:y proximity}
+ #hero,section.sc,section.bl{scroll-snap-align:start}
+ section.bl{min-height:100svh;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;padding-top:calc(var(--hh) + 10px);padding-bottom:1rem}
+ section.bl>*{width:100%}
+ .discs,.cards{display:flex;gap:.9rem;overflow-x:auto;scroll-snap-type:x mandatory;margin:1rem calc(var(--gut)*-1) 0;padding:0 var(--gut) .6rem;scrollbar-width:none}
+ .discs::-webkit-scrollbar,.cards::-webkit-scrollbar{display:none}
+ .discs>li{flex:0 0 min(68%,calc(100svh - var(--hh) - 300px));scroll-snap-align:center}
+ .cards>.card{flex:0 0 84%;scroll-snap-align:center}
+ #discos .sleeve{width:100%}#discos .disc b,#discos .disc p{max-width:none}
+ #mundo .route-l,#mundo .wrap>p.rv{display:none}
+ #entrevista .wrap>div:has(+.person),#entrevista .wrap>.person{display:none}
+ #entrevista .chapters{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:.4rem;scrollbar-width:none;margin-top:.7rem}#entrevista .chapters button{flex:none;white-space:nowrap}
+ #entrevista .player{margin-top:.8rem!important}
+ #ultimo .lastline{max-height:28svh;overflow:auto}
+}
 </style>
 </head>
 <body>
 <div id="bar" aria-hidden="true"></div>
 <button id="sndgate" type="button" hidden>🔊 Toca para activar el sonido</button>
 <header class="top" id="top">
+  <button class="burger" id="burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="mega"><span></span><span></span><span></span></button>
   <a class="logo" href="https://soniqueteflamenco.com" aria-label="soniqueteflamenco.com">
    <picture>
     <source media="(min-width:2200px)" srcset="img/logos/soniqueteflamenco_servicios_128x128.png 1x,img/logos/soniqueteflamenco_servicios_256x256.png 2x" width="100" height="100">
@@ -742,6 +781,9 @@ function closeDD(){$$('.mega .dd').forEach(x=>{x.classList.remove('open');$('but
 $$('.mega .dd').forEach(d=>{const b=$('button',d);b.addEventListener('click',e=>{e.stopPropagation();d.classList.contains('open')?closeDD():openDD(d)});
  d.addEventListener('mouseenter',()=>{if(matchMedia('(hover:hover)').matches)openDD(d)});d.addEventListener('mouseleave',()=>{if(matchMedia('(hover:hover)').matches)ddT=setTimeout(closeDD,250)});$('ul',d).addEventListener('mouseenter',()=>clearTimeout(ddT))});
 document.addEventListener('click',e=>{if(!e.target.closest('.mega'))closeDD()});addEventListener('scroll',closeDD,{passive:true});
+const bg_=$('#burger'),setMenu=o=>{top_.classList.toggle('open',o);bg_.setAttribute('aria-expanded',o);bg_.setAttribute('aria-label',o?'Cerrar menú':'Abrir menú');if(!o)closeDD()};
+bg_.addEventListener('click',e=>{e.stopPropagation();setMenu(!top_.classList.contains('open'))});
+document.addEventListener('click',e=>{if(!e.target.closest('#top'))setMenu(false)});$$('.mega a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
 $$('.mega a').forEach(a=>a.addEventListener('click',()=>{closeDD();if(document.activeElement)document.activeElement.blur()}));
 function resync(){const mid=innerHeight/2;if(si!==-1)si=-1;stageTick();const F=free.find(x=>{const r=x.f.getBoundingClientRect();return r.top<mid&&r.bottom>mid});if(F)play(F);else{const r=iv.parentElement.getBoundingClientRect();if(r.top<mid&&r.bottom>mid){playIv()}}}
 optA.addEventListener('change',()=>{autoOn=optA.checked;if(!autoOn){films.forEach(stop);iv.pause();if(optT.checked){optT.checked=false;tour(false)}}else resync()});
