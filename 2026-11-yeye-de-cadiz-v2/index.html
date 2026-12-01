@@ -826,8 +826,9 @@ if(qt){optT.checked=true;setTimeout(()=>tour(true),1200)}
 const goIv_=$('#goIv'),pgP=$('#pgPrev'),pgN=$('#pgNext');
 goIv_.addEventListener('click',()=>{const i=STEPS.findIndex(s=>s.el.id==='entrevista');if(i<0)return;setMenu(false);films.forEach(stop);goStep(i);playIv();setTimeout(()=>{if(iv.paused&&!iv.ended)playIv()},1100)});
 function pgUpd(){const man=!optT.checked;document.body.classList.toggle('manual',man);pgP.hidden=pgN.hidden=!man;if(!man)return;const i=curStep();pgP.hidden=i<=0;pgN.hidden=i>=STEPS.length-1}
-pgP.addEventListener('click',()=>{const i=curStep();if(i>0)goStep(i-1)});
-pgN.addEventListener('click',()=>{const i=curStep();if(i<STEPS.length-1)goStep(i+1)});
+function navGo(i){goStep(i);const S=STEPS[i];films.forEach(stop);iv.pause();const go=()=>{if(curStep()!==i&&Math.abs(scrollY-(S.el.offsetTop))>innerHeight)return;if(S.el.id==='entrevista'){if(iv.paused)playIv()}else if(S.F){const F=S.F;if(F.v.paused||!F.want)play(F)}};setTimeout(go,800);setTimeout(go,1600)}
+pgP.addEventListener('click',()=>{const i=curStep();if(i>0)navGo(i-1)});
+pgN.addEventListener('click',()=>{const i=curStep();if(i<STEPS.length-1)navGo(i+1)});
 let pgR=0;addEventListener('scroll',()=>{if(!pgR)pgR=requestAnimationFrame(()=>{pgR=0;pgUpd()})},{passive:true});
 optT.addEventListener('change',pgUpd);setTimeout(pgUpd,1300);pgUpd();
 })();
