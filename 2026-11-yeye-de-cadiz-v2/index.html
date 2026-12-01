@@ -820,7 +820,7 @@ const Q=new URLSearchParams(location.search);
 const qb=n=>{for(const k of n)if(Q.has(k)){const v=(Q.get(k)||'1').trim().toLowerCase();return !['0','false','no','off','n','nunca'].includes(v)}return null};
 const qa=qb(['autoplay','auto']),qt=qb(['avance','avancesolo','avanceauto','tour']);
 if(qa!==null){optA.checked=qa;autoOn=qa;if(!qa){films.forEach(stop);iv.pause()}}
-if(qt){optT.checked=true;setTimeout(()=>tour(true),1200)}
+if(qt||(qt===null&&mobile())){optT.checked=true;setTimeout(()=>{tour(true);pgUpd()},1200)}
 
 /* botón «Entrevista» + flechas anterior/siguiente cuando no hay avance automático */
 const goIv_=$('#goIv'),pgP=$('#pgPrev'),pgN=$('#pgNext');
