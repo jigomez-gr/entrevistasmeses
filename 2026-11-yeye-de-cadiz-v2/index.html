@@ -407,11 +407,13 @@ footer{padding:1.6rem var(--gut);border-top:1px solid var(--rule);font-size:.85r
  #hero,section.sc,section.bl{scroll-snap-align:start}
  section.bl{min-height:100svh;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;padding-top:calc(var(--hh) + 10px);padding-bottom:1rem}
  section.bl>*{width:100%}
- .discs,.cards{display:flex;gap:.9rem;overflow-x:auto;scroll-snap-type:x mandatory;margin:1rem calc(var(--gut)*-1) 0;padding:0 var(--gut) .6rem;scrollbar-width:none}
- .discs::-webkit-scrollbar,.cards::-webkit-scrollbar{display:none}
- .discs>li{flex:0 0 min(68%,calc(100svh - var(--hh) - 300px));scroll-snap-align:center}
- .cards>.card{flex:0 0 84%;scroll-snap-align:center}
- #discos .sleeve{width:100%}#discos .disc b,#discos .disc p{max-width:none}
+ .cards{display:grid;grid-template-columns:1fr;gap:.6rem;margin-top:.9rem}
+ .cards>.card{display:grid;grid-template-columns:4.6rem 1fr;column-gap:.9rem;align-items:start;padding:.8rem 1rem}
+ .cards>.card .yr{grid-row:1/3;font-size:1.9rem;line-height:1}.cards>.card h3{font-size:1.15rem;margin:0}.cards>.card p{font-size:.82rem;line-height:1.35;margin:.2rem 0 0}
+ .discs{display:grid;grid-template-columns:1fr;gap:.8rem;margin-top:.9rem}
+ .discs>li{display:grid;grid-template-columns:6.4rem 1fr;grid-template-rows:auto 1fr;column-gap:1rem;align-items:start}
+ #discos .sleeve{width:6.4rem!important;grid-row:1/3;padding:.5rem;font-size:1rem;margin:0}
+ #discos .disc b,#discos .disc p{grid-column:2;max-width:none;margin:0}#discos .disc b{font-size:1.1rem}#discos .disc p{font-size:.85rem;line-height:1.35;margin-top:.2rem}
  #mundo .route-l,#mundo .wrap>p.rv{display:none}
  #entrevista .wrap>div:has(+.person),#entrevista .wrap>.person{display:none}
  #entrevista .chapters{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:.4rem;scrollbar-width:none;margin-top:.7rem}#entrevista .chapters button{flex:none;white-space:nowrap}
@@ -582,7 +584,7 @@ body.manual nav.dots{right:5rem}
   <div class="wrap two"><div><p class="kick rv">03 · Su cante</p><h2 class="split">De Cádiz <i>a todas partes</i></h2>
   <p class="rv d2">Es autor de muchas de las letras que canta. Ha ido de los cantes más gaditanos a los de levante, del tablao al teatro, y hasta la música sufí o el proyecto <em>Chanson Flamenca</em>, donde versionó <em>Couleur café</em> de Serge Gainsbourg.</p>
   <p class="rv d3" style="font-size:.9rem;color:var(--faint)">Su repertorio: alegrías, cantiñas, soleares, seguiriyas, tangos, tanguillos, bulerías, tarantas y guajiras. Los cantes de Cádiz, en cursiva y oro en la cinta.</p></div>
-  <div class="film-wrap"><blockquote class="lead rv d1" style="border-left:2px solid var(--oro);padding-left:1.4rem">Aprender de todos, pero cantar con sello propio.</blockquote></div></div>
+  <div class="film-wrap"><div class="yt rv d1" id="ytc" data-yt="7oE8HEdv7ZM" data-title="«Color café», de Yeyé de Cádiz"><button type="button" aria-label="Reproducir «Color café», de Yeyé de Cádiz"><img src="https://i.ytimg.com/vi/7oE8HEdv7ZM/maxresdefault.jpg" data-fb="img/yeye-de-cadiz-cantando-palmas-942.jpg" alt="Portada del disco Color Café, de Yeyé de Cádiz" width="1280" height="720"><span class="play">▶ Escuchar «Color café»</span></button></div></div></div>
 </section>
 
 <section class="sc" id="sello" data-nav="Sello propio" data-par aria-label="Sello propio">
@@ -724,7 +726,7 @@ function arm(){if(armed)return;armed=true;const evs=['pointerdown','keydown','to
 function upd(F){F.snd.setAttribute('aria-pressed',String(!F.v.muted));F.snd.textContent=F.v.muted?('♪ '+(F.snd.dataset.on||'Escuchar')):'■ Silenciar'}
 async function ensure(F){await loadVid;if(F.ready)return;F.snd.dataset.on=F.snd.textContent.replace(/^♪\s*/,'');F.v.src=vsrc(F.t);F.ready=true}
 async function play(F){
-  F.want=true;films.forEach(o=>{if(o!==F)stop(o)});iv.pause();
+  F.want=true;films.forEach(o=>{if(o!==F)stop(o)});iv.pause();if(typeof ytStop==='function')ytStop();
   await ensure(F);if(!F.want)return;current=F;F.f.classList.remove('ended');if(F.v.ended)F.v.currentTime=0;
   F.v.muted=false;
   try{await F.v.play()}catch(_){F.v.muted=true;try{await F.v.play()}catch(__){}arm()}
@@ -765,12 +767,12 @@ let lastI=-1;
 iv.addEventListener('play',()=>{films.forEach(stop);gate()});iv.addEventListener('pause',gate);iv.addEventListener('volumechange',gate);iv.addEventListener('timeupdate',()=>{const t=iv.currentTime;let k=-1;for(let i=0;i<C.length;i++){if(t>=C[i][0]&&t<C[i][1]){k=i;break}}
  if(k!==lastI){lastI=k;$$('#tx p').forEach((p,i)=>p.classList.toggle('on',i===k));if(k>=0){now.innerHTML='<b>'+(C[k][2]==='E'?'Entrevistador':'Yeyé de Cádiz')+'</b>'+C[k][3].replace(/</g,'&lt;');if(tx.classList.contains('open'))$$('#tx p')[k].scrollIntoView({block:'nearest',behavior:'smooth'})}}
  let ci=0;CAPS.forEach((c,i)=>{if(t>=c[0])ci=i});$$('#chapters button').forEach((b,i)=>b.classList.toggle('on',i===ci))});
-function playIv(){films.forEach(stop);iv.muted=false;iv.play().catch(()=>{iv.muted=true;iv.play().catch(()=>{});arm2();gate()})}
+function playIv(){films.forEach(stop);if(typeof ytStop==='function')ytStop();iv.muted=false;iv.play().catch(()=>{iv.muted=true;iv.play().catch(()=>{});arm2();gate()})}
 function arm2(){const evs=['pointerdown','keydown','touchstart'];const fn=()=>{soundOK=true;iv.muted=false;gate();evs.forEach(x=>removeEventListener(x,fn))};evs.forEach(x=>addEventListener(x,fn,{passive:true}))}
 new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>=.3){films.forEach(stop);if(autoOn&&iv.paused&&!iv.ended&&iv.currentTime<1)playIv()}else if(!e.isIntersecting){iv.pause()}}),{threshold:[0,.3]}).observe(iv.parentElement);
 
 /* YouTube (carga al pulsar) */
-$$('.yt').forEach(y=>{const im=$('img',y);im.addEventListener('error',()=>{im.src=im.dataset.fb},{once:true});$('button',y).addEventListener('click',()=>{iv.pause();films.forEach(stop);const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+y.dataset.yt+'?autoplay=1&rel=0';f.allow='autoplay; encrypted-media; picture-in-picture';f.allowFullscreen=true;f.title=y.dataset.title;y.innerHTML='';y.appendChild(f)})});
+$$('.yt').forEach(y=>{const im=$('img',y);if(im.complete&&!im.naturalWidth&&im.dataset.fb)im.src=im.dataset.fb;if(y.id==='ytc'){im.addEventListener('error',()=>{im.src=im.dataset.fb},{once:true});return}im.addEventListener('error',()=>{im.src=im.dataset.fb},{once:true});$('button',y).addEventListener('click',()=>{iv.pause();films.forEach(stop);const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+y.dataset.yt+'?autoplay=1&rel=0';f.allow='autoplay; encrypted-media; picture-in-picture';f.allowFullscreen=true;f.title=y.dataset.title;y.innerHTML='';y.appendChild(f)})});
 
 /* Galería */
 const gal=$('#gal'),lb=$('#lb');
@@ -807,11 +809,26 @@ optA.addEventListener('change',()=>{autoOn=optA.checked;if(!autoOn){films.forEac
 /* avance automático: pasa solo de pantalla en pantalla cuando acaba el vídeo (o tras unos segundos si no hay) */
 const STEPS=[];secs.forEach(s=>{if(s.id==='origenes')sf.forEach((F,k)=>STEPS.push({el:s,k,F}));else if(s.id!=='ultimo-texto')STEPS.push({el:s,F:free.find(x=>s.contains(x.f))})});STEPS.push({el:$('#contratacion')});
 let ti=0,tTimer=null,tArr=0;
+/* «Color café» en YouTube: arranca solo, avisa al terminar y no pisa a los demás vídeos */
+const ytc=$('#ytc'),ytb=$('button',ytc),yt={f:null,state:-2,ended:false,err:false,t0:0};
+function ytStop(){if(yt.f){yt.f.remove();yt.f=null}yt.state=-2}
+function ytStart(mute){films.forEach(stop);iv.pause();ytStop();yt.ended=false;yt.err=false;yt.t0=performance.now();
+ const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+ytc.dataset.yt+'?autoplay=1&mute='+(mute?1:0)+'&rel=0&playsinline=1&enablejsapi=1&origin='+encodeURIComponent(location.origin);
+ f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.title=ytc.dataset.title;f.allowFullscreen=true;
+ f.addEventListener('load',()=>{const l=()=>{try{f.contentWindow.postMessage(JSON.stringify({event:'listening',id:1}),'*')}catch(e){}};l();setTimeout(l,400);setTimeout(l,1500)});
+ ytc.appendChild(f);yt.f=f;yt.muted=mute;
+ setTimeout(()=>{if(yt.f===f&&yt.state!==1){if(!mute)ytStart(true);else yt.err=true}},4500)}
+addEventListener('message',e=>{if(e.origin!=='https://www.youtube-nocookie.com'||!yt.f||e.source!==yt.f.contentWindow)return;let d;try{d=JSON.parse(e.data)}catch(_){return}
+ if(d.event==='onStateChange')yt.state=d.info;else if(d.event==='infoDelivery'&&d.info&&d.info.playerState!==undefined)yt.state=d.info.playerState;else if(d.event==='onError'){yt.err=true}
+ if(yt.state===0)yt.ended=true;
+ if(yt.state===1&&yt.muted&&soundOK){try{yt.f.contentWindow.postMessage(JSON.stringify({event:'command',func:'unMute',args:[]}),'*');yt.muted=false}catch(_){}}});
+ytb.addEventListener('click',()=>{ytStart(false)});
+new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>=.5){if(autoOn&&!yt.f&&!yt.ended)ytStart(false)}else if(!e.isIntersecting||e.intersectionRatio<.2){ytStop();yt.ended=false;yt.err=false}}),{threshold:[0,.2,.5]}).observe($('#todas'));
 function goStep(i){ti=i;tArr=performance.now();const S=STEPS[i];let y;if(S.k!==undefined){const h=S.el.offsetHeight-innerHeight;y=S.el.offsetTop+h*(S.k+.5)/sf.length}else if(S.el.id==='entrevista')y=iv.parentElement.getBoundingClientRect().top+scrollY-innerHeight*.12;else y=S.el.getBoundingClientRect().top+scrollY;scrollTo({top:y,behavior:'smooth'})}
 function curStep(){const mid=innerHeight/2+scrollY;let b=0;STEPS.forEach((S,i)=>{if(S.k!==undefined){const h=S.el.offsetHeight-innerHeight,y=S.el.offsetTop+h*(S.k+.5)/sf.length;if(Math.abs(y-scrollY)<innerHeight*.35)b=i}else if(S.el.offsetTop<=scrollY+innerHeight*.5)b=i});return b}
 function tourTick(){if(!optT.checked)return;const S=STEPS[ti],el=performance.now()-tArr;const ivOn=!iv.paused&&!iv.ended;
  let done=false;if(S.el.id==='entrevista'||S.el.id==='noches'&&false){done=iv.ended||el>60000&&!ivOn}
- if(S.el.id==='entrevista'){if(!ivOn&&!iv.ended&&el>2800&&el<4000||(!ivOn&&!iv.ended&&Math.round(el/1000)%6===0&&el>2800))playIv();done=iv.ended||el>900000}else if(S.F){const f=S.F;done=(f.f.classList.contains('ended')&&el>2500)||el>26000||(!f.want&&el>9000)||(f.v.paused&&!f.f.classList.contains('ended')&&el>9000)}else if(S.el.id==='contratacion'){return}else done=el>9000;
+ if(S.el.id==='entrevista'){if(!ivOn&&!iv.ended&&el>2800&&el<4000||(!ivOn&&!iv.ended&&Math.round(el/1000)%6===0&&el>2800))playIv();done=iv.ended||el>900000}else if(S.F){const f=S.F;done=(f.f.classList.contains('ended')&&el>2500)||el>26000||(!f.want&&el>9000)||(f.v.paused&&!f.f.classList.contains('ended')&&el>9000)}else if(S.el.id==='todas'){done=yt.ended||yt.err||(!yt.f&&el>9000)||el>420000}else if(S.el.id==='contratacion'){return}else done=el>9000;
  if(el<3000)done=false;
  if(done&&ti<STEPS.length-1)goStep(ti+1)}
 function tour(on){clearInterval(tTimer);if(on){if(!optA.checked&&!Q.has('autoplay')){optA.checked=true;autoOn=true}ti=curStep();goStep(ti);tTimer=setInterval(tourTick,700)}}
@@ -842,9 +859,10 @@ if(mobile()){
 const goIv_=$('#goIv'),pgP=$('#pgPrev'),pgN=$('#pgNext');
 goIv_.addEventListener('click',()=>{const i=STEPS.findIndex(s=>s.el.id==='entrevista');if(i<0)return;setMenu(false);films.forEach(stop);goStep(i);playIv();setTimeout(()=>{if(iv.paused&&!iv.ended)playIv()},1100)});
 function pgUpd(){const man=!optT.checked;document.body.classList.toggle('manual',man);pgP.hidden=pgN.hidden=!man;if(!man)return;const i=curStep();pgP.hidden=i<=0;pgN.hidden=i>=STEPS.length-1}
-function navGo(i){goStep(i);const S=STEPS[i];films.forEach(stop);iv.pause();const go=()=>{if(curStep()!==i&&Math.abs(scrollY-(S.el.offsetTop))>innerHeight)return;if(S.el.id==='entrevista'){if(iv.paused)playIv()}else if(S.F){const F=S.F;if(F.v.paused||!F.want)play(F)}};setTimeout(go,800);setTimeout(go,1600)}
+function navGo(i){goStep(i);const S=STEPS[i];films.forEach(stop);iv.pause();const go=()=>{if(curStep()!==i&&Math.abs(scrollY-(S.el.offsetTop))>innerHeight)return;if(S.el.id==='entrevista'){if(iv.paused)playIv()}else if(S.el.id==='todas'){if(!yt.f)ytStart(false)}else if(S.F){const F=S.F;if(F.v.paused||!F.want)play(F)}};setTimeout(go,800);setTimeout(go,1600)}
 pgP.addEventListener('click',()=>{const i=curStep();if(i>0)navGo(i-1)});
 pgN.addEventListener('click',()=>{const i=curStep();if(i<STEPS.length-1)navGo(i+1)});
+let syT=0;addEventListener('scroll',()=>{clearTimeout(syT);syT=setTimeout(()=>{if(optT.checked){const c=curStep();if(c!==ti){ti=c;tArr=performance.now()}}},350)},{passive:true});
 let pgR=0;addEventListener('scroll',()=>{if(!pgR)pgR=requestAnimationFrame(()=>{pgR=0;pgUpd()})},{passive:true});
 optT.addEventListener('change',pgUpd);setTimeout(pgUpd,1300);pgUpd();
 
