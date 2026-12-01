@@ -70,12 +70,27 @@ header.top{gap:1em;font-size:clamp(14px,.4vw + 8px,19px)}header.top>a:first-chil
 #mundo h2{font-size:clamp(2.4rem,4.4vw,5rem)}
 #mundo .lead{font-size:clamp(1.15rem,1.5vw,1.7rem)}
 }
+@media(min-width:1000px) and (orientation:landscape){
+#discos{padding-top:90px;padding-bottom:2rem}
+#discos .discs{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:1.4rem;gap:2vw}
+#discos .sleeve{width:min(100%,max(200px,calc(100svh - 470px)));margin-inline:auto}
+#discos .disc b,#discos .disc p{max-width:max(200px,calc(100svh - 470px));margin-inline:auto}
+#discos h2{font-size:clamp(2rem,3.4vw,4rem)}
+}
 @media(max-width:700px){#mundo{padding-top:4.5rem;padding-bottom:1.5rem}#mundo .lead{font-size:1.05rem}#mundo .voyage{margin-top:1rem}}
 @media(min-width:1000px) and (orientation:landscape){
 #entrevista{padding-top:90px;padding-bottom:2rem}
 #entrevista h2{font-size:clamp(1.6rem,2.5vw,3.1rem)!important;max-width:40ch!important}
-#entrevista .player{margin-top:1.4rem!important;max-width:calc((100svh - 340px)*1.7778);margin-left:auto;margin-right:auto}
+#entrevista .wrap{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);column-gap:2.5vw;align-items:start}
+#entrevista .wrap>*{grid-column:1/-1}
+#entrevista .player{grid-column:1;grid-row:3;margin:1.4rem 0 0!important;width:100%;max-width:calc((100svh - 340px)*1.7778)}
 #entrevista .player video{max-height:calc(100svh - 340px)}
+#entrevista .player .nowcap{position:absolute;left:0;right:0;bottom:3.6rem;margin:0;min-height:0;padding:2.2rem 1.4rem .7rem;background:linear-gradient(0deg,#000c 30%,transparent);font-size:clamp(1rem,1.45vw,1.55rem);pointer-events:none;z-index:2}
+#entrevista .chapters{grid-column:2;grid-row:3;display:grid;grid-template-columns:1fr 1fr;gap:.35rem;margin-top:1.4rem}
+#entrevista .chapters button{padding:.4rem .7rem;font-size:.74rem;border-radius:1rem;line-height:1.2}
+#entrevista .chapters small{display:block;margin:.1rem 0 0}
+#entrevista .wrap>p:has(#txopen){grid-column:2;grid-row:4;margin-top:.8rem}
+}
 }
 nav.dots{position:fixed;right:1.1rem;top:50%;transform:translateY(-50%);z-index:70;display:flex;flex-direction:column;gap:.7rem}
 nav.dots a{display:block;width:.55rem;height:.55rem;border-radius:50%;background:rgba(241,231,214,.3);position:relative;transition:.3s}
@@ -117,6 +132,7 @@ section.sc{position:relative;min-height:100svh;display:grid;align-items:end;over
 .sc.side .big{display:none}
 .film video{opacity:0;transition:opacity .9s}
 .film.live video{opacity:1}
+.film.live .poster{opacity:0;transition:opacity .5s}
 .film::after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(90deg,rgba(7,2,3,.9) 0%,rgba(7,2,3,.55) 36%,rgba(7,2,3,0) 72%),linear-gradient(0deg,rgba(7,2,3,.78),transparent 45%),radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.55))}
 .film.right::after{background:linear-gradient(270deg,rgba(7,2,3,.9) 0%,rgba(7,2,3,.55) 36%,rgba(7,2,3,0) 72%),linear-gradient(0deg,rgba(7,2,3,.78),transparent 45%),radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.55))}
 .film .ctl{position:absolute;right:var(--gut);bottom:1.6rem;display:flex;gap:.5rem;z-index:3}
@@ -680,6 +696,11 @@ function tourTick(){if(!optT.checked)return;const S=STEPS[ti],el=performance.now
 function tour(on){clearInterval(tTimer);if(on){if(!optA.checked){optA.checked=true;autoOn=true}ti=curStep();goStep(ti);tTimer=setInterval(tourTick,700)}}
 optT.addEventListener('change',()=>tour(optT.checked));
 ['wheel','touchstart','keydown'].forEach(ev=>addEventListener(ev,e=>{if(!optT.checked)return;if(ev==='keydown'&&!['ArrowDown','ArrowUp','PageDown','PageUp',' ','Home','End'].includes(e.key))return;setTimeout(()=>{ti=curStep();tArr=performance.now()},400)},{passive:true}));
+
+/* subtítulos en directo: sobre el vídeo en PC, debajo en móvil */
+const pl=$('#entrevista .player'),mqPC=matchMedia('(min-width:1000px) and (orientation:landscape)');
+function placeCap(){const n=$('#nowcap');if(mqPC.matches){if(n.parentNode!==pl)pl.appendChild(n)}else if(n.parentNode===pl)pl.after(n)}
+placeCap();mqPC.addEventListener('change',placeCap);
 })();
 
 </script>
