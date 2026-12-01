@@ -42,6 +42,15 @@ body::after{content:"";position:fixed;inset:-50%;z-index:90;pointer-events:none;
 
 html{scroll-padding-top:0}
 @media(min-width:1000px) and (orientation:landscape){
+ html{scroll-snap-type:y proximity}
+ #ultimo .cp{padding-top:calc(var(--hh) + 16px);padding-bottom:3.5rem;align-self:center}
+ #ultimo h2{font-size:clamp(1.8rem,3.4vw,4.2rem)!important;line-height:1.05}
+ #ultimo .lastline{max-height:calc(100svh - var(--hh) - 430px)}
+ #hero,section.sc,section.bl:not(#ultimo-texto){scroll-snap-align:start;scroll-snap-stop:normal}
+ section.bl:not(#ultimo-texto){min-height:100svh;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;padding-top:calc(var(--hh) + 16px);padding-bottom:2rem}
+ section.bl>*{width:100%}
+}
+@media(min-width:1000px) and (orientation:landscape){
 #mundo{min-height:100svh;display:flex;align-items:center;padding-top:calc(var(--hh) + 14px);padding-bottom:2rem}
 #mundo .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.4fr);column-gap:3.5vw;align-content:center;width:100%}
 #mundo .wrap>*{grid-column:1}
@@ -60,7 +69,7 @@ html{scroll-padding-top:0}
 #galeria{padding-top:calc(var(--hh) + 16px);padding-bottom:2rem}
 #galeria h2{font-size:clamp(2rem,3.4vw,4rem)}
 #galeria .galw{margin-top:1.2rem}
-#galeria .gal button{height:max(220px,calc(100svh - var(--hh) - 300px))}
+#galeria .gal button{height:max(220px,calc(100svh - var(--hh) - 370px))}
 }
 @media(max-width:700px){#mundo{padding-top:calc(var(--hh) + 10px);padding-bottom:1.5rem}#mundo .lead{font-size:1.05rem}#mundo .voyage{margin-top:1rem}}
 @media(min-width:1000px) and (orientation:landscape){
@@ -68,13 +77,15 @@ html{scroll-padding-top:0}
 #entrevista h2{font-size:clamp(1.6rem,2.5vw,3.1rem)!important;max-width:40ch!important}
 #entrevista .wrap{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);column-gap:2.5vw;align-items:start}
 #entrevista .wrap>*{grid-column:1/-1}
-#entrevista .player{grid-column:1;grid-row:3;margin:1.4rem 0 0!important;width:100%;max-width:calc((100svh - 340px)*1.7778)}
-#entrevista .player video{max-height:calc(100svh - var(--hh) - 250px)}
+#entrevista .player{grid-column:1;grid-row:3/span 4;margin:1.4rem 0 0!important;width:100%;max-width:calc((100svh - var(--hh) - 340px)*1.7778)}
+#entrevista .player video{max-height:calc(100svh - var(--hh) - 340px)}
 #entrevista .player .nowcap{position:absolute;left:0;right:0;bottom:3.6rem;margin:0;min-height:0;padding:2.2rem 1.4rem .7rem;background:linear-gradient(0deg,#000c 30%,transparent);font-size:clamp(1rem,1.45vw,1.55rem);pointer-events:none;z-index:2}
 #entrevista .chapters{grid-column:2;grid-row:3;display:grid;grid-template-columns:1fr 1fr;gap:.35rem;margin-top:1.4rem}
 #entrevista .chapters button{padding:.4rem .7rem;font-size:.74rem;border-radius:1rem;line-height:1.2}
 #entrevista .chapters small{display:block;margin:.1rem 0 0}
 #entrevista .wrap>p:has(#txopen){grid-column:2;grid-row:4;margin-top:.8rem}
+ #entrevista .wrap>div:has(+.person){grid-column:2;grid-row:5;margin-top:1rem!important}
+ #entrevista .wrap>.person{grid-column:2;grid-row:6;margin-top:1rem!important;padding:0!important}
 }
 }
 
@@ -108,7 +119,8 @@ header.top>.btn{grid-area:cta;font-size:1em;padding:.6em 1.3em}
 @media(max-width:600px){:root{--hf:14px}}
 @media(min-width:601px) and (max-width:1099px){:root{--hf:16.5px}}
 @media(min-width:1100px) and (max-width:1599px){:root{--hf:14.5px}}
-@media(min-width:1600px) and (max-width:2199px){:root{--hf:17.5px}}
+@media(min-width:1600px) and (max-width:1999px){:root{--hf:15px}}
+@media(min-width:2000px) and (max-width:2199px){:root{--hf:17.5px}}
 @media(min-width:2200px){:root{--hf:22px}}
 nav.dots{position:fixed;right:1.1rem;top:50%;transform:translateY(-50%);z-index:70;display:flex;flex-direction:column;gap:.7rem}
 nav.dots a{display:block;width:.55rem;height:.55rem;border-radius:50%;background:rgba(241,231,214,.3);position:relative;transition:.3s}
@@ -347,6 +359,25 @@ footer{padding:1.6rem var(--gut);border-top:1px solid var(--rule);font-size:.85r
 }
 @media(max-width:480px){.hide-xs{display:none}.btn{padding:.7rem 1.1rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}body::after{animation:none}.rv,.w>span{opacity:1;transform:none;transition:none}.scroll,.marquee div,.playbig::before{animation:none}}
+@media(min-width:1000px) and (orientation:landscape) and (max-height:860px){
+ section.bl:not(#ultimo-texto){padding-top:calc(var(--hh) + 8px);padding-bottom:.8rem}
+ section.bl h2{font-size:clamp(1.5rem,2.6vw,2.4rem)!important;line-height:1.05;margin-bottom:.4rem}
+ section.bl .kick{margin:0 0 .4rem!important}
+ #entrevista .wrap>div:has(+.person),#entrevista .wrap>.person{display:none}
+ #entrevista .chapters{margin-top:.6rem}#entrevista .player{margin-top:.6rem!important}
+ #entrevista .wrap>p:has(#txopen){margin-top:.5rem}
+ #directo .yt{max-width:calc((100svh - var(--hh) - 240px)*1.7778);margin-inline:auto}
+ #premios .wrap>*{margin-top:0}
+ #entrevista .wrap{grid-template-columns:minmax(0,2.4fr) minmax(0,1fr)}
+ #entrevista h2{max-width:none!important;font-size:clamp(1.2rem,1.9vw,1.9rem)!important}
+ #entrevista .player{max-width:calc((100svh - var(--hh) - 200px)*1.7778)}
+ #entrevista .player video{max-height:calc(100svh - var(--hh) - 200px)}
+ #entrevista .chapters{grid-template-columns:1fr 1fr;gap:.25rem}
+ #entrevista .chapters button{padding:.25rem .45rem;font-size:.66rem}
+ #mundo .route-l{display:none}
+ #mundo .wrap>p.rv{display:none}
+ #mundo .voyage{margin-top:.6rem}
+}
 </style>
 </head>
 <body>
