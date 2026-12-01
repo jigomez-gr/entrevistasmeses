@@ -22,8 +22,8 @@ No hay que copiar vídeos para esta entrega. Los marcos usan `object-fit: cover`
 1. Dokploy → Deploy (la carpeta nueva está en `main`). 2. Ctrl+F5.
 (`transferir.bat` solo si cambian vídeos.)
 
-## Pendiente / [POR CONFIRMAR]
-- Datos del carnet de 1966: lectura a confirmar con el original (aparece la nota en la página).
+## Notas
+- Datos del carnet de 1966: dados por buenos; la nota de pendiente se ha quitado de la página.
 - Probado con navegador automático (Chrome headless) en 1440×810 y 390×760 con un vídeo de prueba: layout, capítulos, transcripción,
   autoarranque y paso automático del rugido OK. **No probado con los mp4 reales ni en un móvil físico.**
 - Los pósters se regeneran siempre desde el vídeo final (Fase 2).
