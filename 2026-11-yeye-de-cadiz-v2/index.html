@@ -803,7 +803,7 @@ function goStep(i){ti=i;tArr=performance.now();const S=STEPS[i];let y;if(S.k!==u
 function curStep(){const mid=innerHeight/2+scrollY;let b=0;STEPS.forEach((S,i)=>{if(S.k!==undefined){const h=S.el.offsetHeight-innerHeight,y=S.el.offsetTop+h*(S.k+.5)/sf.length;if(Math.abs(y-scrollY)<innerHeight*.35)b=i}else if(S.el.offsetTop<=scrollY+innerHeight*.5)b=i});return b}
 function tourTick(){if(!optT.checked)return;const S=STEPS[ti],el=performance.now()-tArr;const ivOn=!iv.paused&&!iv.ended;
  let done=false;if(S.el.id==='entrevista'||S.el.id==='noches'&&false){done=iv.ended||el>60000&&!ivOn}
- if(S.el.id==='entrevista'){if(!ivOn&&!iv.ended&&el>2800&&el<4000||(!ivOn&&!iv.ended&&Math.round(el/1000)%6===0&&el>2800))playIv();done=iv.ended||el>900000}else if(S.F){const f=S.F;done=(f.f.classList.contains('ended')&&el>2500)||el>26000||(!f.want&&el>9000)}else if(S.el.id==='contratacion'){return}else done=el>9000;
+ if(S.el.id==='entrevista'){if(!ivOn&&!iv.ended&&el>2800&&el<4000||(!ivOn&&!iv.ended&&Math.round(el/1000)%6===0&&el>2800))playIv();done=iv.ended||el>900000}else if(S.F){const f=S.F;done=(f.f.classList.contains('ended')&&el>2500)||el>26000||(!f.want&&el>9000)||(f.v.paused&&!f.f.classList.contains('ended')&&el>9000)}else if(S.el.id==='contratacion'){return}else done=el>9000;
  if(el<3000)done=false;
  if(done&&ti<STEPS.length-1)goStep(ti+1)}
 function tour(on){clearInterval(tTimer);if(on){if(!optA.checked&&!Q.has('autoplay')){optA.checked=true;autoOn=true}ti=curStep();goStep(ti);tTimer=setInterval(tourTick,700)}}
@@ -820,7 +820,7 @@ const Q=new URLSearchParams(location.search);
 const qb=n=>{for(const k of n)if(Q.has(k)){const v=(Q.get(k)||'1').trim().toLowerCase();return !['0','false','no','off','n','nunca'].includes(v)}return null};
 const qa=qb(['autoplay','auto']),qt=qb(['avance','avancesolo','avanceauto','tour']);
 if(qa!==null){optA.checked=qa;autoOn=qa;if(!qa){films.forEach(stop);iv.pause()}}
-if(qt||(qt===null&&mobile())){optT.checked=true;setTimeout(()=>{tour(true);pgUpd()},1200)}
+if(qt||(qt===null&&mobile())){optT.checked=true;setTimeout(()=>{tour(true);pgUpd()},500)}
 
 /* botón «Entrevista» + flechas anterior/siguiente cuando no hay avance automático */
 const goIv_=$('#goIv'),pgP=$('#pgPrev'),pgN=$('#pgNext');
