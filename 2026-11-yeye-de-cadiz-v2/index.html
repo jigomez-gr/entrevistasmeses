@@ -424,6 +424,13 @@ footer{padding:1.6rem var(--gut);border-top:1px solid var(--rule);font-size:.85r
 .pg[hidden]{display:none}.pg.prev{left:.9rem}.pg.next{right:.9rem}
 body.manual nav.dots{right:5rem}
 @media(max-width:760px),(orientation:portrait) and (max-width:1100px){.pg{width:2.6rem;height:2.6rem;font-size:1.9rem;top:auto;bottom:1rem;transform:none}.pg.prev{left:.6rem}.pg.next{right:.6rem}body.manual nav.dots{right:1.1rem}}
+
+#splash{position:fixed;inset:0;z-index:200;background:#070203f2;display:grid;place-items:center;text-align:center;padding:2rem;transition:opacity .4s}
+#splash[hidden]{display:none}#splash.out{opacity:0;pointer-events:none}
+.spbox{display:grid;gap:1rem;justify-items:center;max-width:20rem}.spbox img{border-radius:.7rem;background:#fff}
+.spt{font:400 2rem/1 var(--serif);color:var(--paper);margin:0}#spMsg{margin:0;color:var(--dim);font-size:1.05rem;line-height:1.4}
+.spin{width:2rem;height:2rem;border:3px solid #ffffff30;border-top-color:var(--oro);border-radius:50%;animation:spn .9s linear infinite}@keyframes spn{to{transform:rotate(360deg)}}
+#spGo{all:unset;cursor:pointer;background:var(--oro);color:#1a0f05;font-weight:600;font-size:1.15rem;padding:.9rem 1.8rem;border-radius:100px;animation:pulse 1.6s infinite}
 </style>
 </head>
 <body>
@@ -444,6 +451,7 @@ body.manual nav.dots{right:5rem}
   <div class="hcta"><button class="btn" id="goIv" type="button" title="Ir a la entrevista y reproducirla">▶ Entrevista</button><a class="btn solid" href="#contratacion">Contratar</a></div>
 </header>
 <button class="pg prev" id="pgPrev" type="button" aria-label="Pantalla anterior" hidden>‹</button><button class="pg next" id="pgNext" type="button" aria-label="Pantalla siguiente" hidden>›</button>
+<div id="splash" hidden><div class="spbox"><img src="img/logos/soniqueteflamenco_128x128.png" width="72" height="72" alt=""><p class="spt">Yeyé de Cádiz</p><p id="spMsg">Arrancando la presentación…<br>espera un momento</p><i class="spin" id="spSpin"></i><button type="button" id="spGo" hidden>▶ Empezar con sonido</button></div></div>
 <nav class="dots" id="dots" aria-label="Capítulos"></nav>
 <main>
 
@@ -820,7 +828,15 @@ const Q=new URLSearchParams(location.search);
 const qb=n=>{for(const k of n)if(Q.has(k)){const v=(Q.get(k)||'1').trim().toLowerCase();return !['0','false','no','off','n','nunca'].includes(v)}return null};
 const qa=qb(['autoplay','auto']),qt=qb(['avance','avancesolo','avanceauto','tour']);
 if(qa!==null){optA.checked=qa;autoOn=qa;if(!qa){films.forEach(stop);iv.pause()}}
-if(qt||(qt===null&&mobile())){optT.checked=true;setTimeout(()=>{tour(true);pgUpd()},500)}
+const wantTour=!!(qt||(qt===null&&mobile()));
+if(mobile()){
+ const sp=$('#splash'),go=$('#spGo'),F0=free.find(x=>$('#hero').contains(x.f));sp.hidden=false;
+ if(wantTour)optT.checked=true;
+ let shown=false;const ready=()=>{if(shown)return;shown=true;$('#spSpin').hidden=true;$('#spMsg').innerHTML='Todo listo';go.hidden=false};
+ setTimeout(ready,2500);if(F0){ensure(F0).then(()=>{F0.v.addEventListener('loadeddata',()=>setTimeout(ready,600),{once:true})}).catch(()=>{})}
+ setTimeout(ready,7000);
+ go.addEventListener('click',()=>{soundOK=true;iv.muted=false;sp.classList.add('out');setTimeout(()=>sp.hidden=true,450);scrollTo(0,0);if(autoOn&&F0)play(F0);if(wantTour)setTimeout(()=>{tour(true);pgUpd()},400)});
+}else if(wantTour){optT.checked=true;setTimeout(()=>{tour(true);pgUpd()},500)}
 
 /* botón «Entrevista» + flechas anterior/siguiente cuando no hay avance automático */
 const goIv_=$('#goIv'),pgP=$('#pgPrev'),pgN=$('#pgNext');
