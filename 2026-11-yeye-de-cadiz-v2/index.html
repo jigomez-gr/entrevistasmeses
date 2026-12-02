@@ -779,7 +779,7 @@ iv.addEventListener('play',()=>{films.forEach(stop);gate()});iv.addEventListener
  let ci=0;CAPS.forEach((c,i)=>{if(t>=c[0])ci=i});$$('#chapters button').forEach((b,i)=>b.classList.toggle('on',i===ci))});
 /* ===== CONCIERTO DE DESPEDIDA (completo) ===== */
 const dv=$('#despvid');
-loadVid.then(()=>{dv.src=(VID['despedida-completo']&&VID['despedida-completo']['1080'])||'media/yeye-de-cadiz-despedida-concierto-completo-1080.mp4'});
+loadVid.then(()=>{const d=VID['despedida-completo']||{};const mob=matchMedia('(max-width:820px)').matches;dv.src=(mob&&d['720'])||d['1080']||BASE+'yeye-de-cadiz-despedida-completo-1080.mp4'});
 dv.addEventListener('play',()=>{films.forEach(stop);if(typeof ytStop==='function')ytStop();if(!iv.paused)iv.pause();gate()});dv.addEventListener('pause',gate);dv.addEventListener('volumechange',gate);
 iv.addEventListener('play',()=>{if(!dv.paused)dv.pause()});
 function playIv(){films.forEach(stop);if(typeof ytStop==='function')ytStop();iv.muted=false;iv.play().catch(()=>{iv.muted=true;iv.play().catch(()=>{});arm2();gate()})}

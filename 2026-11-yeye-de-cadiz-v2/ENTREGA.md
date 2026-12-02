@@ -30,4 +30,7 @@ No hay que copiar vídeos para esta entrega. Los marcos usan `object-fit: cover`
 - La web actual no se ha tocado.
 
 ## Concierto de despedida (sección 08)
-- Sección `#despedida` tras "En directo": reproductor del concierto completo (7 min). Fichero `media/yeye-de-cadiz-despedida-concierto-completo-1080.mp4` (1080p30, 84 MB, recomprimido del original 1080p60 de 269 MB para entrar en GitHub) y su póster. Opcionalmente se puede apuntar en `videos.json` con la clave `despedida-completo`.
+- Sección `#despedida` tras "En directo": reproductor del concierto completo (7 min).
+- El vídeo NO va en GitHub (el .gitignore bloquea los .mp4). Va por `transferir.bat` a `/videos/`:
+  `d:\tmp\antigraviti\soniqueteflamenco\media_base\videos\yeye-de-cadiz-despedida-completo-1080.mp4` (original 1080p60) y `...-720.mp4` (móvil).
+- `videos.json` clave `despedida-completo`; solo el póster va en `media/`.

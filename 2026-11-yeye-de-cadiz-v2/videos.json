@@ -63,5 +63,10 @@
   "1080": "https://soniqueteflamenco.jigretera.com/videos/yeye-de-cadiz-entrevista.mp4",
   "720": "https://soniqueteflamenco.jigretera.com/videos/yeye-de-cadiz-entrevista.mp4",
   "poster": "media/poster.jpg"
+ },
+ "despedida-completo": {
+  "1080": "https://soniqueteflamenco.jigretera.com/videos/yeye-de-cadiz-despedida-completo-1080.mp4",
+  "720": "https://soniqueteflamenco.jigretera.com/videos/yeye-de-cadiz-despedida-completo-720.mp4",
+  "poster": "media/yeye-de-cadiz-despedida-concierto-completo-poster.jpg"
  }
 }
