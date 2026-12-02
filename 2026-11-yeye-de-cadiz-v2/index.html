@@ -94,8 +94,7 @@ html{scroll-padding-top:0}
 header.top{position:fixed;inset:0 0 auto 0;z-index:70;display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"logo nav cta";align-items:center;column-gap:1.2em;padding:.55em var(--gut);background:rgba(8,3,4,.93);backdrop-filter:blur(12px);border-bottom:1px solid #ffffff22;font-size:var(--hf)}
 header.top .logo{grid-area:logo;display:block;line-height:0}
 header.top .logo img{display:block;border-radius:.5em;background:#fff;box-shadow:0 0 0 1px #ffffff40}
-@media(min-width:1250px),(min-width:761px) and (orientation:landscape){header.top .logo img{background:none;box-shadow:none;border-radius:0}}
-@media(min-width:1250px) and (max-width:1779px){header.top{grid-template-columns:auto 1fr;grid-template-areas:"logo cta" "nav nav";row-gap:.25em;padding-top:.45em;padding-bottom:.3em}}
+@media(min-width:1760px){header.top .logo img{background:none;box-shadow:none;border-radius:0}}
 header.top .hcta{grid-area:cta;display:flex;gap:.6em;align-items:center;justify-self:end}
 header.top .hcta .btn{font-size:1em;padding:.6em 1.3em;white-space:nowrap}
 .mega{grid-area:nav;display:flex;align-items:center;justify-content:center;gap:1.4em;min-width:0}
@@ -145,8 +144,9 @@ header.top .hcta .btn{font-size:1em;padding:.6em 1.3em;white-space:nowrap}
 @media(min-width:1250px) and (max-width:1399px){:root{--hf:12.5px}}
 @media(min-width:1400px) and (max-width:1599px){:root{--hf:14px}}
 @media(min-width:1600px) and (max-width:1999px){:root{--hf:15px}}
-@media(min-width:2000px) and (max-width:2199px){:root{--hf:17.5px}}
-@media(min-width:2200px){:root{--hf:22px}}
+@media(min-width:2000px) and (max-width:2199px){:root{--hf:16px}}
+@media(min-width:2200px) and (max-width:2559px){:root{--hf:18px}}
+@media(min-width:2560px){:root{--hf:22px}}
 nav.dots{position:fixed;right:1.1rem;top:50%;transform:translateY(-50%);z-index:70;display:flex;flex-direction:column;gap:.7rem}
 nav.dots a{display:block;width:.55rem;height:.55rem;border-radius:50%;background:rgba(241,231,214,.3);position:relative;transition:.3s}
 nav.dots a.on{background:var(--oro);transform:scale(1.5)}
@@ -446,10 +446,7 @@ body.manual nav.dots{right:5rem}
   <button class="burger" id="burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="mega"><span></span><span></span><span></span></button>
   <a class="logo" href="https://soniqueteflamenco.com" aria-label="soniqueteflamenco.com">
    <picture>
-    <source media="(min-width:2200px)" srcset="img/logos/soniqueteflamenco_cabecera_44h@1x.png 1x,img/logos/soniqueteflamenco_cabecera_44h@2x.png 2x" width="245" height="44">
-    <source media="(min-width:1900px)" srcset="img/logos/soniqueteflamenco_cabecera_56h@1x.png 1x,img/logos/soniqueteflamenco_cabecera_56h@2x.png 2x" width="312" height="56">
-    <source media="(min-width:1250px)" srcset="img/logos/soniqueteflamenco_cabecera_44h@1x.png 1x,img/logos/soniqueteflamenco_cabecera_44h@2x.png 2x" width="245" height="44">
-    <source media="(min-width:761px) and (orientation:landscape)" srcset="img/logos/soniqueteflamenco_cabecera_40h@1x.png 1x,img/logos/soniqueteflamenco_cabecera_40h@2x.png 2x" width="223" height="40">
+    <source media="(min-width:1760px)" srcset="img/logos/soniqueteflamenco_cabecera_44h@1x.png 1x,img/logos/soniqueteflamenco_cabecera_44h@2x.png 2x" width="245" height="44">
     <source media="(min-width:1100px)" srcset="img/logos/soniqueteflamenco_64x64.png 1x,img/logos/soniqueteflamenco_128x128.png 2x" width="64" height="64">
     <source media="(min-width:601px)" srcset="img/logos/soniqueteflamenco_64x64.png 1x,img/logos/soniqueteflamenco_128x128.png 2x" width="56" height="56">
     <img src="img/logos/soniqueteflamenco_44x44.png" srcset="img/logos/soniqueteflamenco_44x44.png 1x,img/logos/soniqueteflamenco_128x128.png 3x" width="44" height="44" alt="soniqueteflamenco.com">
