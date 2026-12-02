@@ -28,3 +28,6 @@ No hay que copiar vídeos para esta entrega. Los marcos usan `object-fit: cover`
   autoarranque y paso automático del rugido OK. **No probado con los mp4 reales ni en un móvil físico.**
 - Los pósters se regeneran siempre desde el vídeo final (Fase 2).
 - La web actual no se ha tocado.
+
+## Concierto de despedida (sección 08)
+- Sección `#despedida` tras "En directo": reproductor del concierto completo (7 min). Fichero `media/yeye-de-cadiz-despedida-concierto-completo-1080.mp4` (1080p30, 84 MB, recomprimido del original 1080p60 de 269 MB para entrar en GitHub) y su póster. Opcionalmente se puede apuntar en `videos.json` con la clave `despedida-completo`.

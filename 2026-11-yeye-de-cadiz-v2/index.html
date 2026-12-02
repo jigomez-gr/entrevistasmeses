@@ -650,20 +650,28 @@ body.manual nav.dots{right:5rem}
   </div></div>
 </section>
 
+<!-- CONCIERTO DE DESPEDIDA -->
+<section class="bl vino" id="despedida" data-nav="Concierto de despedida" aria-label="Concierto de despedida, completo">
+  <div class="wrap"><p class="kick rv">08 · Concierto de despedida</p><h2 class="split">El Yeyé. <i>Despedida</i></h2>
+  <p class="rv d1" style="max-width:62ch">Yeyé de Cádiz, concierto de despedida, con la guitarra de Rafael Andújar. VI Festival de Raíz Flamenca de San Blas, Madrid, 20 de noviembre de 2026. Concierto completo, 7 minutos.</p>
+  <div class="player rv d2" id="despplayer" style="margin-top:2rem;max-width:min(100%,calc((100svh - 22rem)*1.7778))"><video id="despvid" controls preload="none" playsinline poster="media/yeye-de-cadiz-despedida-concierto-completo-poster.jpg" aria-label="Concierto de despedida de Yeyé de Cádiz, completo, 7 minutos"></video></div>
+  </div>
+</section>
+
 <!-- GALERÍA -->
 <section class="bl vino" id="galeria" data-nav="Galería" aria-label="Galería">
-  <div class="wrap"><p class="kick rv">08 · Galería</p><h2 class="split">Fotografías</h2><p class="rv d2">Desliza o pulsa una foto para ampliarla.</p><div class="galw"><div class="gal" id="gal" tabindex="0" aria-label="Galería de fotos, desplazable"></div></div></div>
+  <div class="wrap"><p class="kick rv">09 · Galería</p><h2 class="split">Fotografías</h2><p class="rv d2">Desliza o pulsa una foto para ampliarla.</p><div class="galw"><div class="gal" id="gal" tabindex="0" aria-label="Galería de fotos, desplazable"></div></div></div>
 </section>
 
 <!-- ÚLTIMO CANTE -->
 <section class="sc" id="ultimo" data-nav="El último cante" data-par aria-label="El último cante">
   <div class="film right" data-v="rugido" style="--pos:50% 30%"><img class="poster" src="media/yeye-de-cadiz-rugido-poster.jpg" alt="Yeyé de Cádiz cantando, a los 79 años"><video muted playsinline preload="none" aria-label="Vídeo: el último cante de Yeyé de Cádiz, al final de la entrevista"></video><div class="ctl"><button class="snd" type="button" aria-pressed="false">♪ Escuchar</button><button class="rep" type="button">↻ Ver de nuevo</button></div></div>
-  <div class="cp r"><p class="kick rv">09 · El último cante</p><h2 class="split">Un último cante <i>para despedir la entrevista</i></h2>
+  <div class="cp r"><p class="kick rv">10 · El último cante</p><h2 class="split">Un último cante <i>para despedir la entrevista</i></h2>
   <div class="lastline rv d2"><div><time>5:55</time><span>«Muy bien. Pues muchas gracias, y esperamos que no sea el concierto de retirada.»</span></div><div><time>6:02</time><span>«Te voy a dar un vocalizo para que más o menos veas cómo está el hombre de la voz. Mira.»</span></div><div><time>6:12</time><span>Canta. Un último cante para despedir la entrevista.</span></div><div><time>6:24</time><span>«A ver, calculen ustedes cómo está el hombre con 79 años todavía.»</span></div><div><time>6:29</time><span>«¡Mucha vida, Yeyé! Venga, gracias.»</span></div></div></div>
 </section>
 
 <section class="bl" id="ultimo-texto" aria-label="El último cante (texto)" style="padding-bottom:2rem">
-  <div class="wrap"><p class="kick">09 · El último cante</p><h2 class="split">Un último cante <i>para despedir la entrevista</i></h2><div class="lastline" style="max-width:48rem"><div><time>5:55</time><span>«Muy bien. Pues muchas gracias, y esperamos que no sea el concierto de retirada.»</span></div><div><time>6:02</time><span>«Te voy a dar un vocalizo para que más o menos veas cómo está el hombre de la voz. Mira.»</span></div><div><time>6:12</time><span>Canta. Un último cante para despedir la entrevista.</span></div><div><time>6:24</time><span>«A ver, calculen ustedes cómo está el hombre con 79 años todavía.»</span></div><div><time>6:29</time><span>«¡Mucha vida, Yeyé! Venga, gracias.»</span></div></div></div>
+  <div class="wrap"><p class="kick">10 · El último cante</p><h2 class="split">Un último cante <i>para despedir la entrevista</i></h2><div class="lastline" style="max-width:48rem"><div><time>5:55</time><span>«Muy bien. Pues muchas gracias, y esperamos que no sea el concierto de retirada.»</span></div><div><time>6:02</time><span>«Te voy a dar un vocalizo para que más o menos veas cómo está el hombre de la voz. Mira.»</span></div><div><time>6:12</time><span>Canta. Un último cante para despedir la entrevista.</span></div><div><time>6:24</time><span>«A ver, calculen ustedes cómo está el hombre con 79 años todavía.»</span></div><div><time>6:29</time><span>«¡Mucha vida, Yeyé! Venga, gracias.»</span></div></div></div>
 </section>
 
 <!-- CONTRATACIÓN -->
@@ -769,6 +777,11 @@ let lastI=-1;
 iv.addEventListener('play',()=>{films.forEach(stop);gate()});iv.addEventListener('pause',gate);iv.addEventListener('volumechange',gate);iv.addEventListener('timeupdate',()=>{const t=iv.currentTime;let k=-1;for(let i=0;i<C.length;i++){if(t>=C[i][0]&&t<C[i][1]){k=i;break}}
  if(k!==lastI){lastI=k;$$('#tx p').forEach((p,i)=>p.classList.toggle('on',i===k));if(k>=0){now.innerHTML='<b>'+(C[k][2]==='E'?'Entrevistador':'Yeyé de Cádiz')+'</b>'+C[k][3].replace(/</g,'&lt;');if(tx.classList.contains('open'))$$('#tx p')[k].scrollIntoView({block:'nearest',behavior:'smooth'})}}
  let ci=0;CAPS.forEach((c,i)=>{if(t>=c[0])ci=i});$$('#chapters button').forEach((b,i)=>b.classList.toggle('on',i===ci))});
+/* ===== CONCIERTO DE DESPEDIDA (completo) ===== */
+const dv=$('#despvid');
+loadVid.then(()=>{dv.src=(VID['despedida-completo']&&VID['despedida-completo']['1080'])||'media/yeye-de-cadiz-despedida-concierto-completo-1080.mp4'});
+dv.addEventListener('play',()=>{films.forEach(stop);if(typeof ytStop==='function')ytStop();if(!iv.paused)iv.pause();gate()});dv.addEventListener('pause',gate);dv.addEventListener('volumechange',gate);
+iv.addEventListener('play',()=>{if(!dv.paused)dv.pause()});
 function playIv(){films.forEach(stop);if(typeof ytStop==='function')ytStop();iv.muted=false;iv.play().catch(()=>{iv.muted=true;iv.play().catch(()=>{});arm2();gate()})}
 function arm2(){const evs=['pointerdown','keydown','touchstart'];const fn=()=>{soundOK=true;iv.muted=false;gate();evs.forEach(x=>removeEventListener(x,fn))};evs.forEach(x=>addEventListener(x,fn,{passive:true}))}
 new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>=.3){films.forEach(stop);if(autoOn&&iv.paused&&!iv.ended&&iv.currentTime<1)playIv()}else if(!e.isIntersecting){iv.pause()}}),{threshold:[0,.3]}).observe(iv.parentElement);
